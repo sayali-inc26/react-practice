@@ -3,10 +3,14 @@ import { Search, MapPin } from "lucide-react";
 
 import "./DoctorPage.css";
 
+import HomePageTopbar from "../../../utils/topbar/HomePageTopbar";
+// import HomeSubNavBar from "../HomePage/components/subNavBar/HomeSubNavBar";
+import HomePageNavbar from "../HomePage/components/homepageNavbar/HomePageNavbar";
+import Footer from "../../../utils/footer/Footer";
+
 import DoctorCard from "../HomePage/components/doctorCard/DoctorCard";
 import doctorData from "../HomePage/data/doctorData";
 
-// Banner image
 import babyImage from "../../../assets/homePage/babyImage.png";
 
 export default function DoctorsPage() {
@@ -113,7 +117,9 @@ export default function DoctorsPage() {
 
         <div className="doctorsPage">
 
-            {/* Doctors Banner */}
+            <HomePageTopbar/>
+            <HomePageNavbar/>
+
 
             <div className="doctorsBanner">
 
@@ -123,18 +129,10 @@ export default function DoctorsPage() {
 
             </div>
 
-
-            {/* Main Doctors Section */}
-
             <div className="doctorsMain">
 
 
-                {/* Filter Sidebar */}
-
                 <aside className="doctorFilters">
-
-
-                    {/* Total Doctors */}
 
                     <div className="filterHeader">
 
@@ -149,9 +147,6 @@ export default function DoctorsPage() {
 
                     </div>
 
-
-                    {/* Search */}
-
                     <div className="doctorSearch">
 
                         <Search size={25} />
@@ -164,9 +159,6 @@ export default function DoctorsPage() {
                         />
 
                     </div>
-
-
-                    {/* City Filter */}
 
                     <div className="filterGroup">
 
@@ -333,8 +325,6 @@ export default function DoctorsPage() {
                 <div className="doctorsListSection">
 
 
-                    {/* Active Filters */}
-
                     <div className="activeFilters">
 
                         <span>Filtering by:</span>
@@ -346,8 +336,6 @@ export default function DoctorsPage() {
 
                     </div>
 
-
-                    {/* Doctor Cards */}
 
                     <div className="doctorsList">
 
@@ -386,6 +374,8 @@ export default function DoctorsPage() {
                 </div>
 
             </div>
+
+            <Footer/>
 
         </div>
 

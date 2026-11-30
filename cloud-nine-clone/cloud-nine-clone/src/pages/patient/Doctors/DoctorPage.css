@@ -1,19 +1,14 @@
-/* Main Page */
-
 .doctorsPage {
     width: 100%;
     background-color: #ffffff;
 }
 
-
-/* Doctors Banner */
-
 .doctorsBanner {
     width: 100%;
     height: 200px;
 
-    background-color: #e8edf1ae;
-    /* border-radius: 0 0 25px 25px; */
+    background-color: #e8edf1c3;
+    border-radius: 0 0 30px 30px;
 
     display: flex;
     align-items: center;
@@ -41,9 +36,6 @@
     color: #e83291;
 }
 
-
-/* Main Section */
-
 .doctorsMain {
     display: grid;
     grid-template-columns: 30% 1fr;
@@ -54,9 +46,6 @@
     align-items: start;
 }
 
-
-/* Filter Sidebar */
-
 .doctorFilters {
     width: 100%;
 
@@ -65,9 +54,6 @@
 
     overflow: hidden;
 }
-
-
-/* Filter Header */
 
 .filterHeader {
     display: flex;
@@ -100,9 +86,6 @@
     cursor: pointer;
 }
 
-
-/* Search */
-
 .doctorSearch {
     display: flex;
     align-items: center;
@@ -127,9 +110,6 @@
     color: #333;
     flex-shrink: 0;
 }
-
-
-/* Filter Groups */
 
 .filterGroup {
     padding: 15px 22px;
@@ -156,8 +136,6 @@
     text-decoration: underline;
 }
 
-
-/* Filter Options */
 
 .filterOption {
     display: flex;
@@ -187,25 +165,16 @@
     margin: 0;
 }
 
-
-/* Gender */
-
 .genderOptions {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
 }
 
-
-/* Doctor List Section */
-
 .doctorsListSection {
     width: 100%;
     min-width: 0;
 }
-
-
-/* Active Filters */
 
 .activeFilters {
     min-height: 47px;
@@ -232,17 +201,11 @@
     border-radius: 15px;
 }
 
-
-/* Doctor Cards List */
-
 .doctorsList {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
-
-
-/* No Doctors */
 
 .noDoctors {
     text-align: center;
@@ -260,9 +223,6 @@
     padding: 10px 20px;
     cursor: pointer;
 }
-
-
-/* Responsive */
 
 @media (max-width: 900px) {
 

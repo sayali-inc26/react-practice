@@ -1,3 +1,4 @@
+
 import "./DoctorCard.css";
 
 import {
@@ -6,10 +7,31 @@ import {
     MapPin
 } from "lucide-react";
 
-import "../../data/doctorData"
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
+import { setSelectedDoctor } from "../../../../../redux/doctorSlice";
 
-export default function DoctorCard({ doctor }) {
+export default function DoctorCard({ doctor, onBookAppointment }) {
+
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
+    const handleViewProfile = () => {
+
+        dispatch(setSelectedDoctor(doctor));
+
+        navigate(`/doctors/doctorDetails/${doctor.id}`);
+    };
+
+    const handleAppointment = () => {
+
+        dispatch(setSelectedDoctor(doctor));
+
+        if (onBookAppointment) {
+            onBookAppointment(doctor);
+        }
+    };
 
     return (
         <div className="doctorCard">
@@ -49,14 +71,19 @@ export default function DoctorCard({ doctor }) {
 
             </div>
 
-
             <div className="doctorButtons">
 
-                <button className="profileBtn">
+                <button
+                    className="profileBtn"
+                    onClick={handleViewProfile}
+                >
                     View Full Profile
                 </button>
 
-                <button className="appointmentBtn">
+                <button
+                    className="appointmentBtn"
+                    onClick={handleAppointment}
+                >
                     Book an Appointment
                 </button>
 

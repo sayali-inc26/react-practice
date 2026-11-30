@@ -1,0 +1,357 @@
+
+/* DOCTOR PROFILE */
+
+.doctorProfile {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 2%;
+    background: white;
+}
+
+.profileLeft {
+    display: flex;
+    gap: 35px;
+}
+
+.profileLeft > img {
+    width: 230px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.profileInfo h1 {
+    font-size: 34px;
+    margin: 5px 0;
+    color: #263747;
+}
+
+.profileInfo h3 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.profileInfo p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #34445c;
+}
+
+.profileRight {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 32%;
+}
+
+.profileRight button {
+    padding: 16px;
+    border: 1px solid #98458e;
+    border-radius: 8px;
+    background: #fceafa;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+
+/* ABOUT SECTION */
+
+.aboutSection {
+    background: #f4f6f8;
+    padding: 65px 2%;
+}
+
+.doctorTabs {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 15px;
+}
+
+.doctorTabs button {
+    padding: 16px 35px;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.doctorTabs button.active {
+    background: #98458e;
+    color: white;
+}
+
+.aboutContent {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    min-height: 300px;
+}
+
+.aboutText p,
+.faqContent p,
+.membershipContent p {
+    color: #536783;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.registration h2 {
+    color: #98458e;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.registration p {
+    color: #536783;
+}
+
+.faqItem {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.faqQuestion {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.faqQuestion h3 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+
+/* COMMON SECTION HEADINGS */
+
+.testimonialSection,
+.videoSection,
+.blogSection {
+    padding: 55px 6%;
+}
+
+.sectionSubtitle {
+    text-align: center;
+    color: #ed3291;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.testimonialSection > h2,
+.videoSection > h2,
+.blogSection > h2 {
+    text-align: center;
+    color: #98458e;
+    font-size: 27px;
+    margin-bottom: 40px;
+}
+
+
+/* TESTIMONIALS */
+
+.testimonialGrid,
+.contentGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.testimonialCard,
+.videoCard {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.testimonialCard img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+}
+
+.testimonialCard h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.testimonialInfo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.pagination button {
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+.pagination .selectedPage {
+    background: #98458e;
+    color: white;
+}
+
+
+/* VIDEOS */
+
+.videoSection {
+    background: #f4f6f8;
+}
+
+.videoCard img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.videoCard h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+
+/* BLOGS */
+
+.blogCard {
+    padding: 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+    background: white;
+}
+
+.blogCard > img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+}
+
+.blogMeta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+    color: #8290a5;
+    font-size: 13px;
+}
+
+.blogMeta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.blogCard h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.blogCard a {
+    color: #405777;
+    text-decoration: none;
+}
+
+
+/* SEO SECTION */
+
+.seoSection {
+    background: #f4f6f8;
+    padding: 50px 17%;
+}
+
+.seoHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.seoHeading h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.seoHeading span {
+    font-size: 27px;
+}
+
+.seoSection > p {
+    padding: 20px;
+    line-height: 1.6;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .doctorProfile {
+        flex-direction: column;
+    }
+
+    .profileRight {
+        width: 100%;
+    }
+
+    .aboutContent {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonialGrid,
+    .contentGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seoSection {
+        padding: 30px 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .profileLeft {
+        flex-direction: column;
+    }
+
+    .profileLeft > img {
+        width: 100%;
+        height: 300px;
+    }
+
+    .testimonialGrid,
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .doctorTabs {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .doctorTabs button {
+        padding: 12px 18px;
+    }
+}

@@ -3,14 +3,18 @@ import "./HomePageNavbar.css"
 import logo from "../../../../../assets/homepage/logo.svg";
 import { useState } from "react";
 
+import { useNavigate } from "react-router-dom";
+
 export default function HomePageNavbar() {
     const [category, setCategory] = useState("");
+    const navigate = useNavigate();
+
     return (
 
         <>
             <main className="homePageNavbar">
 
-                <img src={logo} alt="" />
+                <img src={logo} onClick={()=>navigate("/home")} alt="" />
 
                 <div className="nabarItems">
                     <select

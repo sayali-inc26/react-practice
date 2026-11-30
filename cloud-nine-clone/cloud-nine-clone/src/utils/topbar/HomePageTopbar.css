@@ -29,10 +29,26 @@
     align-items: center;
 }
 
+.contact-bookAppointment button{
+    background-color: transparent;
+    border: none;
+    border-right: 1px solid rgba(128, 128, 128, 0.311);
+    padding: 0 13px;
+    font-size: 16px;
+}
+
 .findDoctor-findCenter {
     display: flex;
     gap: 0;
     height: 100%;
+}
+
+.findDoctor-findCenter button{
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid rgba(128, 128, 128, 0.311);
+    padding: 0 13px;
+    font-size: 16px;
 }
 
 .findDoctor-findCenter p {

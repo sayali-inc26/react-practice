@@ -1,0 +1,96 @@
+
+.hospitalCard {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #c8ced8;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.hospitalCard:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+.hospitalImage {
+    width: 100%;
+    height: 220px;
+    position: relative;
+}
+
+.hospitalImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hospitalRating {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: white;
+    padding: 5px 9px;
+    border-radius: 25px;
+    box-shadow: 0 2px 5px #0002;
+    font-size: 14px;
+}
+
+.googleLetter {
+    font-weight: bold;
+    font-size: 18px;
+    color: #4285f4;
+    margin-right: 4px;
+}
+
+.hospitalDetails {
+    padding: 12px 18px 16px;
+}
+
+.hospitalDetails h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: #172b45;
+}
+
+.hospitalActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.knowMoreBtn {
+    padding: 8px 25px;
+    border: 2px solid #a34a9b;
+    border-radius: 25px;
+    background: white;
+    color: #10264a;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.knowMoreBtn:hover {
+    background-color: #a34a9b;
+    color: white;
+}
+
+.hospitalMapBtn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #a5afc0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #526581;
+    text-decoration: none;
+}
+
+.hospitalMapBtn:hover {
+    color: #a34a9b;
+    border-color: #a34a9b;
+}

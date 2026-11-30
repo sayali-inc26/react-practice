@@ -1,0 +1,523 @@
+
+/* Main Page */
+
+.loginPage {
+    min-height: 100vh;
+    background-color: #fbf5fa;
+    padding: 0 8%;
+    font-family: Arial, sans-serif;
+    color: #252037;
+}
+
+
+/* Header */
+
+.loginHeader {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cloudnineLogo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #60345f;
+}
+
+.logoIcon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e7cce3;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c02da2;
+}
+
+.cloudnineLogo h2 {
+    font-size: 29px;
+    margin: 0;
+    font-weight: 700;
+    color: #60345f;
+}
+
+.cloudnineLogo h2 span {
+    color: #bd299e;
+}
+
+.cloudnineLogo p {
+    font-size: 11px;
+    color: #776b82;
+    margin: 2px 0 0;
+}
+
+.secureCare {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #806b89;
+    font-size: 13px;
+}
+
+.secureCare svg {
+    color: #a52a9a;
+}
+
+
+/* Main Login Container */
+
+.loginContainer {
+    width: 100%;
+    max-width: 1380px;
+    min-height: 675px;
+    margin: 22px auto 40px;
+    display: grid;
+    grid-template-columns: 45% 55%;
+    background-color: white;
+    border: 1px solid #eadde9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(82, 40, 79, 0.08);
+}
+
+
+/* Left Section */
+
+.loginLeft {
+    position: relative;
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(75, 37, 75, 0.55),
+            rgba(75, 37, 75, 0.88)
+        ),
+        url("../../../assets/login/cloudnine-care.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 675px;
+}
+
+.loginLeftOverlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+    box-sizing: border-box;
+}
+
+.loginLeftContent {
+    color: white;
+    max-width: 550px;
+}
+
+.loginEyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.loginLeftContent h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 4vw, 65px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 35px 0 20px;
+}
+
+.loginLeftContent > p {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.loginBottomText {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    margin-top: 55px;
+}
+
+.loginBottomText span {
+    width: 30px;
+    height: 1px;
+    background-color: white;
+}
+
+
+/* Right Section */
+
+.loginRight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 60px;
+}
+
+.loginFormContainer {
+    width: 100%;
+    max-width: 475px;
+}
+
+
+/* Form Heading */
+
+.formHeading {
+    margin-bottom: 35px;
+}
+
+.formHeading > span {
+    color: #a72a99;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.formHeading h1 {
+    font-size: 36px;
+    margin: 16px 0 10px;
+    color: #252037;
+}
+
+.formHeading p {
+    color: #80748c;
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* Form Fields */
+
+.formGroup {
+    margin-bottom: 23px;
+}
+
+.formGroup label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #28223a;
+}
+
+.formGroup input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #e7d9e5;
+    border-radius: 7px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #292338;
+    background-color: white;
+}
+
+.formGroup input::placeholder {
+    color: #a196a8;
+}
+
+.formGroup input:focus {
+    border-color: #a52b9b;
+    box-shadow: 0 0 0 3px rgba(165, 43, 155, 0.08);
+}
+
+
+/* Password */
+
+.passwordInput {
+    position: relative;
+}
+
+.passwordInput input {
+    padding-right: 50px;
+}
+
+.passwordToggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #80748c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Remember Me */
+
+.loginOptions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px 0 25px;
+}
+
+.rememberMe {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #796e85;
+    cursor: pointer;
+}
+
+.rememberMe input {
+    width: 17px;
+    height: 17px;
+    accent-color: #a52b9b;
+    cursor: pointer;
+}
+
+.loginOptions > a {
+    color: #bd2ca2;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.loginOptions > a:hover {
+    text-decoration: underline;
+}
+
+
+/* Sign In Button */
+
+.signInButton {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(100deg, #923d91, #c42ca5);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(160, 50, 145, 0.18);
+    transition: 0.3s;
+}
+
+.signInButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(160, 50, 145, 0.25);
+}
+
+
+/* Divider */
+
+.loginDivider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.loginDivider span {
+    flex: 1;
+    height: 1px;
+    background-color: #eadde9;
+}
+
+.loginDivider p {
+    color: #8c8192;
+    font-size: 11px;
+    margin: 0;
+}
+
+
+/* OTP Button */
+
+.otpButton {
+    height: 50px;
+    border: 1px solid #e7d9e5;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #713b78;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.otpButton svg {
+    color: #a52b9b;
+}
+
+.otpButton:hover {
+    border-color: #a52b9b;
+    background-color: #fdf6fc;
+}
+
+
+/* Security Message */
+
+.securityMessage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 23px;
+    color: #8b8094;
+    font-size: 12px;
+}
+
+.securityMessage svg {
+    color: #a52b9b;
+}
+
+
+/* Signup */
+
+.signupRedirect {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.signupRedirect p {
+    font-size: 13px;
+    color: #786d84;
+}
+
+.signupRedirect a {
+    color: #bd2ca2;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.signupRedirect a:hover {
+    text-decoration: underline;
+}
+
+
+/* Tablet Responsive */
+
+@media (max-width: 1000px) {
+
+    .loginPage {
+        padding: 0 4%;
+    }
+
+    .loginContainer {
+        grid-template-columns: 40% 60%;
+    }
+
+    .loginLeftOverlay {
+        padding: 35px;
+    }
+
+    .loginLeftContent h1 {
+        font-size: 43px;
+    }
+
+    .loginRight {
+        padding: 45px 35px;
+    }
+
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    .loginPage {
+        padding: 0 18px;
+    }
+
+    .loginHeader {
+        height: 75px;
+    }
+
+    .cloudnineLogo h2 {
+        font-size: 24px;
+    }
+
+    .secureCare {
+        font-size: 11px;
+    }
+
+    .loginContainer {
+        display: flex;
+        flex-direction: column;
+        margin-top: 15px;
+    }
+
+    .loginLeft {
+        min-height: 260px;
+    }
+
+    .loginLeftOverlay {
+        padding: 25px;
+    }
+
+    .loginLeftContent h1 {
+        font-size: 36px;
+        margin: 18px 0 12px;
+    }
+
+    .loginLeftContent > p {
+        font-size: 13px;
+    }
+
+    .loginBottomText {
+        margin-top: 20px;
+    }
+
+    .loginRight {
+        padding: 40px 25px;
+    }
+
+    .formHeading h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* Small Mobile */
+
+@media (max-width: 400px) {
+
+    .secureCare span {
+        display: none;
+    }
+
+    .loginPage {
+        padding: 0 12px;
+    }
+
+    .loginLeft {
+        min-height: 230px;
+    }
+
+    .loginLeftContent h1 {
+        font-size: 31px;
+    }
+
+    .loginRight {
+        padding: 35px 18px;
+    }
+
+    .loginOptions > a {
+        font-size: 12px;
+    }
+
+}

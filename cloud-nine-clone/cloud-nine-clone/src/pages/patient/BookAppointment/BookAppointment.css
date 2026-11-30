@@ -1,0 +1,550 @@
+
+.appointmentBanner {
+    width: 100%;
+    height: 205px;
+    background-color: #e9eef2;
+    border-radius: 0 0 30px 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.appointmentBanner img {
+    width: 300px;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+.appointmentBanner h1 {
+    color: #db2990;
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+    flex: 1;
+    margin-right: 40px;
+}
+
+/* Introduction */
+
+.appointmentIntro {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.appointmentIntro p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #222;
+    max-width: 800px;
+    margin: auto;
+}
+
+.appointmentButtons {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 42px;
+}
+
+.appointmentButtons button {
+    width: 198px;
+    height: 45px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.callbackBtn {
+    background-color: white;
+    border: 1px solid #a04494;
+    color: #222;
+}
+
+.onlineBtn {
+    background-color: #984692;
+    border: 1px solid #984692;
+    color: white;
+}
+
+/* Appointment Form */
+
+.appointmentForm {
+    padding: 20px 20px 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.appointmentForm > h1 {
+    color: #984692;
+    font-size: 32px;
+    max-width: 570px;
+    margin: 0 auto 65px;
+}
+
+.mobileForm {
+    width: 550px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.mobileForm h2 {
+    color: #df3991;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.mobileForm > p {
+    font-size: 20px;
+    margin-bottom: 38px;
+}
+
+.mobileInput {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobileIcon {
+    background-color: #984692;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.phoneNumber {
+    display: flex;
+    align-items: center;
+    border: 1px solid #984692;
+    border-radius: 8px;
+    height: 44px;
+    flex: 1;
+    padding: 0 10px;
+    gap: 8px;
+}
+
+.phoneNumber span {
+    font-size: 17px;
+}
+
+.phoneNumber input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.mobileInput button {
+    height: 44px;
+    width: 44px;
+    border: none;
+    border-radius: 8px;
+    background-color: #df3991;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.otpText {
+    font-size: 16px !important;
+    line-height: 1.6;
+    margin: 8px 0 45px 56px !important;
+    max-width: 330px;
+}
+
+.mobileForm .termsText {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 45px;
+}
+
+.termsText a {
+    color: #111;
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .appointmentBanner {
+        height: auto;
+        min-height: 180px;
+        gap: 10px;
+    }
+
+    .appointmentBanner img {
+        width: 35%;
+    }
+
+    .appointmentBanner h1 {
+        font-size: 21px;
+        margin: 10px;
+    }
+
+    .appointmentIntro {
+        padding: 40px 20px;
+    }
+
+    .appointmentIntro p {
+        font-size: 16px;
+    }
+
+    .appointmentButtons {
+        gap: 10px;
+    }
+
+    .appointmentButtons button {
+        width: 160px;
+    }
+
+    .appointmentForm > h1 {
+        font-size: 25px;
+        margin-bottom: 50px;
+    }
+
+    .mobileForm {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .appointmentBanner {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .appointmentBanner img {
+        width: 180px;
+        height: 130px;
+    }
+
+    .appointmentBanner h1 {
+        font-size: 20px;
+    }
+
+    .appointmentButtons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .appointmentButtons button {
+        width: 200px;
+    }
+
+    .appointmentForm > h1 {
+        font-size: 23px;
+    }
+
+    .mobileInput {
+        gap: 6px;
+    }
+
+    .mobileIcon {
+        padding: 12px;
+    }
+}
+
+/* Profile Selection */
+
+.profileContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin: 0 auto;
+}
+
+.profileCard {
+    width: 375px;
+    min-height: 130px;
+    padding: 20px 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profileCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.profileIcon {
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+
+    border-radius: 50%;
+    background-color: #f5d5ed;
+    color: #984692;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 35px;
+}
+
+.profileCard h3 {
+    color: #984692;
+    font-size: 18px;
+    margin: 0;
+}
+
+.profileCard p {
+    font-size: 14px;
+    color: #555;
+    margin-top: 8px;
+}
+
+
+/* New Customer Registration */
+
+.newCustomerForm {
+    width: 550px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.newCustomerForm form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.registerInput {
+    height: 42px;
+    border: 1px solid #984692;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 0 12px;
+}
+
+.registerInput i {
+    font-size: 20px;
+    color: black;
+}
+
+.registerInput input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    font-size: 16px;
+    background: transparent;
+}
+
+
+/* Gender Selection */
+
+.genderContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+}
+
+.genderContainer > i {
+    font-size: 23px;
+}
+
+.genderContainer label {
+    min-width: 105px;
+    height: 30px;
+
+    border: 1px solid #df3991;
+    border-radius: 6px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.genderContainer input {
+    accent-color: #df3991;
+}
+
+
+/* Continue Button */
+
+.continueBtn {
+    width: 100%;
+    height: 43px;
+
+    background-color: #df2990;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.continueBtn:hover {
+    background-color: #c51d7c;
+}
+
+
+/* Additional Responsive CSS */
+
+@media (max-width: 600px) {
+
+    .profileCard {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .profileIcon {
+        width: 75px;
+        height: 75px;
+        min-width: 75px;
+    }
+
+    .newCustomerForm {
+        width: 100%;
+    }
+
+    .genderContainer {
+        gap: 12px;
+    }
+
+    .genderContainer label {
+        min-width: 85px;
+    }
+}
+
+
+/* Doctor Listing inside Appointment Page */
+
+.appointmentDoctorList {
+    width: 600px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.appointmentDoctorList .doctorCard {
+    width: 100%;
+}
+
+
+/* Location and Slot Selection */
+
+.bookingStepContainer {
+    width: 550px;
+    max-width: 100%;
+    margin: auto;
+    padding: 25px;
+
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.bookingStepContainer h2 {
+    color: #984692;
+    margin-bottom: 15px;
+}
+
+.bookingStepContainer h3 {
+    color: #984692;
+    margin: 25px 0 12px;
+}
+
+.bookingStepContainer p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.bookingOptions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.bookingOptions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #df3991;
+    border-radius: 9px;
+
+    background-color: white;
+    color: #222;
+
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.bookingOptions button:hover,
+.bookingOptions button.selectedBookingOption {
+    background-color: #f9e5f1;
+    color: #984692;
+    border-color: #984692;
+}
+
+.bookingStepContainer .continueBtn {
+    margin-top: 25px;
+}
+
+.bookingStepContainer .continueBtn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .appointmentDoctorList {
+        width: 100%;
+    }
+
+    .bookingStepContainer {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .bookingOptions button {
+        padding: 9px 11px;
+        font-size: 14px;
+    }
+}
