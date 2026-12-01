@@ -1,0 +1,217 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Main Page */
+
+.add-doctor-page {
+    min-height: 100%;
+    padding: 28px 34px 20px;
+    background: #fcf7fc;
+    color: #282536;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Form Card */
+
+.doctor-form {
+    padding: 28px;
+    border: 1px solid #eadfea;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 18px #54245408;
+}
+
+.doctor-form h2 {
+    margin: 0 0 25px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Form Grid */
+
+.doctor-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 20px;
+}
+
+.doctor-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    color: #302c3c;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.doctor-form-grid em {
+    color: #df2da4;
+    font-style: normal;
+}
+
+/* Input Fields */
+
+.doctor-form-grid input,
+.doctor-form-grid select,
+.doctor-form-grid textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #302c3c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.doctor-form-grid input::placeholder,
+.doctor-form-grid textarea::placeholder {
+    color: #aaa5b2;
+}
+
+.doctor-form-grid input:focus,
+.doctor-form-grid select:focus,
+.doctor-form-grid textarea:focus {
+    border-color: #984b98;
+    box-shadow: 0 0 0 2px #984b9818;
+}
+
+.doctor-form-grid select {
+    cursor: pointer;
+}
+
+.doctor-form-grid select:disabled {
+    background: #f7f4f8;
+    color: #aaa5b2;
+    cursor: not-allowed;
+}
+
+.doctor-form-grid textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* Full Width Field */
+
+.doctor-full-field {
+    grid-column: 1 / -1;
+}
+
+/* Profile Image Upload */
+
+.doctor-file-input {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    color: #858091;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.doctor-file-input svg {
+    flex-shrink: 0;
+    color: #984b98;
+}
+
+.doctor-file-input span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.doctor-file-input input {
+    display: none;
+}
+
+/* Firebase Note */
+
+.doctor-form-note {
+    margin-top: 25px;
+    padding: 13px 15px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    background: #fcf7fc;
+    color: #858091;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Form Buttons */
+
+.doctor-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0e8f0;
+}
+
+.doctor-submit-btn {
+    min-height: 40px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(110deg, #984b98, #d52e9f);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.doctor-submit-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+
+    .add-doctor-page {
+        padding: 22px 18px;
+    }
+
+    .doctor-form {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .add-doctor-page {
+        padding: 18px 12px;
+    }
+
+    .doctor-form {
+        padding: 17px;
+    }
+
+    .doctor-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .doctor-full-field {
+        grid-column: auto;
+    }
+
+    .doctor-form-actions {
+        flex-wrap: wrap;
+    }
+
+}

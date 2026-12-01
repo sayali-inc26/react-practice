@@ -1,0 +1,70 @@
+.distribution {
+    padding: 22px 23px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction:column ;
+    margin: 0px;
+
+}
+
+.distribution .panel-head>b {
+    font-size: 19px
+}
+
+.donut {
+    height: 235px;
+    position: relative;
+    margin-top: 4px
+}
+
+.donut-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    pointer-events: none
+}
+
+.donut-label strong {
+    font-size: 29px
+}
+
+.donut-label span {
+    font-size: 10px;
+    color: #898594;
+    margin-top: 5px
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 0 20px;
+    color: #898594;
+    font-size: 10px
+}
+
+.legend span:first-child {
+    color: #984b98
+}
+
+.legend span:last-child {
+    color: #c99ac8
+}
+
+.distribution-foot {
+    border-top: 1px solid var(--border);
+    margin: 0 -23px;
+    padding: 15px 10px;
+    display: flex;
+    justify-content: space-around;
+    color: #898594;
+    font-size: 10px
+}
+
+.distribution-foot b {
+    color: #292735;
+    margin-left: 4px
+}

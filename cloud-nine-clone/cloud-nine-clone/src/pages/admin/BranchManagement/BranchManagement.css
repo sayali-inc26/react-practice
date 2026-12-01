@@ -1,0 +1,192 @@
+ .branch-page {
+    min-height: 100%;
+    padding: 28px 34px 20px;
+    background: #fcf7fc;
+    color: #282536;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.branch-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 48px;
+    border-bottom: 1px solid #eadfea;
+    margin-bottom: 24px;
+    color: #858091;
+    font-size: 13px;
+}
+
+.branch-tabs button {
+    height: 48px;
+    border: 0;
+    border-bottom: 2px solid #df2da4;
+    background: transparent;
+    color: #984b98;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.branch-tabs b {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: #f8eaf7;
+    color: #984b98;
+}
+
+.branch-tools {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 140px;
+    gap: 14px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #eadfea;
+}
+
+.branch-tools select,
+.modal-grid select {
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    background: #fff;
+    color: #302c3c;
+    outline: none;
+}
+
+.branch-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.branch-avatar {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f8eafa;
+    color: #984b98;
+    font-weight: 600;
+}
+
+.branch-name strong {
+    display: block;
+    font-size: 13px;
+}
+
+.branch-name small {
+    display: block;
+    margin-top: 6px;
+    color: #858091;
+    font-size: 10px;
+}
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #21132370;
+}
+
+.branch-modal {
+    width: min(720px, 100%);
+    padding: 25px 26px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 15px 45px #00000025;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-head button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #777284;
+    cursor: pointer;
+}
+
+.branch-modal > p {
+    margin: 12px 0 22px;
+    color: #858091;
+    font-size: 13px;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.modal-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #302c3c;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.modal-grid em {
+    color: #df2da4;
+    font-style: normal;
+}
+
+.modal-grid input {
+    height: 42px;
+    width: 100%;
+    padding: 0 11px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    outline: none;
+}
+
+.modal-grid input:focus,
+.modal-grid select:focus {
+    border-color: #984b98;
+    box-shadow: 0 0 0 2px #984b9818;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+@media (max-width: 850px) {
+    .branch-page {
+        padding: 22px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .branch-tools,
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .branch-modal {
+        padding: 20px 17px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}

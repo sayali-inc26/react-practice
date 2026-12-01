@@ -1,0 +1,117 @@
+ .add-hospital-page {
+    min-height: 100%;
+    padding: 28px 34px;
+    background: #fcf7fc;
+    color: #282536;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.hospital-form {
+    padding: 28px;
+    border: 1px solid #eadfea;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 18px #54245408;
+}
+
+.hospital-form h2 {
+    margin: 0 0 24px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 20px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #302c3c;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.form-grid em {
+    color: #df2da4;
+    font-style: normal;
+}
+
+.form-grid input,
+.form-grid textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #302c3c;
+    font: inherit;
+}
+
+.form-grid input:focus,
+.form-grid textarea:focus {
+    border-color: #984b98;
+    box-shadow: 0 0 0 2px #984b9818;
+}
+
+.form-grid textarea {
+    resize: vertical;
+}
+
+.full-field {
+    grid-column: 1 / -1;
+}
+
+.file-input {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #eadfea;
+    border-radius: 7px;
+    color: #858091;
+}
+
+.file-input input {
+    min-height: auto;
+    padding: 8px 0;
+    border: 0;
+}
+
+.file-name {
+    color: #00845d;
+    font-size: 11px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #f0e8f0;
+}
+
+@media (max-width: 700px) {
+    .add-hospital-page {
+        padding: 20px 15px;
+    }
+
+    .hospital-form {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-field {
+        grid-column: auto;
+    }
+}

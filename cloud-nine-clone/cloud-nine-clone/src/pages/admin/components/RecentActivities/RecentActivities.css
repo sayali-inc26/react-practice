@@ -1,0 +1,85 @@
+.activities {
+    padding: 22px 23px;
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    margin: 0px;
+}
+.panel-head{
+    display: flex;
+}
+.activity-list {
+    margin-top: 25px
+}
+
+.activity {
+    display: flex;
+    gap: 13px;
+    min-height: 83px;
+    position: relative
+}
+
+.activity:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 37px;
+    bottom: -2px;
+    width: 1px;
+    background: var(--border)
+}
+
+.activity-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    background: #f8eafa;
+    color: #984b98
+}
+
+.activity-icon.doctor {
+    background: #def8ed;
+    color: #07966b
+}
+
+.activity-icon.patient {
+    background: #e3f1ff;
+    color: #3189d7
+}
+
+.activity>div:last-child {
+    padding-top: 3px;
+    min-width: 0
+}
+
+.activity strong,
+.activity span,
+.activity small {
+    display: block
+}
+
+.activity strong {
+    font-size: 11px
+}
+
+.activity span {
+    font-size: 10px;
+    color: #858190;
+    margin-top: 6px;
+    overflow-wrap: anywhere
+}
+
+.activity small {
+    font-size: 9px;
+    color: #96919e;
+    margin-top: 8px
+}
+
+.no-activity {
+    font-size: 12px;
+    color: #858190
+}

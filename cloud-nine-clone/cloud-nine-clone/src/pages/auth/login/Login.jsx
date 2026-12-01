@@ -224,7 +224,7 @@ export default function Login() {
                         {/* OTP Login */}
 
                         <Link
-                            to="/login/otp"
+                            to="/adminDashboard"
                             className="otpButton"
                         >
                             <KeyRound size={17} />

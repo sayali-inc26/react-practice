@@ -1,0 +1,188 @@
+.topbar {
+    height: 88px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px
+}
+
+.heading,
+.top-actions {
+    display: flex;
+    align-items: center
+}
+
+.heading {
+    gap: 22px
+}
+
+.heading h1 {
+    font-size: 19px;
+    margin: 0
+}
+
+.heading p {
+    font-size: 12px;
+    color: #898594;
+    margin: 5px 0 0
+}
+
+.heading p span {
+    margin: 0 7px
+}
+
+.heading p b {
+    color: #984b98;
+    font-weight: 500
+}
+
+.collapse,
+.mobile-menu,
+.bell {
+    border: 0;
+    background: transparent;
+    color: #5f5c6c
+}
+
+.collapse {
+    display: grid;
+    place-items: center
+}
+
+.mobile-menu {
+    display: none
+}
+
+.top-actions {
+    gap: 24px
+}
+
+.search {
+    height: 39px;
+    width: 274px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    background: #fbf8fb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #898594
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    font-size: 12px
+}
+
+.search button {
+    border: 0;
+    background: none;
+    font-size: 20px;
+    color: #888
+}
+
+.bell {
+    position: relative
+}
+
+.bell i {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    background: #df2da4;
+    color: white;
+    font-size: 9px;
+    font-style: normal;
+    border-radius: 50%;
+    padding: 3px 5px
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1px solid var(--border);
+    padding-left: 22px
+}
+
+.profile>b {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #67345f;
+    color: #fff;
+    font-size: 12px
+}
+
+.profile strong,
+.profile small {
+    display: block;
+    white-space: nowrap
+}
+
+.profile strong {
+    font-size: 12px
+}
+
+.profile small {
+    font-size: 10px;
+    color: #898594;
+    margin-top: 4px
+}
+
+@media(max-width:900px) {
+    .topbar {
+        padding: 0 18px
+    }
+
+    .collapse {
+        display: none
+    }
+
+    .mobile-menu {
+        display: block
+    }
+
+    .heading {
+        gap: 10px
+    }
+}
+
+@media(max-width:650px) {
+    .topbar {
+        height: auto;
+        min-height: 76px;
+        padding: 12px;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    .top-actions {
+        gap: 12px
+    }
+
+    .search {
+        width: min(48vw, 220px)
+    }
+
+    .profile {
+        padding-left: 9px
+    }
+
+    .profile div,
+    .profile>svg {
+        display: none
+    }
+}
