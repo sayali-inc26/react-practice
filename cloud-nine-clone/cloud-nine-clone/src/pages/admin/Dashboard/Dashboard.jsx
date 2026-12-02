@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 
 import { signOut } from "firebase/auth";
-import { auth, useFirebase } from "../../../firebase/firebase";
+// import { auth, useFirebase } from "../../../firebase/firebase";
 
 import Sidebar from "../../admin/components/Sidebar/Sidebar";
 import Topbar from "../../admin/components/Topbar/Topbar";
@@ -17,10 +17,10 @@ import BranchManagement from "../BranchManagement/BranchManagement";
 import DoctorManagement from "../DoctorManagement/DoctorManagement"
 import AddDoctor from "../AddDoctor/AddDoctor";
 
-import {
-    subscribeDashboard,
-    updateApproval
-} from "../../../services/adminService";
+// import {
+//     subscribeDashboard,
+//     updateApproval
+// } from "../../../services/adminService";
 
 import { exportReport } from "../../../utils/exportReport";
 
@@ -49,10 +49,10 @@ export default function Dashboard() {
     const [toast, setToast] = useState("");
     const [error, setError] = useState("");
 
-    // Subscribe to Dashboard Data
-    useEffect(() => {
-        return subscribeDashboard(setData, setError);
-    }, []);
+    // // Subscribe to Dashboard Data
+    // useEffect(() => {
+    //     return subscribeDashboard(setData, setError);
+    // }, []);
 
     // Handle Logout
     useEffect(() => {
@@ -105,7 +105,7 @@ export default function Dashboard() {
 
         try {
 
-            await updateApproval(item.type, item.id, status);
+            // await updateApproval(item.type, item.id, status);
 
             if (!useFirebase) {
 

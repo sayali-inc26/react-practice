@@ -28,17 +28,17 @@ const groups = [
             { name: "Patient Management", icon: UserRound },
             { name: "Staff Accounts", icon: UserRoundCog },
             { name: "Appointment Management", icon: CalendarDays },
-            { name: "Specialties Management", icon: HeartPulse },
-            { name: "Reports & Analytics", icon: ChartNoAxesCombined }
+            // { name: "Specialties Management", icon: HeartPulse },
+            // { name: "Reports & Analytics", icon: ChartNoAxesCombined }
         ]
     },
     {
         title: "ADMINISTRATION",
         items: [
             { name: "Notifications", icon: Bell, count: "4" },
-            { name: "Audit Logs", icon: ClipboardList },
+            // { name: "Audit Logs", icon: ClipboardList },
             { name: "Security & Settings", icon: ShieldCheck },
-            { name: "System Settings", icon: Settings2 }
+            // { name: "System Settings", icon: Settings2 }
         ]
     }
 ];
