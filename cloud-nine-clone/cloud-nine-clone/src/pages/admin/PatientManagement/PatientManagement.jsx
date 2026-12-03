@@ -21,10 +21,10 @@ const patientData = [
 
 export default function PatientManagement({ onNavigate }) {
 
-    const [patient] = useState(patientData);
+    const [patients] = useState(patientData);
 
     const [search, setSearch] = useState("");
-    const [status, setStatus] = useState("All stauses");
+    const [status, setStatus] = useState("All statuses");
     const [date, setDate] = useState("");
 
     const [page, setPage] = useState(1);
@@ -32,14 +32,14 @@ export default function PatientManagement({ onNavigate }) {
 
     const pageSize = 5;
 
-    const registered = [...new Set(patient.map(x => x.registered))];
+    // const registered = [...new Set(patients.map(x => x.registered))];
 
-    const activeCount = patient.filter(
+    const activeCount = patients.filter(
         x => x.status === "Active"
     ).length;
 
     const filtered = useMemo(() => {
-        return patient.filter((patient) => {
+        return patients.filter((patient) => {
             const matchesSearch =
                 `${patient.name} ${patient.id} ${patient.email} ${patient.phone}`
                     .toLowerCase()
@@ -54,7 +54,7 @@ export default function PatientManagement({ onNavigate }) {
                 matchesStatus
             );
         });
-    }, [patient, search, registered, status]);
+    }, [patients, search, status]);
 
     const pages = Math.max(
         1,
@@ -112,7 +112,7 @@ export default function PatientManagement({ onNavigate }) {
 
                 <div className="patient-tabs">
                     <button className="patient-tab active">
-                        All Patients <b>{patient.length}</b>
+                        All Patients <b>{patients.length}</b>
                     </button>
 
                     <span>{activeCount} active</span>
@@ -134,14 +134,14 @@ export default function PatientManagement({ onNavigate }) {
                                 resetPage(() => setStatus(e.target.value))
                             }
                         >
-                            <option value="">All statuses</option>
-                            <option value="">Active</option>
-                            <option value="">Inactive</option>
+                            <option>All statuses</option>
+                            <option>Active</option>
+                            <option >Inactive</option>
                         </select>
                     </div>
 
                     <div className="patient-table-scroll">
-                        <table className="doctor-data-table">
+                        <table className="patient-data-table">
                             <thead>
                                 <tr>
                                     {[
@@ -169,7 +169,7 @@ export default function PatientManagement({ onNavigate }) {
                                         <td>
                                             <div className="patient-info">
 
-                                                <div className={`patient-avatat patient-avatr-${index % 3}`}>
+                                                <div className={`patient-avatar patient-avatr-${index % 3}`}>
                                                     {patient.initials}
                                                 </div>
 
@@ -228,7 +228,7 @@ export default function PatientManagement({ onNavigate }) {
 
                                 {visible.length === 0 && (
                                     <tr>
-                                        <td colSpan="6" className="patient-empty-row">
+                                        <td colSpan="7" className="patient-empty-row">
                                             No patients found.
                                         </td>
                                     </tr>
@@ -250,7 +250,7 @@ export default function PatientManagement({ onNavigate }) {
 
                 </div>
 
-                <div className="doctor-page-note">
+                <div className="patient-page-note">
                      © 2026 Cloudnine Healthcare. All rights reserved.
                 </div>
             </div>

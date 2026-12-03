@@ -201,13 +201,17 @@ export default function Login() {
 
                             {/* Sign In */}
 
-                            <button
-                                type="submit"
-                                className="signInButton"
+                            <Link
+                                to="/doctorDashboard"
                             >
-                                Sign In
-                                <ArrowRight size={18} />
-                            </button>
+                                <button
+                                    type="submit"
+                                    className="signInButton"
+                                >
+                                    Sign In
+                                    <ArrowRight size={18} />
+                                </button>
+                            </Link>
 
                         </form>
 

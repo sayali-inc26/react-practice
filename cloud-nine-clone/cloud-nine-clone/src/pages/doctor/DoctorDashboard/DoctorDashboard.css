@@ -1,0 +1,56 @@
+
+
+
+* {
+    box-sizing: border-box;
+}
+
+.mainDoctorDoashboard {
+    min-height: 100vh;
+}
+
+/* Main Area */
+
+.doctorMain {
+    margin-left: 255px;
+    min-height: 100vh;
+    min-width: 0;
+    background: #fcf7fc;
+    transition: margin-left 0.25s ease;
+}
+
+.mainDoctorDoashboard .main {
+    margin-left: 80px;
+}
+
+/* Page Content */
+
+.page-content {
+    padding: 25px;
+    min-width: 0;
+}
+
+/* Empty Page */
+
+.empty-page {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+
+    .doctorMain,
+    .mainDoctorDoashboard .doctorMain {
+        margin-left: 0;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+}

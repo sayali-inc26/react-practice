@@ -14,6 +14,8 @@ import Login from "../pages/auth/login/Login";
 // Admin
 import Dashboard from "../pages/admin/Dashboard/Dashboard";
 
+import DoctorDashboard from "../pages/doctor/DoctorDashboard/DoctorDashboard";
+
 export default function AppRoutes() {
     return (
         <Routes>
@@ -33,6 +35,8 @@ export default function AppRoutes() {
 
             {/* Admin Dashboard */}
             <Route path="/adminDashboard" element={<Dashboard />} />
+
+            <Route path= "/doctorDashboard" element={<DoctorDashboard/>}/>
 
             {/* Invalid Route */}
             <Route path="*" element={<Navigate to="/home" replace />} />

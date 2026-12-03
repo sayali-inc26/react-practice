@@ -1,10 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
-
 import { X } from "lucide-react";
-
 import { signOut } from "firebase/auth";
-// import { auth, useFirebase } from "../../../firebase/firebase";
 
 import Sidebar from "../../admin/components/Sidebar/Sidebar";
 import Topbar from "../../admin/components/Topbar/Topbar";
@@ -13,20 +10,13 @@ import DashboardHome from "../DashboardHome/DashboardHome";
 import HospitalManagement from "../HospitalManagement/HospitalManagement";
 import AddHospital from "../AddHospital/AddHospital";
 import BranchManagement from "../BranchManagement/BranchManagement";
-
-import DoctorManagement from "../DoctorManagement/DoctorManagement"
+import DoctorManagement from "../DoctorManagement/DoctorManagement";
 import AddDoctor from "../AddDoctor/AddDoctor";
-
-// import {
-//     subscribeDashboard,
-//     updateApproval
-// } from "../../../services/adminService";
+import PatientManagement from "../PatientManagement/PatientManagement";
 
 import { exportReport } from "../../../utils/exportReport";
-
 import "./Dashboard.css";
 
-// Initial dashboard data
 const empty = {
     hospitals: [],
     doctors: [],
@@ -37,7 +27,6 @@ const empty = {
 
 export default function Dashboard() {
 
-    // State Management
     const [data, setData] = useState(empty);
     const [search, setSearch] = useState("");
 
@@ -49,18 +38,11 @@ export default function Dashboard() {
     const [toast, setToast] = useState("");
     const [error, setError] = useState("");
 
-    // // Subscribe to Dashboard Data
-    // useEffect(() => {
-    //     return subscribeDashboard(setData, setError);
-    // }, []);
-
-    // Handle Logout
+    // Logout
     useEffect(() => {
 
         const fn = () => {
-            if (useFirebase && auth) {
-                signOut(auth);
-            }
+            signOut(auth);
         };
 
         window.addEventListener("cloudnine-logout", fn);
@@ -71,25 +53,25 @@ export default function Dashboard() {
 
     }, []);
 
-    // Hide Toast Automatically
+    // Hide Toast
     useEffect(() => {
 
         if (!toast) return;
 
-        const t = setTimeout(() => {
+        const timer = setTimeout(() => {
             setToast("");
         }, 3500);
 
-        return () => clearTimeout(t);
+        return () => clearTimeout(timer);
 
     }, [toast]);
 
-    // Calculate Pending Approvals
+    // Pending Approvals
     const pending =
         data.doctors.filter(x => x.status === "pending").length +
         data.hospitals.filter(x => x.status === "pending").length;
 
-    // Filter Activities
+    // Recent Activities Search
     const activities = useMemo(() => {
 
         return data.activities.filter(x =>
@@ -100,38 +82,23 @@ export default function Dashboard() {
 
     }, [data.activities, search]);
 
-    // Approve or Reject Hospital / Doctor
+    // Approve or Reject
     async function decide(item, status) {
 
-        try {
+        const key = item.type === "Doctor" ? "doctors" : "hospitals";
 
-            // await updateApproval(item.type, item.id, status);
+        setData(old => ({
+            ...old,
+            [key]: old[key].map(x =>
+                x.id === item.id ? { ...x, status } : x
+            )
+        }));
 
-            if (!useFirebase) {
+        setToast(`${item.title || item.name} ${status}.`);
 
-                const key =
-                    item.type === "Doctor" ? "doctors" : "hospitals";
-
-                setData(old => ({
-                    ...old,
-                    [key]: old[key].map(x =>
-                        x.id === item.id ? { ...x, status } : x
-                    )
-                }));
-
-            }
-
-            setToast(`${item.title || item.name} ${status}.`);
-
-        } catch (e) {
-
-            setToast(`Update failed: ${e.message}`);
-
-        }
     }
 
-    // Render Selected Page
-
+    // Page Navigation
     function renderPage() {
 
         switch (active) {
@@ -150,34 +117,23 @@ export default function Dashboard() {
 
             case "Hospital Management":
             case "All Hospitals":
-                return (
-                    <HospitalManagement
-                        onNavigate={setActive}
-                    />
-                );
+                return <HospitalManagement onNavigate={setActive} />;
 
             case "Add Hospital":
-                return (
-                    <AddHospital
-                        onNavigate={setActive}
-                    />
-                );
+                return <AddHospital onNavigate={setActive} />;
 
             case "Branch Management":
             case "Manage Branches":
-                return (
-                    <BranchManagement
-                        onNavigate={setActive}
-                    />
-                );
+                return <BranchManagement onNavigate={setActive} />;
 
             case "Doctor Management":
                 return <DoctorManagement onNavigate={setActive} />;
 
             case "Add Doctor":
                 return <AddDoctor onNavigate={setActive} />;
+
             case "Patient Management":
-                return <PatientManagement />;
+                return <PatientManagement onNavigate={setActive} />;
 
             default:
                 return (
@@ -189,12 +145,10 @@ export default function Dashboard() {
         }
     }
 
-
     return (
 
         <div className={`shell ${collapsed ? "is-collapsed" : ""}`}>
 
-            {/* Sidebar */}
             <Sidebar
                 collapsed={collapsed}
                 active={active}
@@ -203,10 +157,8 @@ export default function Dashboard() {
                 setMobile={setMobile}
             />
 
-            {/* Main Content */}
             <main className="main">
 
-                {/* Common Topbar */}
                 <Topbar
                     collapsed={collapsed}
                     setCollapsed={setCollapsed}
@@ -217,7 +169,6 @@ export default function Dashboard() {
                     active={active}
                 />
 
-                {/* Page Content */}
                 <div className="page-content">
 
                     {error && (
@@ -230,7 +181,6 @@ export default function Dashboard() {
 
             </main>
 
-            {/* Toast Notification */}
             {toast && (
 
                 <div className="toast">
