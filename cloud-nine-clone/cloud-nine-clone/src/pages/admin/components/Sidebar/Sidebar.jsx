@@ -36,9 +36,7 @@ const groups = [
         title: "ADMINISTRATION",
         items: [
             { name: "Notifications", icon: Bell, count: "4" },
-            // { name: "Audit Logs", icon: ClipboardList },
             { name: "Security & Settings", icon: ShieldCheck },
-            // { name: "System Settings", icon: Settings2 }
         ]
     }
 ];
