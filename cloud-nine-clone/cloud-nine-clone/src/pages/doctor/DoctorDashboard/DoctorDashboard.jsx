@@ -1,103 +1,99 @@
-import { useEffect, useMemo, useState } from "react";
 
-import { X } from "lucide-react"
+import { useState } from "react";
 
-import "./DoctorDashboard.css"
-
-import DoctorSidebar from "../components/DoctorSidebar/DoctorSidebar"
+import DoctorSidebar from "../components/DoctorSidebar/DoctorSidebar";
 import DoctorTopbar from "../components/DoctorTopbar/DoctorTopbar";
 
 import DoctorDashboardHome from "../DoctorDashboardHome/DoctorDashboardHome";
 import DoctorAppointments from "../DoctorAppointments/DoctorAppointments";
 
-
-const empty = {
-    appointments: []
-}
-
+import "./DoctorDashboard.css";
 
 export default function DoctorDashboard() {
 
-    const [data, setData] = useState(empty);
-    const [search, setSearch] = useState("");
+    const [active, setActive] = useState("Dashboard");
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
 
     const [collapsed, setCollapsed] = useState(false);
     const [mobile, setMobile] = useState(false);
 
-    const [active, setActive] = useState("Dashboard");
-
-    const [toast, setToast] = useState("");
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-
-        if (!toast) return;
-
-        const t = setTimeout(() => {
-            setToast("");
-        }, 3500);
-
-        return () => clearTimeout(t);
-
-    }, [toast]);
-
+    // Display selected page
     function renderPage() {
 
         switch (active) {
 
-            case "Doctor DashboardHome":
+            case "Dashboard":
                 return (
-                    <DoctorDashboardHome />
+                    <DoctorDashboardHome
+                        onNavigate={setActive}
+                        onViewAppointment={(item) => {
+                            setSelectedAppointment(item);
+                            setActive("My Appointments");
+                        }}
+                    />
                 );
 
-            case "Doctor Appointments":
+            case "My Appointments":
                 return <DoctorAppointments onNavigate={setActive} />;
 
-
-            default:
+            case "My Profile":
                 return (
                     <div className="empty-page">
-                        <h2>{active}</h2>
-                        <p>This section is under development.</p>
+                        <h2>My Profile</h2>
+                        <p>Profile section is under development.</p>
                     </div>
                 );
+
+            case "Notifications":
+                return (
+                    <div className="empty-page">
+                        <h2>Notifications</h2>
+                        <p>Notifications section is under development.</p>
+                    </div>
+                );
+
+            case "Settings":
+                return (
+                    <div className="empty-page">
+                        <h2>Settings</h2>
+                        <p>Settings section is under development.</p>
+                    </div>
+                );
+
+            default:
+                return <DoctorDashboardHome />;
         }
     }
+
     return (
-        <>
-            
 
-            <div className="mainDoctorDoashboard">
-                <DoctorSidebar />
+        <div className={`mainDoctorDashboard ${collapsed ? "is-collapsed" : ""}`}>
 
-                <main className="doctorMain">
-                    <DoctorTopbar />
-                    <div className="page-content">
+            {/* Sidebar */}
+            <DoctorSidebar
+                collapsed={collapsed}
+                active={active}
+                setActive={setActive}
+                mobile={mobile}
+                setMobile={setMobile}
+            />
 
-                        {error && (
-                            <p className="error">{error}</p>
-                        )}
+            {/* Main Content */}
+            <main className="doctorMain">
 
-                        {renderPage()}
+                <DoctorTopbar
+                    collapsed={collapsed}
+                    setCollapsed={setCollapsed}
+                    setMobile={setMobile}
+                    active={active}
+                />
 
-                    </div>
-                </main>
-                {toast && (
+                <div className="page-content">
+                    {renderPage()}
+                </div>
 
-                    <div className="toast">
+            </main>
 
-                        {toast}
-
-                        <button onClick={() => setToast("")}>
-                            <X size={14} />
-                        </button>
-
-                    </div>
-
-                )}
-            </div>
-
-
-        </>
-    )
+        </div>
+    );
 }

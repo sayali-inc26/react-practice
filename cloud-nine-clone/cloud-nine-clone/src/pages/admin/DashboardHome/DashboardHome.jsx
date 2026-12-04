@@ -7,12 +7,12 @@ import {
     MapPin
 } from "lucide-react";
 
-import StatCard from "../components/StatCard/StatCard";
-import WelcomeBanner from "../components/WelcomeBanner/WelcomeBanner";
-import AppointmentAnalytics from "../components/AppointmentAnalytics/AppointmentAnalytics";
-import HospitalDistribution from "../components/HospitalDistribution/HospitalDistribution";
-import PendingApprovals from "../components/PendingApprovals/PendingApprovals";
-import RecentActivities from "../components/RecentActivities/RecentActivities";
+import StatCard from "./components/StatCard/StatCard";
+import WelcomeBanner from "./components/WelcomeBanner/WelcomeBanner";
+import AppointmentAnalytics from "./components/AppointmentAnalytics/AppointmentAnalytics";
+import HospitalDistribution from "./components/HospitalDistribution/HospitalDistribution";
+import PendingApprovals from "./components/PendingApprovals/PendingApprovals";
+import RecentActivities from "./components/RecentActivities/RecentActivities";
 
 import "./DashboardHome.css";
 

@@ -1,7 +1,7 @@
 
 import { CalendarDays, ShieldCheck } from "lucide-react";
 
-import welcomeBanner from "../../../../assets/admin/welcome-banner.png"
+import welcomeBanner from "../../../../../assets/admin/welcome-banner.png"
 
 import "./WelcomeBanner.css";
 

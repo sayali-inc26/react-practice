@@ -1,0 +1,119 @@
+
+.filter-box {
+    background: white;
+    border: 1px solid #e9deeb;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(50, 20, 50, 0.05);
+}
+
+/* Tabs */
+
+.filter-tabs {
+    display: flex;
+    gap: 5px;
+    width: fit-content;
+    padding: 5px;
+    background: #f4edf6;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.filter-tabs button {
+    border: none;
+    background: transparent;
+    padding: 10px 25px;
+    border-radius: 11px;
+    color: #66536e;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.filter-tabs button.selected {
+    background: white;
+    color: #29202e;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Search and filters */
+
+.filter-options {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border: 1px solid #e3d8e7;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+    color: #75627d;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 13px 0;
+    font-size: 15px;
+}
+
+.filter-options select,
+.filter-options input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e3d8e7;
+    border-radius: 12px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+}
+
+.filter-options select:focus,
+.filter-options input:focus,
+.search-box:focus-within {
+    border-color: #c34ac1;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .filter-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-box {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-box {
+        padding: 15px;
+    }
+
+    .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .filter-tabs button {
+        white-space: nowrap;
+        padding: 10px 14px;
+    }
+
+    .filter-options {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        grid-column: span 1;
+    }
+}

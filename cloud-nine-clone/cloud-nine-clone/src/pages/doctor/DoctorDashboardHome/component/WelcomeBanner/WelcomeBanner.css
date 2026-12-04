@@ -1,0 +1,79 @@
+.welcome {
+    min-height: 186px;
+    background: #f8eafa;
+    border: 1px solid #efdfef;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.textContent{
+    padding: 28px 32px
+}
+
+.welcome > div:first-child {
+    position: relative;
+    z-index: 2
+}
+
+.welcome small {
+    color: #a04f9d;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.welcome h2 {
+    margin: 14px 0 10px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #63345f
+}
+
+.welcome p {
+    color: #898392;
+    font-size: 13px;
+    margin: 0
+}
+
+
+
+.welcome span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: #714c70;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.viewAppointments{
+    height: 50px;
+    width: fit-content;
+    padding: 10px 20px;
+    margin-right: 40px;
+    border: none;
+    border-radius: 15px;
+    background-color:#a04f9d;
+    color: white;
+}
+
+
+@media(max-width:700px) {
+    .welcome {
+        padding: 22px
+    }
+
+    .welcome h2 {
+        font-size: 22px
+    }
+
+  
+}

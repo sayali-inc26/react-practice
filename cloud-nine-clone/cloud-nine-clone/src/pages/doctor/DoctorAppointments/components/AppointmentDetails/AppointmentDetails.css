@@ -1,0 +1,301 @@
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.appointment-modal {
+    width: 720px;
+    max-width: 100%;
+    max-height: 95vh;
+    overflow-y: auto;
+    background: #faf7fc;
+    border: 1px solid #e8ddea;
+    border-radius: 17px;
+    padding: 25px 30px;
+}
+
+/* Header */
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    padding-right: 25px;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.modal-header p {
+    color: #75647f;
+    margin: 0;
+}
+
+.modal-header p strong {
+    color: #21152a;
+}
+
+.modal-close {
+    position: absolute;
+    right: -15px;
+    top: -12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* Sections */
+
+.modal-section {
+    border-bottom: 1px solid #e8ddea;
+    padding: 25px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-section h4,
+.reschedule-box h4 {
+    color: #776281;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 18px;
+    letter-spacing: 0.5px;
+}
+
+/* Patient */
+
+.modal-patient {
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
+    gap: 16px;
+    background: #f6f2f8;
+    border: 1px solid #e8ddea;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.modal-avatar {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 50%;
+    background: #f4e4f7;
+    color: #942bb0;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-patient-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.modal-patient-details h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.modal-patient-details p {
+    color: #776281;
+    margin: 0;
+}
+
+.patient-contact {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.patient-contact span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #776281;
+    overflow-wrap: anywhere;
+}
+
+.patient-contact svg,
+.info-card label svg {
+    color: #9435b1;
+    flex-shrink: 0;
+}
+
+/* Appointment Information */
+
+.appointment-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.info-card {
+    border: 1px solid #e8ddea;
+    border-radius: 16px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.info-card label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #776281;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    margin: 0;
+    color: #20142a;
+    line-height: 1.6;
+}
+
+.full-info {
+    margin-top: 16px;
+}
+
+.type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.type.clinic {
+    background: #fce8f1;
+    color: #a82d76;
+}
+
+.type.online {
+    background: #f1e8ff;
+    color: #8734bb;
+}
+
+/* Reschedule */
+
+.reschedule-box {
+    padding: 20px 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.reschedule-box h4 {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.reschedule-box label {
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #776281;
+}
+
+.reschedule-box input {
+    padding: 12px;
+    border: 1px solid #e8ddea;
+    border-radius: 10px;
+}
+
+/* Buttons */
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.modal-actions > div {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.accept-btn {
+    background: #9134a9;
+    color: white;
+}
+
+.reject-btn {
+    background: #df2045;
+    color: white;
+}
+
+.reschedule-btn {
+    background: #f4e8f7;
+    color: #8734a2;
+}
+
+.close-btn {
+    background: white;
+    color: #55445f;
+    border: 1px solid #e8ddea !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .appointment-modal {
+        padding: 20px;
+    }
+
+    .appointment-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-contact {
+        flex-direction: column;
+    }
+
+    .modal-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .modal-actions > div {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}

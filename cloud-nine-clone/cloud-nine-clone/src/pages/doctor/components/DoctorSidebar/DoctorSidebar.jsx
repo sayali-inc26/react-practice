@@ -1,3 +1,4 @@
+
 import {
     Grid2X2,
     Calendar,
@@ -9,146 +10,119 @@ import {
     X
 } from "lucide-react";
 
-import "./DoctorSidebar.css"
+import "./DoctorSidebar.css";
 
 const groups = [
     {
         title: "CLINICAL MENU",
         items: [
-            { name: "Dashboard",icon:Grid2X2 },
-            { name: "My Appointments", icon: Calendar},
-            { name: "My Profile",icon:UserRound}
+            { name: "Dashboard", icon: Grid2X2 },
+            { name: "My Appointments", icon: Calendar },
+            { name: "My Profile", icon: UserRound }
         ]
     },
     {
-        title:"PREFERENCES",
+        title: "PREFERENCES",
         items: [
             { name: "Notifications", icon: Bell, count: "4" },
-            { name: "Settings", icon: ShieldCheck },
+            { name: "Settings", icon: ShieldCheck }
         ]
     }
-]
+];
 
-export default function DoctorSidebar(
-    collapsed,
+export default function DoctorSidebar({
     active,
     setActive,
     mobile,
     setMobile
-) {
+}) {
 
-     function isActive(itemName) {
-
-        if (active === itemName) {
-            return true;
-        }
-
-       
-
-        
-
-        return false;
-    }
     return (
-        <>
-            <aside
-                className="sidebar-main"
-            >
+        <aside className={`sidebar-main-doctor ${mobile ? "mobile-show" : ""}`}>
 
-                {/* Logo */}
-                <div className="brand">
+            {/* Logo */}
+            <div className="brand">
+                <HeartPulse className="logo-icon" size={34} />
 
-                    <HeartPulse className="logo-icon" size={34} />
-
-                    <div className="brand-text">
-                        <b>cloud<span>nine</span></b>
-                        <small>YOUR CARE. OUR COMMITMENT.</small>
-                    </div>
-
-                    <button
-                        className="close-side"
-                        onClick={() => setMobile(false)}
-                    >
-                        <X size={21} />
-                    </button>
-
+                <div className="brand-text">
+                    <b>cloud<span>nine</span></b>
+                    <small>YOUR CARE. OUR COMMITMENT.</small>
                 </div>
 
-                {/* Navigation */}
-                <nav className="side-nav">
+                <button
+                    className="close-side-doctor"
+                    onClick={() => setMobile(false)}
+                >
+                    <X size={21} />
+                </button>
+            </div>
 
-                    {groups.map((group) => (
+            {/* Sidebar Menu */}
+            <nav className="side-nav">
 
-                        <section
-                            className="nav-group"
-                            key={group.title}
-                        >
+                {groups.map((group) => (
 
-                            <h5>{group.title}</h5>
+                    <section className="nav-group" key={group.title}>
 
-                            {group.items.map((item) => {
+                        <h5>{group.title}</h5>
 
-                                const Icon = item.icon;
+                        {group.items.map((item) => {
 
-                                return (
+                            const Icon = item.icon;
 
-                                    <button
-                                        key={item.name}
-                                        title={collapsed ? item.name : ""}
-                                        className={`nav-link ${
-                                            isActive(item.name) ? "active" : ""
-                                        }`}
-                                        onClick={() => {
-                                            setActive(item.name);
-                                            setMobile(false);
-                                        }}
-                                    >
+                            return (
+                                <button
+                                    key={item.name}
+                                    // title={collapsed ? item.name : ""}
+                                    className={`nav-link ${
+                                        active === item.name ? "active" : ""
+                                    }`}
+                                    onClick={() => {
+                                        setActive(item.name);
+                                        setMobile(false);
+                                    }}
+                                >
+                                    <Icon size={20} />
 
-                                        <Icon size={20} />
+                                    <span className="nav-text">
+                                        {item.name}
+                                    </span>
 
-                                        <span className="nav-text">
-                                            {item.name}
-                                        </span>
-
-                                        {item.count && (
-                                            <small className="nav-count">
-                                                {item.count}
-                                            </small>
-                                        )}
-
-                                    </button>
-
-                                );
-                            })}
-
-                        </section>
-
-                    ))}
-
-                </nav>
-
-                {/* Bottom */}
-                <div className="side-bottom">
-
-                    <button
-                        className="nav-link logout"
-                        onClick={() => {
-                            window.dispatchEvent(
-                                new Event("cloudnine-logout")
+                                    {item.count && (
+                                        <small className="nav-count">
+                                            {item.count}
+                                        </small>
+                                    )}
+                                </button>
                             );
-                        }}
-                    >
-                        <LogOut size={20} />
-                        <span className="nav-text">Logout</span>
-                    </button>
+                        })}
 
-                    <small className="version">
-                        ● Cloudnine Admin v1.0
-                    </small>
+                    </section>
+                ))}
 
-                </div>
+            </nav>
 
-            </aside>
-        </>
-    )
+            {/* Logout */}
+            <div className="side-bottom">
+
+                <button
+                    className="nav-link logout"
+                    onClick={() => {
+                        window.dispatchEvent(
+                            new Event("cloudnine-logout")
+                        );
+                    }}
+                >
+                    <LogOut size={20} />
+                    <span className="nav-text">Logout</span>
+                </button>
+
+                <small className="version">
+                    ● Cloudnine Doctor v1.0
+                </small>
+
+            </div>
+
+        </aside>
+    );
 }
