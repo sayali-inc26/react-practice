@@ -3,6 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { signOut } from "firebase/auth";
 
+
+// import BranchDetail from "../components/BranchDetail/BranchDetail";
+// import BranchManagement from "../HospitalBranchManagement/HospitalBranchManagement";
+
 import Sidebar from "../../admin/components/Sidebar/Sidebar";
 import Topbar from "../../admin/components/Topbar/Topbar";
 
@@ -11,7 +15,7 @@ import HospitalManagement from "../HospitalManagement/HospitalManagement";
 import AddHospital from "../AddHospital/AddHospital";
 import BranchManagement from "../BranchManagement/BranchManagement";
 import DoctorManagement from "../DoctorManagement/DoctorManagement";
-import AddDoctor from "../AddDoctor/AddDoctor";
+import AddDoctor from "../../../components/common/AddDoctor/AddDoctor";
 import PatientManagement from "../PatientManagement/PatientManagement";
 
 import { exportReport } from "../../../utils/exportReport";
@@ -37,6 +41,28 @@ export default function Dashboard() {
 
     const [toast, setToast] = useState("");
     const [error, setError] = useState("");
+
+    const [selectedBranch, setSelectedBranch] = useState(null);
+
+    // Open selected branch details
+    function handleViewBranch(branch) {
+        setSelectedBranch(branch);
+        setActive("Branch Management");
+    }
+
+    // Back to branch list
+    function handleBackToBranches() {
+        setSelectedBranch(null);
+    }
+
+    // Sidebar navigation
+    function handleNavigate(page) {
+        setActive(page);
+
+        if (page === "Branch Management" || page === "Manage Branches") {
+            setSelectedBranch(null);
+        }
+    }
 
     // Logout
     useEffect(() => {
@@ -117,23 +143,44 @@ export default function Dashboard() {
 
             case "Hospital Management":
             case "All Hospitals":
-                return <HospitalManagement onNavigate={setActive} />;
+                return <HospitalManagement onNavigate={handleNavigate} />;
 
             case "Add Hospital":
-                return <AddHospital onNavigate={setActive} />;
+                return <AddHospital onNavigate={handleNavigate} />;
 
             case "Branch Management":
             case "Manage Branches":
-                return <BranchManagement onNavigate={setActive} />;
+
+                // Show branch details if a branch is selected
+                if (selectedBranch) {
+                    return (
+                        <BranchDetail
+                            branch={selectedBranch}
+                            onBack={handleBackToBranches}
+                            onManageDoctors={() => {
+                                setSelectedBranch(null);
+                                setActive("Doctor Management");
+                            }}
+                        />
+                    );
+                }
+
+                // Otherwise show branch list
+                return (
+                    <BranchManagement
+                        onNavigate={handleNavigate}
+                        onViewBranch={handleViewBranch}
+                    />
+                );
 
             case "Doctor Management":
-                return <DoctorManagement onNavigate={setActive} />;
+                return <DoctorManagement onNavigate={handleNavigate} />;
 
             case "Add Doctor":
-                return <AddDoctor onNavigate={setActive} />;
+                return <AddDoctor onNavigate={handleNavigate} />;
 
             case "Patient Management":
-                return <PatientManagement onNavigate={setActive} />;
+                return <PatientManagement onNavigate={handleNavigate} />;
 
             default:
                 return (
@@ -152,7 +199,7 @@ export default function Dashboard() {
             <Sidebar
                 collapsed={collapsed}
                 active={active}
-                setActive={setActive}
+                setActive={handleNavigate}
                 mobile={mobile}
                 setMobile={setMobile}
             />

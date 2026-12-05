@@ -1,0 +1,92 @@
+
+.hospital-analytics {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.hospital-analytics > h2 {
+    margin: 0;
+    color: #24182f;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.analytics-top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.analytics-card {
+    min-width: 0;
+    padding: 22px;
+    background: white;
+    border: 1px solid #ebe1ef;
+    border-radius: 23px;
+    box-shadow: 0 5px 14px #52226b0c;
+}
+
+.analytics-heading {
+    margin-bottom: 12px;
+}
+
+.analytics-heading h3 {
+    margin: 0 0 5px;
+    color: #251832;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.analytics-heading p {
+    margin: 0;
+    color: #81748f;
+    font-size: 14px;
+}
+
+.analytics-chart {
+    width: 100%;
+    height: 310px;
+    min-width: 0;
+}
+
+.donut-chart {
+    height: 320px;
+}
+
+.monthly-chart-card {
+    width: 100%;
+}
+
+.monthly-chart {
+    height: 330px;
+    margin-top: 15px;
+}
+
+@media (max-width: 1000px) {
+    .analytics-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .analytics-card {
+        padding: 16px;
+    }
+
+    .analytics-chart {
+        height: 260px;
+    }
+
+    .monthly-chart {
+        height: 290px;
+    }
+
+    .analytics-heading h3 {
+        font-size: 15px;
+    }
+
+    .analytics-heading p {
+        font-size: 12px;
+    }
+}

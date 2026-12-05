@@ -1,0 +1,147 @@
+
+.hospital-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 275px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-right: 1px solid #e9deed;
+    z-index: 50;
+}
+
+.hospital-brand {
+    height: 78px;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 22px;
+    border-bottom: 1px solid #eee7f1;
+}
+
+.hospital-logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #8e35b8, #e64da5);
+    color: white;
+}
+
+.hospital-brand h3 {
+    margin: 0;
+    color: #21172e;
+    font-size: 18px;
+}
+
+.hospital-brand small {
+    color: #81748f;
+    font-size: 12px;
+}
+
+.hospital-nav {
+    
+    flex: 1;
+    /* padding: 16px 18px; */
+    overflow-y: auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hospital-nav-group {
+    display: flex;
+    flex-direction: column;
+    /* margin-bottom: 26px; */
+    
+}
+
+.hospital-nav-group h5 {
+    margin: 0 8px 10px;
+    color: #857991;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .5px;
+        font-family: Arial, Helvetica, sans-serif;
+}
+
+.hospital-nav-link {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    /* padding: 9px 10px; */
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 13px;
+    background: transparent;
+    color: #443751;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+        /* font-family: Arial, Helvetica, sans-serif; */
+}
+
+.hospital-nav-link:hover {
+    background: #faf4fd;
+    color: #8232b1;
+        font-family: Arial, Helvetica, sans-serif;
+}
+
+.hospital-nav-link.active {
+    background: #f3e8ff;
+    color: #7929b4;
+    font-weight: 600;
+        font-family: Arial, Helvetica, sans-serif;
+}
+
+.hospital-nav-link span {
+    flex: 1;
+    /* color: #e64da5; */
+    font-size: 13px;
+    font-weight: 100;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.hospital-notification-count {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e94c9e;
+    color: white;
+    font-size: 11px;
+}
+
+.hospital-sidebar-bottom {
+    /* padding: 12px 18px 20px; */
+}
+
+.hospital-overlay {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .hospital-sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+
+    .hospital-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .hospital-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #00000055;
+        z-index: 49;
+    }
+}

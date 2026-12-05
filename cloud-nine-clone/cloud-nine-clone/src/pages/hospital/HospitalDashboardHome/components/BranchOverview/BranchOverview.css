@@ -1,0 +1,56 @@
+.branch-overview{
+    display: flex;
+    flex-direction: column;
+}
+
+.branch-overview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.branch-overview-heading h2 {
+    margin: 0 0 5px;
+    color: #24182f;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.branch-overview-heading p {
+    margin: 0;
+    color: #81748f;
+    font-size: 14px;
+}
+
+.branch-overview-heading button {
+    padding: 10px 15px;
+    border: 1px solid #e8ddec;
+    border-radius: 22px;
+    background: white;
+    color: #493456;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px #0000000c;
+}
+
+.branch-overview-heading button:hover {
+    background: #f7edfc;
+}
+
+.branch-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.no-branches {
+    color: #81748f;
+}
+
+@media (max-width: 700px) {
+    .branch-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -6,7 +6,7 @@ import { ArrowLeft, Upload } from "lucide-react";
 import {
     PageHeader,
     ActionButton
-} from "../components/Common/Common";
+} from "../../../pages/admin/components/Common/Common";
 
 import "./AddDoctor.css";
 

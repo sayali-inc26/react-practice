@@ -1,0 +1,144 @@
+.branch-info {
+    background: white;
+    padding: 25px;
+    border: 1px solid #eee2f3;
+    border-radius: 24px;
+    box-shadow: 0 5px 15px rgba(70, 30, 100, 0.06);
+}
+
+.branch-info-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.branch-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.branch-big-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #8735bd, #df49a9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.branch-heading h2 {
+    margin: 0 0 5px;
+    color: #211638;
+    font-size: 25px;
+}
+
+.branch-heading p {
+    margin: 0 0 8px;
+    color: #77718b;
+}
+
+.branch-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.branch-status.active {
+    color: #008451;
+    background: #e5f5ee;
+}
+
+.branch-status.inactive {
+    color: #716b80;
+    background: #f1eff6;
+}
+
+.branch-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.branch-actions button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background: white;
+    color: #281c3e;
+    border: 1px solid #e9e1f0;
+}
+
+.status-btn {
+    background: #f4eaff;
+    color: #7627b5;
+    border: none;
+}
+
+.branch-description {
+    color: #77718b;
+    margin: 20px 0;
+}
+
+.branch-info-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    border-top: 1px solid #eee5f2;
+    margin-top: 25px;
+    padding-top: 23px;
+}
+
+.branch-info-item small {
+    color: #77718b;
+    font-size: 12px;
+}
+
+.branch-info-item p {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #211638;
+    margin: 7px 0 0;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.branch-info-item svg {
+    color: #9639cf;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .branch-info-top {
+        flex-direction: column;
+    }
+
+    .branch-info-bottom {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .branch-info-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .branch-actions {
+        flex-wrap: wrap;
+    }
+
+    .branch-heading h2 {
+        font-size: 20px;
+    }
+}

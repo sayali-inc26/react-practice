@@ -1,0 +1,113 @@
+.branch-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.back-branch-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    border: none;
+    background: transparent;
+    color: #625776;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.back-branch-btn:hover {
+    color: #8735bd;
+}
+
+.branch-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.branch-doctors-section {
+    margin-top: 3px;
+}
+
+.branch-doctors-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.branch-doctors-heading h2 {
+    color: #211638;
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.branch-doctors-heading p {
+    color: #77718b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.branch-doctors-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.branch-doctors-actions button {
+    padding: 11px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.manage-doctors-btn {
+    background: white;
+    border: 1px solid #e9e1f0;
+    color: #281c3e;
+}
+
+.add-doctor-btn {
+    background: #8735bd;
+    border: none;
+    color: white;
+}
+
+.branch-doctors-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.no-branch-doctors {
+    color: #77718b;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+}
+
+@media (max-width: 1100px) {
+    .branch-detail-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .branch-doctors-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .branch-doctors-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 500px) {
+    .branch-detail-stats {
+        grid-template-columns: 1fr;
+    }
+}

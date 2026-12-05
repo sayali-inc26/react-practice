@@ -1,0 +1,143 @@
+
+.doctor-table-card {
+    width: 100%;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #eadff0;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px #24102b08;
+}
+
+.doctor-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.doctor-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.doctor-table th {
+    padding: 13px 10px;
+    background: #f6f2fa;
+    color: #716583;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.doctor-table td {
+    padding: 10px;
+    border-top: 1px solid #eee6f2;
+    color: #211735;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.doctor-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+}
+
+.doctor-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f9e7fa;
+    color: #8735b2;
+    font-weight: 600;
+}
+
+.doctor-name-cell strong,
+.doctor-specialty strong {
+    display: block;
+    color: #211735;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.doctor-name-cell small,
+.doctor-specialty small {
+    display: block;
+    margin-top: 4px;
+    color: #82758f;
+    font-size: 12px;
+}
+
+.doctor-specialty {
+    min-width: 240px;
+}
+
+.availability-status,
+.doctor-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.availability-status::before,
+.doctor-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.available,
+.active {
+    background: #e5f4ed;
+    color: #008451;
+}
+
+.in-consultation {
+    background: #e6f1fb;
+    color: #0872c5;
+}
+
+.on-leave,
+.pending {
+    background: #f7eddf;
+    color: #ad6500;
+}
+
+.inactive {
+    background: #fce8eb;
+    color: #d52d48;
+}
+
+.doctor-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #352642;
+    cursor: pointer;
+}
+
+.doctor-action-btn:hover {
+    color: #8535bd;
+}
+
+.no-doctors {
+    padding: 35px;
+    text-align: center;
+    color: #766b88;
+    background: white;
+    border: 1px solid #eadff0;
+    border-radius: 18px;
+}

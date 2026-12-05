@@ -6,6 +6,7 @@ import DoctorTopbar from "../components/DoctorTopbar/DoctorTopbar";
 
 import DoctorDashboardHome from "../DoctorDashboardHome/DoctorDashboardHome";
 import DoctorAppointments from "../DoctorAppointments/DoctorAppointments";
+import DoctorProfile from "../DoctorProfile/DoctorProfile";
 
 import "./DoctorDashboard.css";
 
@@ -37,12 +38,7 @@ export default function DoctorDashboard() {
                 return <DoctorAppointments onNavigate={setActive} />;
 
             case "My Profile":
-                return (
-                    <div className="empty-page">
-                        <h2>My Profile</h2>
-                        <p>Profile section is under development.</p>
-                    </div>
-                );
+                return <DoctorProfile />;
 
             case "Notifications":
                 return (

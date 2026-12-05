@@ -1,0 +1,52 @@
+
+.doctor-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    background: white;
+    border: 1px solid #eadff0;
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+}
+
+.doctor-pagination p {
+    margin: 0;
+    color: #766b88;
+    font-size: 14px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #51445e;
+    font-size: 14px;
+}
+
+.pagination-controls button {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eadff0;
+    border-radius: 50%;
+    background: white;
+    color: #8535bd;
+    cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+    color: #bdb3c5;
+    cursor: not-allowed;
+    background: #faf8fb;
+}
+
+@media (max-width: 550px) {
+    .doctor-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

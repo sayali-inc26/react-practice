@@ -1,0 +1,65 @@
+
+.doctor-filters {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: white;
+    border: 1px solid #eadff0;
+    border-radius: 22px;
+    box-shadow: 0 4px 12px #24102b08;
+}
+
+.doctor-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 13px;
+    border: 1px solid #e7ddec;
+    border-radius: 25px;
+    color: #786b89;
+}
+
+.doctor-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #211735;
+    font-size: 14px;
+}
+
+.doctor-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #e7ddec;
+    border-radius: 25px;
+    outline: none;
+    background: white;
+    color: #211735;
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+    .doctor-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .doctor-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 550px) {
+    .doctor-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-search {
+        grid-column: auto;
+    }
+}

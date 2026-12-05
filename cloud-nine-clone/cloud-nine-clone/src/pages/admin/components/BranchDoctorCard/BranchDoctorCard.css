@@ -1,0 +1,84 @@
+.branch-doctor-card {
+    background: white;
+    border: 1px solid #eee2f3;
+    border-radius: 22px;
+    padding: 22px;
+    width: 100%;
+    max-width: 306px;
+    box-shadow: 0 5px 15px rgba(70, 30, 100, 0.05);
+}
+
+.doctor-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.doctor-avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    background: #fbe8fa;
+    color: #7426ae;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.doctor-card-heading h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: #211638;
+}
+
+.doctor-specialty {
+    margin: 0 0 7px;
+    color: #8735bd;
+    font-size: 14px;
+}
+
+.doctor-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #f8eddf;
+    color: #a96500;
+    font-size: 12px;
+}
+
+.doctor-card-details {
+    margin-top: 20px;
+}
+
+.doctor-card-details p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #77718b;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.doctor-card-details svg {
+    color: #9138ca;
+    flex-shrink: 0;
+}
+
+.view-doctor-btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 25px;
+    background: #f4eaff;
+    color: #7627b5;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.view-doctor-btn:hover {
+    background: #ead8fa;
+}

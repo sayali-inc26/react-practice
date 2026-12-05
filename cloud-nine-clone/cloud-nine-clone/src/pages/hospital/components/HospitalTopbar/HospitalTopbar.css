@@ -1,0 +1,148 @@
+
+.hospital-topbar {
+    position: sticky;
+    top: 0;
+    height: 68px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 25px;
+    background: #ffffff;
+    border-bottom: 1px solid #eee7f1;
+    z-index: 20;
+}
+
+.hospital-topbar-left,
+.hospital-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hospital-topbar-left h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #241a31;
+}
+
+.hospital-menu-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #493858;
+    cursor: pointer;
+}
+
+.hospital-search {
+    width: 345px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #e7dced;
+    border-radius: 25px;
+    background: #f8f5fb;
+    color: #80728e;
+}
+
+.hospital-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #30223d;
+    font-size: 14px;
+}
+
+.hospital-search input::placeholder {
+    color: #887c96;
+}
+
+.hospital-bell {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #382b47;
+    cursor: pointer;
+}
+
+.hospital-bell span {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e94c9e;
+    color: white;
+    font-size: 11px;
+}
+
+.hospital-admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    color: #30223d;
+    cursor: pointer;
+    text-align: left;
+}
+
+.admin-logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8e35b8, #e64da5);
+    color: white;
+}
+
+.admin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-info strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-info small {
+    color: #857991;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .hospital-menu-btn {
+        display: block;
+    }
+
+    .hospital-search {
+        width: 220px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hospital-topbar {
+        padding: 0 12px;
+    }
+
+    .hospital-search {
+        display: none;
+    }
+
+    .admin-info {
+        display: none;
+    }
+}

@@ -22,7 +22,7 @@ const hospitalOptions = [
     "Cloudnine Hospital, Kalyani Nagar"
 ];
 
-export default function BranchManagement() {
+export default function BranchManagement({onNavigate, onViewBranch  }) {
     const [branches, setBranches] = useState(branchData);
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All statuses");

@@ -192,7 +192,7 @@ export default function Login() {
 
                                 </label>
 
-                                <Link to="/forgot-password">
+                                <Link to="/hospitalDashboard">
                                     Forgot password?
                                 </Link>
 

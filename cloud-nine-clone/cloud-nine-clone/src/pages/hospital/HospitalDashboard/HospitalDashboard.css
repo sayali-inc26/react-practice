@@ -1,0 +1,44 @@
+
+.hospital-layout {
+    min-height: 100vh;
+    background: #faf7fc;
+}
+
+.hospital-main {
+    min-height: 100vh;
+    margin-left: 270px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hospital-content {
+    flex: 1;
+    padding: 20px 24px;
+    min-width: 0;
+}
+
+.hospital-coming-soon {
+    padding: 35px;
+    background: white;
+    border: 1px solid #eee5f1;
+    border-radius: 18px;
+}
+
+.hospital-coming-soon h2 {
+    margin-top: 0;
+    color: #392548;
+}
+
+.hospital-coming-soon p {
+    color: #81748f;
+}
+
+@media (max-width: 900px) {
+    .hospital-main {
+        margin-left: 0;
+    }
+
+    .hospital-content {
+        padding: 20px 15px;
+    }
+}

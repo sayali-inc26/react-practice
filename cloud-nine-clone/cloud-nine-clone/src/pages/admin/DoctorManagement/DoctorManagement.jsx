@@ -8,6 +8,8 @@ import {
     ShieldCheck
 } from "lucide-react";
 
+import DoctorTable from "../../../components/common/DoctorTable/DoctorTable";
+
 import {
     PageHeader,
     ActionButton,
@@ -22,12 +24,12 @@ import "./DoctorManagement.css";
 
 // Doctor Data
 const doctorData = [
-    { id: "DOC-001", name: "Dr. Ananya Sharma", initials: "AS", specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Jayanagar", verification: "Approved", status: "Active" },
-    { id: "DOC-002", name: "Dr. Rahul Mehta", initials: "RM", specialty: "Paediatrics", hospital: "Cloudnine Hospital, Malad", verification: "Pending", status: "Active" },
-    { id: "DOC-003", name: "Dr. Priya Nair", initials: "PN", specialty: "Fertility & IVF", hospital: "Cloudnine Hospital, T. Nagar", verification: "Approved", status: "Active" },
-    { id: "DOC-004", name: "Dr. Vikram Rao", initials: "VR", specialty: "Neonatology", hospital: "Cloudnine Hospital, Whitefield", verification: "Approved", status: "Active" },
-    { id: "DOC-005", name: "Dr. Sneha Kapoor", initials: "SK", specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Sector 14", verification: "Rejected", status: "Active" },
-    { id: "DOC-006", name: "Dr. Anjali Pohekar", initials: "AP", specialty: "Physiotherapist", hospital: "Cloudnine Hospital, Sector 14", verification: "Approved", status: "Active" }
+    { id: "DOC-001", name: "Dr. Ananya Sharma", initials: "AS", fees:900,specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Jayanagar", verification: "Approved", status: "Active" },
+    { id: "DOC-002", name: "Dr. Rahul Mehta", initials: "RM",  fees:900,specialty: "Paediatrics", hospital: "Cloudnine Hospital, Malad", verification: "Pending", status: "Active" },
+    { id: "DOC-003", name: "Dr. Priya Nair", initials: "PN", fees:900, specialty: "Fertility & IVF", hospital: "Cloudnine Hospital, T. Nagar", verification: "Approved", status: "Active" },
+    { id: "DOC-004", name: "Dr. Vikram Rao", initials: "VR", fees:900, specialty: "Neonatology", hospital: "Cloudnine Hospital, Whitefield", verification: "Approved", status: "Active" },
+    { id: "DOC-005", name: "Dr. Sneha Kapoor", initials: "SK",  fees:900,specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Sector 14", verification: "Rejected", status: "Active" },
+    { id: "DOC-006", name: "Dr. Anjali Pohekar", initials: "AP", fees:900, specialty: "Physiotherapist", hospital: "Cloudnine Hospital, Sector 14", verification: "Approved", status: "Active" }
 ];
 
 export default function DoctorManagement({ onNavigate }) {
@@ -244,138 +246,9 @@ export default function DoctorManagement({ onNavigate }) {
 
                 </div>
 
-                {/* Doctor Table */}
-                <div className="doctor-table-scroll">
+                
+                        <DoctorTable doctors={doctorData}/>
 
-                    <table className="doctor-data-table">
-
-                        <thead>
-                            <tr>
-
-                                {[
-                                    "Doctor",
-                                    "Specialty",
-                                    "Hospital",
-                                    "Verification",
-                                    "Status"
-                                ].map(x => (
-
-                                    <th key={x}>
-                                        {x}
-                                        <ArrowUpDown size={14} />
-                                    </th>
-
-                                ))}
-
-                                <th>Actions</th>
-
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {visible.map((doctor, index) => (
-
-                                <tr key={doctor.id}>
-
-                                    {/* Doctor Details */}
-                                    <td>
-
-                                        <div className="doctor-info">
-
-                                            <div className={`doctor-avatar doctor-avatar-${index % 3}`}>
-                                                {doctor.initials}
-                                            </div>
-
-                                            <div className="doctor-details">
-
-                                                <strong>{doctor.name}</strong>
-
-                                                <small>{doctor.id}</small>
-
-                                            </div>
-
-                                        </div>
-
-                                    </td>
-
-                                    {/* Specialty */}
-                                    <td>{doctor.specialty}</td>
-
-                                    {/* Hospital */}
-                                    <td>{doctor.hospital}</td>
-
-                                    {/* Verification */}
-                                    <td>
-                                        <Status value={doctor.verification} />
-                                    </td>
-
-                                    {/* Status */}
-                                    <td>
-                                        <Status value={doctor.status} />
-                                    </td>
-
-                                    {/* Actions */}
-                                    <td>
-
-                                        <div className="doctor-row-actions">
-
-                                            <button
-                                                title="View doctor"
-                                                onClick={() => alert(`Viewing ${doctor.name}`)}
-                                            >
-                                                <Eye size={18} />
-                                            </button>
-
-                                            <button
-                                                title="More actions"
-                                                onClick={() =>
-                                                    setMenu(menu === doctor.id ? "" : doctor.id)
-                                                }
-                                            >
-                                                <MoreHorizontal size={19} />
-                                            </button>
-
-                                            {menu === doctor.id && (
-
-                                                <div className="doctor-action-menu">
-
-                                                    <button onClick={() => alert(`Edit ${doctor.name}`)}>
-                                                        Edit
-                                                    </button>
-
-                                                    <button onClick={() => alert(`View ${doctor.name}`)}>
-                                                        View Details
-                                                    </button>
-
-                                                </div>
-
-                                            )}
-
-                                        </div>
-
-                                    </td>
-
-                                </tr>
-
-                            ))}
-
-                            {/* Empty State */}
-                            {visible.length === 0 && (
-
-                                <tr>
-                                    <td colSpan="6" className="doctor-empty-row">
-                                        No doctors found.
-                                    </td>
-                                </tr>
-
-                            )}
-
-                        </tbody>
-
-                    </table>
-
-                </div>
 
                 {/* Pagination */}
                 <Pagination
