@@ -33,25 +33,25 @@ export default function HospitalManagement({ onNavigate }) {
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
 
-   function exportData() {
-    const rows = [
-        "Hospital ID,Hospital,Location,Branches,Doctors,Status,Registered",
-        ...filtered.map((x) =>
-            `"${x.hospitalCode || ""}","${x.name || ""}","${x.city || ""}",${x.branchesCount || 0},${x.doctorsCount || 0},"${x.status || ""}","${x.createdAt?.toDate ? x.createdAt.toDate().toLocaleDateString("en-IN") : ""}"`
-        )
-    ];
+    function exportData() {
+        const rows = [
+            "Hospital ID,Hospital,Location,Branches,Doctors,Status,Registered",
+            ...filtered.map((x) =>
+                `"${x.hospitalCode || ""}","${x.name || ""}","${x.city || ""}",${x.branchesCount || 0},${x.doctorsCount || 0},"${x.status || ""}","${x.createdAt?.toDate ? x.createdAt.toDate().toLocaleDateString("en-IN") : ""}"`
+            )
+        ];
 
-    const file = new Blob([rows.join("\n")], {
-        type: "text/csv"
-    });
+        const file = new Blob([rows.join("\n")], {
+            type: "text/csv"
+        });
 
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(file);
-    link.download = "hospitals.csv";
-    link.click();
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "hospitals.csv";
+        link.click();
 
-    URL.revokeObjectURL(link.href);
-}
+        URL.revokeObjectURL(link.href);
+    }
     useEffect(() => {
 
         const unsubscribe = listenHospitals(
@@ -121,53 +121,99 @@ export default function HospitalManagement({ onNavigate }) {
                     <table className="data-table">
                         <thead>
                             <tr>
-                                {["Hospital", "Location", "Branches", "Doctors", "Status", "Registered"].map(x =>
-                                    <th key={x}>{x} <ArrowUpDown size={14} /></th>
+                                {[
+                                    "Hospital ID",
+                                    "Hospital",
+                                    "Location",
+                                    "Branches",
+                                    "Doctors",
+                                    "Status",
+                                    "Registered"
+                                ].map(x =>
+                                    <th key={x}>
+                                        {x} <ArrowUpDown size={14} />
+                                    </th>
                                 )}
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
+
                             {visible.map((hospital, index) => (
-                                <tr key={hospital.id}>
+                                <tr key={hospital.firebaseId || hospital.id}>
+
+                                    {/* Hospital ID */}
+                                    <td>
+                                        <strong>{hospital.hospitalCode || "-"}</strong>
+                                    </td>
+
+                                    {/* Hospital */}
                                     <td>
                                         <div className="hospital-name">
-                                            <div className={`hospital-avatar avatar-${index % 3}`}>CH</div>
+                                            <div className={`hospital-avatar avatar-${index % 3}`}>
+                                                CH
+                                            </div>
+
                                             <div>
                                                 <strong>{hospital.name}</strong>
-                                                <small>{hospital.hospitalCode || "-"} · {hospital.email}</small>
+                                                <small>{hospital.email}</small>
                                             </div>
                                         </div>
                                     </td>
+
                                     <td>{hospital.city}</td>
-                                    {/* <td>{hospital.branch}</td>
-                                    <td>{hospital.doctors}</td> */}
 
                                     <td>{hospital.branchesCount || 0}</td>
 
                                     <td>{hospital.doctorsCount || 0}</td>
-                                    <td><Status value={hospital.status} /></td>
-                                    {/* <td>{hospital.date}</td> */}
+
+                                    <td>
+                                        <Status value={hospital.status} />
+                                    </td>
 
                                     <td>
                                         {hospital.createdAt?.toDate
                                             ? hospital.createdAt.toDate().toLocaleDateString("en-IN")
                                             : "Just now"}
                                     </td>
+
                                     <td>
                                         <div className="row-actions">
-                                            <button title="View hospital" onClick={() => alert(`Viewing ${hospital.name}`)}><Eye size={18} /></button>
-                                            <button title="More actions" onClick={() => setMenu(menu === hospital.id ? "" : hospital.id)}><MoreHorizontal size={19} /></button>
+
+                                            <button
+                                                title="View hospital"
+                                                onClick={() => alert(`Viewing ${hospital.name}`)}
+                                            >
+                                                <Eye size={18} />
+                                            </button>
+
+                                            <button
+                                                title="More actions"
+                                                onClick={() =>
+                                                    setMenu(menu === hospital.id ? "" : hospital.id)
+                                                }
+                                            >
+                                                <MoreHorizontal size={19} />
+                                            </button>
+
                                             {menu === hospital.id && (
                                                 <div className="action-menu">
-                                                    <button onClick={() => alert(`Edit ${hospital.name}`)}>Edit</button>
-                                                    <button onClick={() => alert(`Manage ${hospital.name}`)}>Manage</button>
+                                                    <button onClick={() => alert(`Edit ${hospital.name}`)}>
+                                                        Edit
+                                                    </button>
+
+                                                    <button onClick={() => alert(`Manage ${hospital.name}`)}>
+                                                        Manage
+                                                    </button>
                                                 </div>
                                             )}
+
                                         </div>
                                     </td>
+
                                 </tr>
                             ))}
+
                             {/* {visible.length === 0 && <tr><td colSpan="7" className="empty-row">No hospitals found.</td></tr>} */}
 
                             {visible.length === 0 && (

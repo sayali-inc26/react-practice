@@ -1,0 +1,9 @@
+/* Staff Login - Reverse Section Alignment */
+
+.staffLoginPage .loginLeft {
+    order: 2;
+}
+
+.staffLoginPage .loginRight {
+    order: 1;
+}

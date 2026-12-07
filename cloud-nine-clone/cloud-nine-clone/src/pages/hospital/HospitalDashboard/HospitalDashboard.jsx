@@ -1,5 +1,8 @@
 
 import { useState } from "react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { getCurrentStaffProfile } from "../../../services/staffAuthService";
 
 import HospitalSidebar from "../components/HospitalSidebar/HospitalSidebar";
 import HospitalTopbar from "../components/HospitalTopbar/HospitalTopbar";
@@ -14,6 +17,50 @@ export default function HospitalDashboard() {
     const [active, setActive] = useState("Dashboard");
     const [mobile, setMobile] = useState(false);
     const [search, setSearch] = useState("");
+    // const [hospitalData, setHospitalData] = useState(null);
+    // const [staffData, setStaffData] = useState(null);
+
+    const navigate = useNavigate();
+
+    const [hospitalData, setHospitalData] = useState(null);
+    const [staffData, setStaffData] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+
+        async function loadStaffProfile() {
+
+            try {
+
+                const profile = await getCurrentStaffProfile();
+
+                if (!profile) {
+                    navigate("/staffLogin", { replace: true });
+                    return;
+                }
+
+                // Doctors should not access Hospital Dashboard
+                if (profile.role === "doctor") {
+                    navigate("/doctorDashboard", { replace: true });
+                    return;
+                }
+
+                setHospitalData(profile.hospitalData);
+                setStaffData(profile.credential);
+
+            } catch (error) {
+
+                console.error("Profile loading error:", error);
+                navigate("/staffLogin", { replace: true });
+
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadStaffProfile();
+
+    }, [navigate]);
 
     function handleNavigate(page) {
         setActive(page);
@@ -53,6 +100,9 @@ export default function HospitalDashboard() {
                 );
         }
     }
+    if (loading) {
+        return <div>Loading dashboard...</div>;
+    }
 
     return (
         <div className="hospital-layout">
@@ -76,6 +126,8 @@ export default function HospitalDashboard() {
                     search={search}
                     setSearch={setSearch}
                     setMobile={setMobile}
+                    accountName={hospitalData?.name}
+                    userName={staffData?.name}
                 />
 
                 <div className="hospital-content">

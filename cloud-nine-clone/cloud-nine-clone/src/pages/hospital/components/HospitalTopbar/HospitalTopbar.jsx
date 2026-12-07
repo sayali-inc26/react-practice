@@ -1,4 +1,3 @@
-
 import {
     Menu,
     Search,
@@ -13,7 +12,9 @@ export default function HospitalTopbar({
     active,
     search,
     setSearch,
-    setMobile
+    setMobile,
+    userName,
+    accountName
 }) {
     return (
         <header className="hospital-topbar">
@@ -53,8 +54,8 @@ export default function HospitalTopbar({
                     </div>
 
                     <div className="admin-info">
-                        <strong>Cloudnine Hospital</strong>
-                        <small>Aarti Kapoor</small>
+                        <strong>{accountName || "Hospital Account"}</strong>
+                        <small>{userName || "Staff"}</small>
                     </div>
 
                     <ChevronDown size={17} />

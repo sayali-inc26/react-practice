@@ -10,6 +10,7 @@ import BookAppointment from "../pages/patient/BookAppointment/BookAppointment";
 
 // Authentication
 import Login from "../pages/auth/login/Login";
+import StaffLogin from "../pages/auth/StaffLogin/StaffLogin";
 
 // Admin
 import Dashboard from "../pages/admin/Dashboard/Dashboard";
@@ -26,6 +27,8 @@ export default function AppRoutes() {
 
             {/* Authentication */}
             <Route path="/login" element={<Login />} />
+
+            <Route path="/stafflogin" element={<StaffLogin/>}></Route>
 
             {/* Patient Routes */}
             <Route path="/home" element={<HomePage />} />
