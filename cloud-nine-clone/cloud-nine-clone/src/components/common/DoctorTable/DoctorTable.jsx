@@ -17,6 +17,7 @@ export default function DoctorTable({ doctors }) {
                 <table className="doctor-table">
                     <thead>
                         <tr>
+                            <th>Doctor ID</th>
                             <th>Doctor</th>
                             <th>Specialty & Qualifications</th>
                             <th>Experience</th>
@@ -29,82 +30,108 @@ export default function DoctorTable({ doctors }) {
                     </thead>
 
                     <tbody>
-                        {doctors.map((doctor) => (
-                            <tr key={doctor.id}>
+                        {doctors.map((doctor) => {
+                            const name = doctor.name || "Doctor";
 
-                                <td>
-                                    <div className="doctor-name-cell">
-                                        <div className="doctor-avatar">
-                                            {doctor.name
-                                                .replace("Dr. ", "")
-                                                .split(" ")
-                                                .map((word) => word[0])
-                                                .join("")
-                                                .slice(0, 2)
-                                                .toUpperCase()}
+                            const initials = name
+                                .replace("Dr. ", "")
+                                .split(" ")
+                                .map((word) => word[0])
+                                .join("")
+                                .slice(0, 2)
+                                .toUpperCase();
+
+                            const qualification =
+                                doctor.qualifications ||
+                                doctor.qualification ||
+                                "-";
+
+                            const fee = doctor.fee ?? doctor.consultationFee;
+
+                            const branchName =
+                                doctor.branchName || doctor.branch || "-";
+
+                            const hospitalName =
+                                doctor.hospitalName || doctor.hospital || "-";
+
+                            return (
+                                <tr key={doctor.firebaseId}>
+                                    <td>
+                                        <strong>{doctor.doctorCode || "-"}</strong>
+                                    </td>
+
+                                    <td>
+                                        <div className="doctor-name-cell">
+                                            <div className="doctor-avatar">
+                                                {initials}
+                                            </div>
+
+                                            <div>
+                                                <strong>{name}</strong>
+                                                <small>{doctor.email || "-"}</small>
+                                            </div>
                                         </div>
+                                    </td>
 
-                                        <div>
-                                            <strong>{doctor.name}</strong>
-                                            <small>{doctor.email}</small>
+                                    <td>
+                                        <div className="doctor-specialty">
+                                            <strong>
+                                                {doctor.specialty || "-"}
+                                            </strong>
+                                            <small>
+                                                {Array.isArray(qualification)
+                                                    ? qualification.join(", ")
+                                                    : qualification}
+                                            </small>
                                         </div>
-                                    </div>
-                                </td>
+                                    </td>
 
-                                <td>
-                                    <div className="doctor-specialty">
-                                        <strong>{doctor.specialty}</strong>
-                                        <small>{doctor.qualification}</small>
-                                    </div>
-                                </td>
+                                    <td>
+                                        {doctor.experience ?? "-"} yrs
+                                    </td>
 
-                                <td>{doctor.experience} yrs</td>
+                                    <td>
+                                        {hospitalName} – {branchName}
+                                    </td>
 
-                                {/* <td>Cloudnine Pune – {doctor.branch}</td> */}
+                                    <td>
+                                        {fee != null
+                                            ? `₹${Number(fee).toLocaleString("en-IN")}`
+                                            : "-"}
+                                    </td>
 
-                                <td>
-                                    {doctor.branch === "Malad"
-                                        ? "Cloudnine Mumbai"
-                                        : doctor.branch === "Whitefield"
-                                            ? "Cloudnine Bengaluru"
-                                            : "Cloudnine Pune"} – {doctor.branch}
-                                </td>
-                                <td>₹{doctor.fee != null
-                                    ? `₹${doctor.fee.toLocaleString("en-IN")}`
-                                    : "-"}</td>
+                                    <td>
+                                        <span
+                                            className={`availability-status ${(doctor.availability || "")
+                                                .toLowerCase()
+                                                .replaceAll(" ", "-")}`}
+                                        >
+                                            {doctor.availability || "-"}
+                                        </span>
+                                    </td>
 
-                                <td>
-                                    <span
-                                        className={`availability-status ${(doctor.availability ||"")
-                                            .toLowerCase()
-                                            .replaceAll(" ", "-")}`}
-                                    >
-                                        {doctor.availability}
-                                    </span>
-                                </td>
+                                    <td>
+                                        <span
+                                            className={`doctor-status ${(doctor.status || "pending").toLowerCase()}`}
+                                        >
+                                            {doctor.status || "Pending"}
+                                        </span>
+                                    </td>
 
-                                <td>
-                                    <span
-                                        className={`doctor-status ${doctor.status.toLowerCase()}`}
-                                    >
-                                        {doctor.status}
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button
-                                        className="doctor-action-btn"
-                                        title="More actions"
-                                        onClick={() =>
-                                            alert(`Actions for ${doctor.name}`)
-                                        }
-                                    >
-                                        <MoreVertical size={19} />
-                                    </button>
-                                </td>
-
-                            </tr>
-                        ))}
+                                    <td>
+                                        <button
+                                            className="doctor-action-btn"
+                                            title="More actions"
+                                            onClick={() =>
+                                                alert(`Actions for ${name}`)
+                                            }
+                                        >
+                                            <MoreVertical size={19} />
+                                        </button>
+                                    </td>
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>

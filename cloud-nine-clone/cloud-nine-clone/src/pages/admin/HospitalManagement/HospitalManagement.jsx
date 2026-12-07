@@ -1,24 +1,21 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Eye, MoreHorizontal, ArrowUpDown, Building2 } from "lucide-react";
 import {
     PageHeader, ActionButton, AddButton, ExportButton,
     SearchBar, Status, Pagination
 } from "../components/Common/Common";
+
+
+import { listenHospitals } from "../../../services/hospitalService";
 import "./HospitalManagement.css";
 
-const hospitalData = [
-    { id: "HSP-001", name: "Cloudnine Hospital, Jayanagar", email: "jayanagar@cloudninecare.com", city: "Bengaluru", branches: 6, doctors: 48, status: "Active", date: "2026-01-12" },
-    { id: "HSP-002", name: "Cloudnine Hospital, Malad", email: "malad@cloudninecare.com", city: "Mumbai", branches: 4, doctors: 36, status: "Active", date: "2026-02-04" },
-    { id: "HSP-003", name: "Cloudnine Hospital, Sector 14", email: "gurugram@cloudninecare.com", city: "Gurugram", branches: 3, doctors: 28, status: "Active", date: "2026-03-19" },
-    { id: "HSP-004", name: "Cloudnine Hospital, Kalyani Nagar", email: "pune@cloudninecare.com", city: "Pune", branches: 2, doctors: 24, status: "Pending", date: "2026-11-28" },
-    { id: "HSP-005", name: "Cloudnine Hospital, T. Nagar", email: "chennai@cloudninecare.com", city: "Chennai", branches: 3, doctors: 32, status: "Active", date: "2026-04-08" },
-    { id: "HSP-006", name: "Cloudnine Hospital, Whitefield", email: "whitefield@cloudninecare.com", city: "Bengaluru", branches: 2, doctors: 20, status: "Active", date: "2026-05-16" },
-    { id: "HSP-007", name: "Cloudnine Hospital, Baner", email: "baner@cloudninecare.com", city: "Pune", branches: 1, doctors: 15, status: "Pending", date: "2026-06-21" }
-];
-
 export default function HospitalManagement({ onNavigate }) {
-   
-    const [hospitals] = useState(hospitalData);
+
+    const [hospitals, setHospitals] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState("");
     const [search, setSearch] = useState("");
     const [city, setCity] = useState("All cities");
     const [status, setStatus] = useState("All statuses");
@@ -27,7 +24,7 @@ export default function HospitalManagement({ onNavigate }) {
 
     const pageSize = 5;
     const filtered = useMemo(() => hospitals.filter((hospital) => {
-        const matchesSearch = `${hospital.name} ${hospital.id} ${hospital.email}`.toLowerCase().includes(search.toLowerCase());
+        const matchesSearch = `${hospital.name || ""} ${hospital.hospitalCode || ""} ${hospital.email || ""}`.toLowerCase().includes(search.toLowerCase());
         const matchesCity = city === "All cities" || hospital.city === city;
         const matchesStatus = status === "All statuses" || hospital.status === status;
         return matchesSearch && matchesCity && matchesStatus;
@@ -36,16 +33,51 @@ export default function HospitalManagement({ onNavigate }) {
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
 
-    function exportData() {
-        const rows = ["Hospital,Location,Branches,Doctors,Status,Registered", ...filtered.map((x) =>
-            `"${x.name}",${x.city},${x.branches},${x.doctors},${x.status},${x.date}`
-        )];
-        const file = new Blob([rows.join("\n")], { type: "text/csv" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(file);
-        link.download = "hospitals.csv";
-        link.click();
-        URL.revokeObjectURL(link.href);
+   function exportData() {
+    const rows = [
+        "Hospital ID,Hospital,Location,Branches,Doctors,Status,Registered",
+        ...filtered.map((x) =>
+            `"${x.hospitalCode || ""}","${x.name || ""}","${x.city || ""}",${x.branchesCount || 0},${x.doctorsCount || 0},"${x.status || ""}","${x.createdAt?.toDate ? x.createdAt.toDate().toLocaleDateString("en-IN") : ""}"`
+        )
+    ];
+
+    const file = new Blob([rows.join("\n")], {
+        type: "text/csv"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "hospitals.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+    useEffect(() => {
+
+        const unsubscribe = listenHospitals(
+
+            (data) => {
+                setHospitals(data);
+                setLoading(false);
+            },
+
+            (error) => {
+                setError(error.message);
+                setLoading(false);
+            }
+
+        );
+
+        return () => unsubscribe();
+
+    }, []);
+
+    if (loading) {
+        return <div className="hospital-page">Loading hospitals...</div>;
+    }
+
+    if (error) {
+        return <div className="hospital-page">{error}</div>;
     }
 
     return (
@@ -62,8 +94,13 @@ export default function HospitalManagement({ onNavigate }) {
             </PageHeader>
 
             <div className="hospital-tabs">
-                <button className="tab-active">All hospitals <b>{hospitals.length}</b></button>
-                <span>{hospitals.filter(x => x.status === "Active").length} active</span>
+                <button className="tab-active">
+                    All hospitals <b>{hospitals.length}</b>
+                </button>
+
+                <span>
+                    {hospitals.filter(x => x.status === "Active").length} active
+                </span>
             </div>
 
             <div className="table-card">
@@ -98,15 +135,25 @@ export default function HospitalManagement({ onNavigate }) {
                                             <div className={`hospital-avatar avatar-${index % 3}`}>CH</div>
                                             <div>
                                                 <strong>{hospital.name}</strong>
-                                                <small>{hospital.id} · {hospital.email}</small>
+                                                <small>{hospital.hospitalCode || "-"} · {hospital.email}</small>
                                             </div>
                                         </div>
                                     </td>
                                     <td>{hospital.city}</td>
-                                    <td>{hospital.branches}</td>
-                                    <td>{hospital.doctors}</td>
+                                    {/* <td>{hospital.branch}</td>
+                                    <td>{hospital.doctors}</td> */}
+
+                                    <td>{hospital.branchesCount || 0}</td>
+
+                                    <td>{hospital.doctorsCount || 0}</td>
                                     <td><Status value={hospital.status} /></td>
-                                    <td>{hospital.date}</td>
+                                    {/* <td>{hospital.date}</td> */}
+
+                                    <td>
+                                        {hospital.createdAt?.toDate
+                                            ? hospital.createdAt.toDate().toLocaleDateString("en-IN")
+                                            : "Just now"}
+                                    </td>
                                     <td>
                                         <div className="row-actions">
                                             <button title="View hospital" onClick={() => alert(`Viewing ${hospital.name}`)}><Eye size={18} /></button>
@@ -121,7 +168,15 @@ export default function HospitalManagement({ onNavigate }) {
                                     </td>
                                 </tr>
                             ))}
-                            {visible.length === 0 && <tr><td colSpan="7" className="empty-row">No hospitals found.</td></tr>}
+                            {/* {visible.length === 0 && <tr><td colSpan="7" className="empty-row">No hospitals found.</td></tr>} */}
+
+                            {visible.length === 0 && (
+                                <tr>
+                                    <td colSpan="7" className="empty-row">
+                                        No hospitals found.
+                                    </td>
+                                </tr>
+                            )}
                         </tbody>
                     </table>
                 </div>

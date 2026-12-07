@@ -1,14 +1,26 @@
 import { useState } from "react";
 import { ArrowLeft, Upload } from "lucide-react";
-import { PageHeader, ActionButton, AddButton } from "../components/Common/Common";
+import { PageHeader, ActionButton } from "../components/Common/Common";
 import "./AddHospital.css";
+
+import { addHospital } from "../../../services/hospitalService";
+import { uploadHospitalLogo } from "../../../services/cloudinaryService";
 
 export default function AddHospital({ onNavigate }) {
     const [form, setForm] = useState({
-        name: "", email: "", phone: "", address: "",
-        city: "", state: "", pincode: "", license: "", description: ""
+        name: "",
+        email: "",
+        phone: "",
+        address: "",
+        city: "",
+        state: "",
+        pincode: "",
+        license: "",
+        description: ""
     });
     const [logo, setLogo] = useState(null);
+
+    const [loading, setLoading] = useState(false);
 
     function update(name, value) {
         setForm({ ...form, [name]: value });
@@ -19,6 +31,52 @@ export default function AddHospital({ onNavigate }) {
         console.log("Hospital details:", form, logo);
         alert("Hospital details saved (demo). Connect this form to your API.");
         onNavigate("/hospitals");
+    }
+
+    // SUBMIT HOSPITAL DETAILS
+    async function submit(e) {
+
+        e.preventDefault();
+
+        try {
+
+            setLoading(true);
+
+            // Upload logo to Cloudinary
+            let logoUrl = "";
+
+            if (logo) {
+                logoUrl = await uploadHospitalLogo(logo);
+            }
+
+            // Prepare hospital data
+            const hospitalData = {
+                ...form,
+                logoUrl
+            };
+
+            // Save hospital in Firestore
+            const hospitalId = await addHospital(hospitalData);
+
+            alert("Hospital added successfully!");
+
+            console.log("Hospital ID:", hospitalId);
+
+            // Navigate back
+            onNavigate("Hospital Management");
+
+        } catch (error) {
+
+            console.error("Error adding hospital:", error);
+
+            alert("Failed to add hospital. Please try again.");
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
     }
 
     return (
@@ -91,7 +149,14 @@ export default function AddHospital({ onNavigate }) {
 
                 <div className="form-actions">
                     <ActionButton onClick={() => onNavigate("/hospitals")}>Cancel</ActionButton>
-                    <button className="action-btn primary" type="submit">Save Hospital</button>
+                    {/* <button className="action-btn primary" type="submit">Save Hospital</button> */}
+                     <button
+                        className="action-btn primary"
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading ? "Saving..." : "Save Hospital"}
+                    </button>
                 </div>
             </form>
         </div>

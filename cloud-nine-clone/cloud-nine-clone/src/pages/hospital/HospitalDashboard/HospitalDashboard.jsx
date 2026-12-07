@@ -6,12 +6,22 @@ import HospitalTopbar from "../components/HospitalTopbar/HospitalTopbar";
 import HospitalDashboardHome from "../HospitalDashboardHome/HospitalDashboardHome";
 import HospitalBranchManagement from "../HospitalBranchManagement/HospitalBranchManagement";
 import HospitalDoctorsManagement from "../HospitalDoctorsManagement/HospitalDoctorsManagement";
+import AddDoctor from "../../../components/common/AddDoctor/AddDoctor";
+
 import "./HospitalDashboard.css";
 
 export default function HospitalDashboard() {
     const [active, setActive] = useState("Dashboard");
     const [mobile, setMobile] = useState(false);
     const [search, setSearch] = useState("");
+
+    function handleNavigate(page) {
+        setActive(page);
+
+        // if (page === "Branch Management" || page === "Manage Branches") {
+        //     setSelectedBranch(null);
+        // }
+    }
 
     function renderPage() {
         switch (active) {
@@ -30,6 +40,9 @@ export default function HospitalDashboard() {
                 return (
                     <HospitalDoctorsManagement onNavigate={setActive} />
                 );
+
+            case "Add Doctor":
+                return <AddDoctor onNavigate={handleNavigate} />;
 
             default:
                 return (

@@ -10,6 +10,7 @@ import {
     ChartNoAxesColumn,
     Settings,
     LogOut,
+    X,
     Cloud
 } from "lucide-react";
 
@@ -60,7 +61,7 @@ export default function HospitalSidebar({
 
             <aside className={`hospital-sidebar ${mobile ? "show" : ""}`}>
 
-                <div className="hospital-brand">
+                {/* <div className="hospital-brand">
                     <div className="hospital-logo">
                         <Cloud size={24} fill="white" />
                     </div>
@@ -69,6 +70,25 @@ export default function HospitalSidebar({
                         <h3>Cloudnine</h3>
                         <small>Hospital Admin</small>
                     </div>
+                </div> */}
+
+                {/* Logo */}
+                <div className="brand">
+
+                    <HeartPulse className="logo-icon" size={34} />
+
+                    <div className="brand-text">
+                        <b>cloud<span>nine</span></b>
+                        <small>YOUR CARE. OUR COMMITMENT.</small>
+                    </div>
+
+                    <button
+                        className="close-side"
+                        onClick={() => setMobile(false)}
+                    >
+                        <X size={21} />
+                    </button>
+
                 </div>
 
                 <nav className="hospital-nav">

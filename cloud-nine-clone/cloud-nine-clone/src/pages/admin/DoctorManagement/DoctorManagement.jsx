@@ -1,5 +1,6 @@
 
-import { useMemo, useState } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 
 import {
     Eye,
@@ -20,22 +21,31 @@ import {
     Pagination
 } from "../components/Common/Common";
 
+
+import { listenDoctors } from "../../../services/doctorService";
+
 import "./DoctorManagement.css";
 
 // Doctor Data
-const doctorData = [
-    { id: "DOC-001", name: "Dr. Ananya Sharma", initials: "AS", fees:900,specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Jayanagar", verification: "Approved", status: "Active" },
-    { id: "DOC-002", name: "Dr. Rahul Mehta", initials: "RM",  fees:900,specialty: "Paediatrics", hospital: "Cloudnine Hospital, Malad", verification: "Pending", status: "Active" },
-    { id: "DOC-003", name: "Dr. Priya Nair", initials: "PN", fees:900, specialty: "Fertility & IVF", hospital: "Cloudnine Hospital, T. Nagar", verification: "Approved", status: "Active" },
-    { id: "DOC-004", name: "Dr. Vikram Rao", initials: "VR", fees:900, specialty: "Neonatology", hospital: "Cloudnine Hospital, Whitefield", verification: "Approved", status: "Active" },
-    { id: "DOC-005", name: "Dr. Sneha Kapoor", initials: "SK",  fees:900,specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Sector 14", verification: "Rejected", status: "Active" },
-    { id: "DOC-006", name: "Dr. Anjali Pohekar", initials: "AP", fees:900, specialty: "Physiotherapist", hospital: "Cloudnine Hospital, Sector 14", verification: "Approved", status: "Active" }
-];
+// const doctorData = [
+//     { id: "DOC-001", name: "Dr. Ananya Sharma", initials: "AS", fees: 900, specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Jayanagar", verification: "Approved", status: "Active" },
+//     { id: "DOC-002", name: "Dr. Rahul Mehta", initials: "RM", fees: 900, specialty: "Paediatrics", hospital: "Cloudnine Hospital, Malad", verification: "Pending", status: "Active" },
+//     { id: "DOC-003", name: "Dr. Priya Nair", initials: "PN", fees: 900, specialty: "Fertility & IVF", hospital: "Cloudnine Hospital, T. Nagar", verification: "Approved", status: "Active" },
+//     { id: "DOC-004", name: "Dr. Vikram Rao", initials: "VR", fees: 900, specialty: "Neonatology", hospital: "Cloudnine Hospital, Whitefield", verification: "Approved", status: "Active" },
+//     { id: "DOC-005", name: "Dr. Sneha Kapoor", initials: "SK", fees: 900, specialty: "Obstetrics & Gynaecology", hospital: "Cloudnine Hospital, Sector 14", verification: "Rejected", status: "Active" },
+//     { id: "DOC-006", name: "Dr. Anjali Pohekar", initials: "AP", fees: 900, specialty: "Physiotherapist", hospital: "Cloudnine Hospital, Sector 14", verification: "Approved", status: "Active" }
+// ];
 
 export default function DoctorManagement({ onNavigate }) {
 
+
+    const [doctors, setDoctors] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState("");
     // State Management
-    const [doctors] = useState(doctorData);
+    // const [doctors] = useState(doctorData);
 
     const [search, setSearch] = useState("");
     const [specialty, setSpecialty] = useState("All specialties");
@@ -142,6 +152,39 @@ export default function DoctorManagement({ onNavigate }) {
         setPage(1);
     }
 
+    useEffect(() => {
+
+        const unsubscribe = listenDoctors(
+
+            (data) => {
+
+                setDoctors(data);
+
+                setLoading(false);
+
+            },
+
+            (error) => {
+
+                setError(error.message);
+
+                setLoading(false);
+
+            }
+
+        );
+
+        return () => unsubscribe();
+
+    }, []);
+
+    if (loading) {
+        return <div className="doctor-page">Loading doctors...</div>;
+    }
+
+    if (error) {
+        return <div className="doctor-page">{error}</div>;
+    }
     return (
 
         <div className="doctor-page">
@@ -246,8 +289,8 @@ export default function DoctorManagement({ onNavigate }) {
 
                 </div>
 
-                
-                        <DoctorTable doctors={doctorData}/>
+
+                <DoctorTable doctors={doctors} />
 
 
                 {/* Pagination */}

@@ -6,13 +6,22 @@ import {
     CircleSlash,
     Stethoscope,
     Plus,
+    X,
     Search
 } from "lucide-react";
 
 import StatCard from "../HospitalDashboardHome/components/StatCard/StatCard";
 import BranchCard from "../../../components/common/BranchCard/BranchCard";
+import {ActionButton} from "../../admin/components/Common/Common";
 
 import "./HospitalBranchManagement.css";
+
+const hospitalOptions = [
+    "Cloudnine Hospital, Jayanagar",
+    "Cloudnine Hospital, Malad",
+    "Cloudnine Hospital, T. Nagar",
+    "Cloudnine Hospital, Kalyani Nagar"
+];
 
 const branches = [
     {
@@ -69,11 +78,13 @@ const branches = [
     }
 ];
 
-export default function HospitalBranchManagement({ setActive,onViewBranch  }) {
+export default function HospitalBranchManagement({ setActive, onViewBranch }) {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All statuses");
     const [city, setCity] = useState("All cities");
     const [sort, setSort] = useState("Branch name");
+    const [form, setForm] = useState({ name: "", hospital: "", address: "", city: "", phone: "", status: "Active" });
+    const [showModal, setShowModal] = useState(false);
 
     const activeBranches = branches.filter(
         (branch) => branch.status === "Active"
@@ -116,6 +127,19 @@ export default function HospitalBranchManagement({ setActive,onViewBranch  }) {
             return 0;
         });
 
+    function createBranch(e) {
+        e.preventDefault();
+        const newBranch = {
+            ...form,
+            id: `BR-${String(branches.length + 1).padStart(3, "0")}`,
+            doctors: 0
+        };
+        setBranches([...branches, newBranch]);
+        setForm({ name: "", hospital: "", address: "", city: "", phone: "", status: "Active" });
+        setShowModal(false);
+        setPage(Math.ceil((filtered.length + 1) / pageSize));
+    }
+
     return (
         <div className="branch-page">
 
@@ -128,7 +152,7 @@ export default function HospitalBranchManagement({ setActive,onViewBranch  }) {
 
                 <button
                     className="add-branch-btn"
-                    onClick={() => setActive("Add Branch")}
+                    onClick={() => setShowModal(true)}
                 >
                     <Plus size={18} />
                     Add New Branch
@@ -220,7 +244,7 @@ export default function HospitalBranchManagement({ setActive,onViewBranch  }) {
                             key={branch.id}
                             branch={branch}
                             onViewBranch={onViewBranch}
-                            // setActive={setActive}
+                        // setActive={setActive}
                         />
                     ))
                 ) : (
@@ -232,6 +256,50 @@ export default function HospitalBranchManagement({ setActive,onViewBranch  }) {
                 )}
 
             </div>
+
+            {showModal && (
+                <div className="modal-bg" onMouseDown={e => { if (e.target === e.currentTarget) setShowModal(false); }}>
+                    <form className="branch-modal" onSubmit={createBranch}>
+                        <div className="modal-head">
+                            <h2>Add Branch</h2>
+                            <button type="button" onClick={() => setShowModal(false)}><X size={20} /></button>
+                        </div>
+                        <p>Sample workspace · Manage branch locations, doctors and operational status.</p>
+
+                        <div className="modal-grid">
+                            <label>Branch name <em>*</em>
+                                <input required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                            </label>
+                            <label>Hospital <em>*</em>
+                                <select required value={form.hospital} onChange={e => setForm({ ...form, hospital: e.target.value })}>
+                                    <option value="">Select hospital</option>
+                                    {hospitalOptions.map(x => <option key={x}>{x}</option>)}
+                                </select>
+                            </label>
+                            <label>Address <em>*</em>
+                                <input required value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} />
+                            </label>
+                            <label>City <em>*</em>
+                                <input required value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} />
+                            </label>
+                            <label>Contact number <em>*</em>
+                                <input required value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                            </label>
+                            <label>Account status
+                                <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
+                                    <option>Active</option>
+                                    <option>Pending</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div className="modal-actions">
+                            <ActionButton onClick={() => setShowModal(false)}>Cancel</ActionButton>
+                            <button className="action-btn primary" type="submit">✓ Create Branch</button>
+                        </div>
+                    </form>
+                </div>
+            )}
 
         </div>
     );

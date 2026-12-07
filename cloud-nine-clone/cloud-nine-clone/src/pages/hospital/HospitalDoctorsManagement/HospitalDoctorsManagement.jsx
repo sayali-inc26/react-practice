@@ -4,11 +4,14 @@ import {
     Stethoscope,
     UserRoundCheck,
     Clock3,
-    UserRoundX
+    UserRoundX, Plus
 } from "lucide-react";
 
 import StatCard from "../HospitalDashboardHome/components/StatCard/StatCard";
 
+import {
+    ActionButton
+} from "../../../pages/admin/components/Common/Common";
 import DoctorFilters from "./components/DoctorFilters/DoctorFilters";
 import DoctorTable from "../../../components/common/DoctorTable/DoctorTable";
 import DoctorPagination from "./components/DoctorPagination/DoctorPagination";
@@ -276,10 +279,15 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
                 </div>
 
                 <button
+                    type="button"
                     className="add-doctor-btn"
-                    onClick={() => onNavigate("Add Doctor")}
+                    onClick={() => {
+                        console.log("Add Doctor clicked");
+                        onNavigate("Add Doctor");
+                    }}
                 >
-                    + Add New Doctor
+                    <Plus size={18} />
+                    Add New Doctor
                 </button>
             </div>
 

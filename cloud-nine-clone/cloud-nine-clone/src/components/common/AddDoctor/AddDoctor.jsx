@@ -3,34 +3,61 @@ import { useState } from "react";
 
 import { ArrowLeft, Upload } from "lucide-react";
 
+import { useEffect } from "react";
+
+import {
+    listenHospitals
+} from "../../../services/hospitalService";
+
+import {
+    listenBranches
+} from "../../../services/branchService";
+
+import {
+    addDoctor
+} from "../../../services/doctorService";
+
+import {
+    uploadHospitalLogo
+} from "../../../services/cloudinaryService";
+
 import {
     PageHeader,
     ActionButton
 } from "../../../pages/admin/components/Common/Common";
 
+
+
 import "./AddDoctor.css";
 
-// Hospital List
-const hospitals = [
-    "Cloudnine Hospital, Jayanagar",
-    "Cloudnine Hospital, Malad",
-    "Cloudnine Hospital, Sector 14",
-    "Cloudnine Hospital, Kalyani Nagar",
-    "Cloudnine Hospital, T. Nagar",
-    "Cloudnine Hospital, Banjara Hills",
-    "Cloudnine Hospital, Whitefield"
-];
+// // Hospital List
+// const hospitals = [
+//     "Cloudnine Hospital, Jayanagar",
+//     "Cloudnine Hospital, Malad",
+//     "Cloudnine Hospital, Sector 14",
+//     "Cloudnine Hospital, Kalyani Nagar",
+//     "Cloudnine Hospital, T. Nagar",
+//     "Cloudnine Hospital, Banjara Hills",
+//     "Cloudnine Hospital, Whitefield"
+// ];
 
-// Demo branch options.
-// Replace these with actual branch records from your database later.
-const branches = [
-    "Main Branch",
-    "Branch 1",
-    "Branch 2",
-    "Branch 3"
-];
+// // Demo branch options.
+// // Replace these with actual branch records from your database later.
+// const branches = [
+//     "Main Branch",
+//     "Branch 1",
+//     "Branch 2",
+//     "Branch 3"
+// ];
 
 export default function AddDoctor({ onNavigate }) {
+
+    const [hospitals, setHospitals] = useState([]);
+    const [branches, setBranches] = useState([]);
+
+    const [loading, setLoading] = useState(false);
+
+    const [dataLoading, setDataLoading] = useState(true);
 
     // Form State
     const [form, setForm] = useState({
@@ -44,8 +71,8 @@ export default function AddDoctor({ onNavigate }) {
         languages: "",
         fee: "",
         specialty: "",
-        hospital: "",
-        branch: "",
+        hospitalId: "",
+        branchId: "",
         consultationType: "",
         biography: "",
         status: "Active"
@@ -55,14 +82,24 @@ export default function AddDoctor({ onNavigate }) {
 
     // Update Form Fields
     function update(name, value) {
+
         setForm(old => ({
+
             ...old,
+
             [name]: value,
 
-            // Reset branch when hospital changes
-            ...(name === "hospital" ? { branch: "" } : {})
+            ...(name === "hospitalId"
+                ? { branchId: "" }
+                : {})
+
         }));
+
     }
+
+    const filteredBranches = branches.filter(
+        branch => branch.hospitalId === form.hospitalId
+    );
 
     // Handle Profile Image
     function handleImage(e) {
@@ -74,18 +111,142 @@ export default function AddDoctor({ onNavigate }) {
     }
 
     // Submit Form
-    function submit(e) {
+    async function submit(e) {
+
         e.preventDefault();
 
-        console.log("Doctor Details:", form);
-        console.log("Profile Image:", profileImage);
+        try {
 
-        alert(
-            "Doctor details saved successfully (demo). Connect Firebase to create the doctor account."
+            setLoading(true);
+
+            if (hospitals.length === 0) {
+                throw new Error("Please add a hospital first.");
+            }
+
+            if (filteredBranches.length === 0) {
+                throw new Error("Please add a branch to the selected hospital first.");
+            }
+
+            // Upload doctor profile image
+            let profileImageUrl = "";
+
+            if (profileImage) {
+                profileImageUrl = await uploadHospitalLogo(profileImage);
+            }
+
+
+            // Prepare doctor data
+            const doctorData = {
+
+                ...form,
+
+                profileImageUrl,
+
+                hospitalId: form.hospitalId,
+                branchId: form.branchId
+
+            };
+
+
+            // Save doctor in Firestore
+            const doctorId = await addDoctor(doctorData);
+
+            console.log("Doctor ID:", doctorId);
+
+            alert("Doctor added successfully!");
+
+
+            // Navigate to Doctor Management
+            onNavigate("Doctor Management");
+
+
+        } catch (error) {
+
+            console.error("Error adding doctor:", error);
+
+            alert(error.message || "Failed to add doctor.");
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    }
+
+    useEffect(() => {
+
+        let hospitalsLoaded = false;
+        let branchesLoaded = false;
+
+        function checkLoading() {
+
+            if (hospitalsLoaded && branchesLoaded) {
+                setDataLoading(false);
+            }
+
+        }
+
+
+        const unsubscribeHospitals = listenHospitals(
+
+            (data) => {
+
+                setHospitals(data);
+
+                hospitalsLoaded = true;
+
+                checkLoading();
+
+            },
+
+            (error) => {
+
+                console.error("Hospital loading error:", error);
+
+                hospitalsLoaded = true;
+
+                checkLoading();
+
+            }
+
         );
 
-        onNavigate("Doctor Management");
-    }
+
+        const unsubscribeBranches = listenBranches(
+
+            (data) => {
+
+                setBranches(data);
+
+                branchesLoaded = true;
+
+                checkLoading();
+
+            },
+
+            (error) => {
+
+                console.error("Branch loading error:", error);
+
+                branchesLoaded = true;
+
+                checkLoading();
+
+            }
+
+        );
+
+
+        return () => {
+
+            unsubscribeHospitals();
+
+            unsubscribeBranches();
+
+        };
+
+    }, []);
 
     return (
 
@@ -277,49 +438,70 @@ export default function AddDoctor({ onNavigate }) {
                         </select>
                     </label>
 
-                    {/* Associated Hospital */}
                     <label>
                         Associated hospital <em>*</em>
 
                         <select
-                            value={form.hospital}
-                            onChange={e => update("hospital", e.target.value)}
+                            value={form.hospitalId}
+                            onChange={e => update("hospitalId", e.target.value)}
                             required
+                            disabled={dataLoading}
                         >
-                            <option value="">Select associated hospital</option>
+
+                            <option value="">
+                                {dataLoading
+                                    ? "Loading hospitals..."
+                                    : hospitals.length === 0
+                                        ? "No hospitals available"
+                                        : "Select associated hospital"}
+                            </option>
 
                             {hospitals.map(hospital => (
-                                <option key={hospital} value={hospital}>
-                                    {hospital}
+
+                                <option
+                                    key={hospital.id}
+                                    value={hospital.id}
+                                >
+                                    {hospital.name}
                                 </option>
+
                             ))}
 
                         </select>
+
                     </label>
 
-                    {/* Branch Assignment */}
                     <label>
                         Branch assignment <em>*</em>
 
                         <select
-                            value={form.branch}
-                            onChange={e => update("branch", e.target.value)}
-                            disabled={!form.hospital}
+                            value={form.branchId}
+                            onChange={e => update("branchId", e.target.value)}
+                            disabled={!form.hospitalId || dataLoading}
                             required
                         >
+
                             <option value="">
-                                {form.hospital
-                                    ? "Select branch assignment"
-                                    : "Select hospital first"}
+                                {!form.hospitalId
+                                    ? "Select hospital first"
+                                    : filteredBranches.length === 0
+                                        ? "No branches available"
+                                        : "Select branch assignment"}
                             </option>
 
-                            {branches.map(branch => (
-                                <option key={branch} value={branch}>
-                                    {branch}
+                            {filteredBranches.map(branch => (
+
+                                <option
+                                    key={branch.id}
+                                    value={branch.id}
+                                >
+                                    {branch.name}
                                 </option>
+
                             ))}
 
                         </select>
+
                     </label>
 
                     {/* Consultation Types */}
@@ -364,10 +546,9 @@ export default function AddDoctor({ onNavigate }) {
 
                 </div>
 
-                {/* Firebase Note */}
                 <div className="doctor-form-note">
-                    Account invitation is pending Firebase integration.
-                    No password is exposed.
+                    Doctor profile will be saved in the hospital and branch records.
+                    Login credentials will be generated separately by Admin.
                 </div>
 
                 {/* Form Actions */}
@@ -382,8 +563,9 @@ export default function AddDoctor({ onNavigate }) {
                     <button
                         className="doctor-submit-btn"
                         type="submit"
+                        disabled={loading || dataLoading || hospitals.length === 0}
                     >
-                        Create Doctor
+                        {loading ? "Saving..." : "Create Doctor"}
                     </button>
 
                 </div>

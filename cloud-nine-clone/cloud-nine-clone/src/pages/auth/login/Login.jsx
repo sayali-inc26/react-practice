@@ -232,7 +232,7 @@ export default function Login() {
                             className="otpButton"
                         >
                             <KeyRound size={17} />
-                            Use a one-time code
+                            Hospital / Staff Login
                         </Link>
 
 
