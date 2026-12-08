@@ -1,19 +1,23 @@
-import { useState } from "react";
-import { Search, MapPin } from "lucide-react";
+
+import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
 
 import "./DoctorPage.css";
 
 import HomePageTopbar from "../../../utils/topbar/HomePageTopbar";
-// import HomeSubNavBar from "../HomePage/components/subNavBar/HomeSubNavBar";
 import HomePageNavbar from "../HomePage/components/homepageNavbar/HomePageNavbar";
 import Footer from "../../../utils/footer/Footer";
 
 import DoctorCard from "../HomePage/components/doctorCard/DoctorCard";
-import doctorData from "../HomePage/data/doctorData";
+import { listenDoctors } from "../../../services/doctorService";
 
 import babyImage from "../../../assets/homePage/babyImage.png";
 
 export default function DoctorsPage() {
+
+    const [doctorData, setDoctorData] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     const [search, setSearch] = useState("");
     const [city, setCity] = useState("");
@@ -21,35 +25,49 @@ export default function DoctorsPage() {
     const [speciality, setSpeciality] = useState("");
     const [gender, setGender] = useState("");
 
-    // City options
+    // Load doctors from all branches
+    useEffect(() => {
+
+        const unsubscribe = listenDoctors(
+            (doctors) => {
+                setDoctorData(doctors);
+                setLoading(false);
+            },
+            (error) => {
+                setError("Unable to load doctors.");
+                setLoading(false);
+                console.error(error);
+            }
+        );
+
+        return () => unsubscribe();
+
+    }, []);
+
+    // Get cities from Firestore doctors
     const cities = [
-        "Bengaluru",
-        "Chandigarh",
-        "Chennai",
-        "Faridabad",
-        "Ghaziabad",
-        "Gurgaon",
-        "Hyderabad",
-        "Mumbai",
-        "New Delhi",
-        "Pune"
+        ...new Set(
+            doctorData
+                .map((doctor) => doctor.city)
+                .filter(Boolean)
+        )
     ];
 
-    // Speciality options
+    // Get specialities from Firestore doctors
     const specialities = [
-        "Cosmetology",
-        "Maternity",
-        "Gynaecology",
-        "Fertility",
-        "Paediatrics"
+        ...new Set(
+            doctorData
+                .map((doctor) => doctor.specialty || doctor.speciality)
+                .filter(Boolean)
+        )
     ];
 
-    // Locations based on selected city
+    // Get locations based on selected city
     const locations = [
         ...new Set(
             doctorData
-                .filter((doctor) => doctor.city === city)
-                .map((doctor) => doctor.location)
+                .filter((doctor) => !city || doctor.city === city)
+                .map((doctor) => doctor.location || doctor.branchName)
                 .filter(Boolean)
         )
     ];
@@ -57,18 +75,23 @@ export default function DoctorsPage() {
     // Filter doctors
     const filteredDoctors = doctorData.filter((doctor) => {
 
+        const doctorName = doctor.name || "";
+        const doctorSpeciality = doctor.specialty || doctor.speciality || "";
+        const doctorCity = doctor.city || "";
+        const doctorLocation = doctor.location || doctor.branchName || "";
+
         const searchMatch =
-            doctor.name.toLowerCase().includes(search.toLowerCase()) ||
-            doctor.speciality.toLowerCase().includes(search.toLowerCase());
+            doctorName.toLowerCase().includes(search.toLowerCase()) ||
+            doctorSpeciality.toLowerCase().includes(search.toLowerCase());
 
         const cityMatch =
-            city === "" || doctor.city === city;
+            city === "" || doctorCity === city;
 
         const locationMatch =
-            location === "" || doctor.location === location;
+            location === "" || doctorLocation === location;
 
         const specialityMatch =
-            speciality === "" || doctor.speciality === speciality;
+            speciality === "" || doctorSpeciality === speciality;
 
         const genderMatch =
             gender === "" || doctor.gender === gender;
@@ -83,7 +106,6 @@ export default function DoctorsPage() {
 
     });
 
-
     // Reset all filters
     const resetAll = () => {
         setSearch("");
@@ -93,33 +115,21 @@ export default function DoctorsPage() {
         setGender("");
     };
 
-
-    // Reset individual filters
     const resetCity = () => {
         setCity("");
         setLocation("");
     };
 
-    const resetLocation = () => {
-        setLocation("");
-    };
-
-    const resetSpeciality = () => {
-        setSpeciality("");
-    };
-
-    const resetGender = () => {
-        setGender("");
-    };
-
+    const resetLocation = () => setLocation("");
+    const resetSpeciality = () => setSpeciality("");
+    const resetGender = () => setGender("");
 
     return (
 
         <div className="doctorsPage">
 
-            <HomePageTopbar/>
-            <HomePageNavbar/>
-
+            <HomePageTopbar />
+            <HomePageNavbar />
 
             <div className="doctorsBanner">
 
@@ -130,7 +140,6 @@ export default function DoctorsPage() {
             </div>
 
             <div className="doctorsMain">
-
 
                 <aside className="doctorFilters">
 
@@ -160,14 +169,12 @@ export default function DoctorsPage() {
 
                     </div>
 
+                    {/* City Filter */}
                     <div className="filterGroup">
 
                         <div className="filterTitle">
-
                             <h3>City</h3>
-
                             <button onClick={resetCity}>Reset</button>
-
                         </div>
 
                         {cities.map((item) => (
@@ -192,17 +199,12 @@ export default function DoctorsPage() {
 
                     </div>
 
-
-                    {/* Location Filter */}
-
+                    {/* Location / Branch Filter */}
                     <div className="filterGroup">
 
                         <div className="filterTitle">
-
                             <h3>Location</h3>
-
                             <button onClick={resetLocation}>Reset</button>
-
                         </div>
 
                         {!city ? (
@@ -240,17 +242,12 @@ export default function DoctorsPage() {
 
                     </div>
 
-
                     {/* Speciality Filter */}
-
                     <div className="filterGroup">
 
                         <div className="filterTitle">
-
                             <h3>Speciality</h3>
-
                             <button onClick={resetSpeciality}>Reset</button>
-
                         </div>
 
                         {specialities.map((item) => (
@@ -272,45 +269,34 @@ export default function DoctorsPage() {
 
                     </div>
 
-
                     {/* Gender Filter */}
-
                     <div className="filterGroup">
 
                         <div className="filterTitle">
-
                             <h3>Gender</h3>
-
                             <button onClick={resetGender}>Reset</button>
-
                         </div>
 
                         <div className="genderOptions">
 
                             <label className="filterOption">
-
                                 <input
                                     type="radio"
                                     name="gender"
                                     checked={gender === "Female"}
                                     onChange={() => setGender("Female")}
                                 />
-
                                 Female
-
                             </label>
 
                             <label className="filterOption">
-
                                 <input
                                     type="radio"
                                     name="gender"
                                     checked={gender === "Male"}
                                     onChange={() => setGender("Male")}
                                 />
-
                                 Male
-
                             </label>
 
                         </div>
@@ -319,11 +305,8 @@ export default function DoctorsPage() {
 
                 </aside>
 
-
                 {/* Doctor List */}
-
                 <div className="doctorsListSection">
-
 
                     <div className="activeFilters">
 
@@ -336,17 +319,23 @@ export default function DoctorsPage() {
 
                     </div>
 
-
                     <div className="doctorsList">
 
-                        {filteredDoctors.length > 0 ? (
+                        {loading ? (
+
+                            <p>Loading doctors...</p>
+
+                        ) : error ? (
+
+                            <p>{error}</p>
+
+                        ) : filteredDoctors.length > 0 ? (
 
                             filteredDoctors.map((doctor) => (
 
                                 <DoctorCard
                                     key={doctor.id}
                                     doctor={doctor}
-                                    variant="list"
                                 />
 
                             ))
@@ -375,10 +364,9 @@ export default function DoctorsPage() {
 
             </div>
 
-            <Footer/>
+            <Footer />
 
         </div>
 
     );
-
 }

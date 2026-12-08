@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./HospitalsPage.css";
 
@@ -10,35 +10,67 @@ import Footer from "../../../utils/footer/Footer";
 import babyImage from "../../../assets/homePage/babyImage.png";
 
 import HospitalCard from "./components/HospitalCard/HospitalCard";
-import hospitalData from "./hospitalData";
+
+import { listenBranches } from "../../../services/branchService";
 
 export default function HospitalsPage() {
 
+    const [branches, setBranches] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
     const [search, setSearch] = useState("");
     const [city, setCity] = useState("");
-    const [type, setType] = useState("");
 
-    const cities = [...new Set(hospitalData.map((hospital) => hospital.city))];
+    // Fetch all branches from Firestore
+    useEffect(() => {
 
-    const filteredHospitals = hospitalData.filter((hospital) => {
+        const unsubscribe = listenBranches(
+            (data) => {
+                setBranches(data);
+                setLoading(false);
+            },
+            (error) => {
+                console.error("Error fetching branches:", error);
+                setError("Unable to load branches.");
+                setLoading(false);
+            }
+        );
+
+        return () => unsubscribe();
+
+    }, []);
+
+    // Get unique cities
+    const cities = [
+        ...new Set(
+            branches
+                .map((branch) => branch.city)
+                .filter(Boolean)
+        )
+    ];
+
+    // Search and filter branches
+    const filteredBranches = branches.filter((branch) => {
+
+        const searchText = search.toLowerCase();
 
         const searchMatch =
-            hospital.name.toLowerCase().includes(search.toLowerCase()) ||
-            hospital.location.toLowerCase().includes(search.toLowerCase()) ||
-            hospital.city.toLowerCase().includes(search.toLowerCase());
+            (branch.name || "").toLowerCase().includes(searchText) ||
+            (branch.hospitalName || "").toLowerCase().includes(searchText) ||
+            (branch.address || "").toLowerCase().includes(searchText) ||
+            (branch.city || "").toLowerCase().includes(searchText);
 
-        const cityMatch = city === "" || hospital.city === city;
+        const cityMatch =
+            city === "" || branch.city === city;
 
-        const typeMatch = type === "" || hospital.type === type;
-
-        return searchMatch && cityMatch && typeMatch;
+        return searchMatch && cityMatch;
 
     });
 
     const resetFilters = () => {
         setSearch("");
         setCity("");
-        setType("");
     };
 
     return (
@@ -49,7 +81,6 @@ export default function HospitalsPage() {
             <HomePageNavbar />
 
             {/* Banner */}
-
             <div className="hospitalsBanner">
 
                 <img src={babyImage} alt="Mother and baby" />
@@ -59,16 +90,14 @@ export default function HospitalsPage() {
             </div>
 
             {/* Main Section */}
-
             <div className="hospitalsMain">
 
-                {/* Hospital Count */}
-
+                {/* Branch Count */}
                 <div className="hospitalCount">
 
                     <p>
-                        Showing <span>{filteredHospitals.length}</span> out of{" "}
-                        {hospitalData.length} Centers.
+                        Showing <span>{filteredBranches.length}</span> out of{" "}
+                        {branches.length} Centers.
                     </p>
 
                     <button onClick={resetFilters}>
@@ -78,12 +107,11 @@ export default function HospitalsPage() {
                 </div>
 
                 {/* Filters */}
-
                 <div className="hospitalFilters">
 
                     <input
                         type="text"
-                        placeholder="Search here..."
+                        placeholder="Search branches..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
@@ -92,7 +120,7 @@ export default function HospitalsPage() {
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                     >
-                        <option value="">City</option>
+                        <option value="">All Cities</option>
 
                         {cities.map((item) => (
                             <option key={item} value={item}>
@@ -102,40 +130,41 @@ export default function HospitalsPage() {
 
                     </select>
 
-                    <select
-                        value={type}
-                        onChange={(e) => setType(e.target.value)}
-                    >
-                        <option value="">Hospital Type</option>
-                        <option value="Maternity">Maternity</option>
-                        <option value="Multispeciality">Multispeciality</option>
-                    </select>
-
                 </div>
 
                 {/* Selected Filters */}
-
                 <div className="filteringBy">
 
                     <span>Filtering by:</span>
 
-                    {search && <span className="filterTag">{search}</span>}
-                    {city && <span className="filterTag">{city}</span>}
-                    {type && <span className="filterTag">{type}</span>}
+                    {search && (
+                        <span className="filterTag">{search}</span>
+                    )}
+
+                    {city && (
+                        <span className="filterTag">{city}</span>
+                    )}
 
                 </div>
 
-                {/* Hospital Cards */}
-
+                {/* Branch Cards */}
                 <div className="hospitalGrid">
 
-                    {filteredHospitals.length > 0 ? (
+                    {loading ? (
 
-                        filteredHospitals.map((hospital) => (
+                        <p>Loading branches...</p>
+
+                    ) : error ? (
+
+                        <p>{error}</p>
+
+                    ) : filteredBranches.length > 0 ? (
+
+                        filteredBranches.map((branch) => (
 
                             <HospitalCard
-                                key={hospital.id}
-                                hospital={hospital}
+                                key={branch.id}
+                                hospital={branch}
                             />
 
                         ))
@@ -143,8 +172,8 @@ export default function HospitalsPage() {
                     ) : (
 
                         <div className="noHospitals">
-                            <h3>No hospitals found</h3>
-                            <p>Try changing your search or filters.</p>
+                            <h3>No branches found</h3>
+                            <p>Try changing your search or city filter.</p>
                         </div>
 
                     )}
@@ -158,5 +187,4 @@ export default function HospitalsPage() {
         </div>
 
     );
-
 }

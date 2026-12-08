@@ -4,5 +4,7 @@ export const COLLECTIONS = {
     BRANCHES: "branches",
     DOCTORS: "doctors",
     USERS: "users",
-    LOGIN_CREDENTIALS: "loginCredentials"
+    LOGIN_CREDENTIALS: "loginCredentials",
+    APPOINTMENTS: "appointments",
+    STAFF_ACCESS: "staffAccess"
 };

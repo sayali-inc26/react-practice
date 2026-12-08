@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+// import { useState } from "react";
 
 import DoctorSidebar from "../components/DoctorSidebar/DoctorSidebar";
 import DoctorTopbar from "../components/DoctorTopbar/DoctorTopbar";
@@ -7,6 +7,12 @@ import DoctorTopbar from "../components/DoctorTopbar/DoctorTopbar";
 import DoctorDashboardHome from "../DoctorDashboardHome/DoctorDashboardHome";
 import DoctorAppointments from "../DoctorAppointments/DoctorAppointments";
 import DoctorProfile from "../DoctorProfile/DoctorProfile";
+
+import { useEffect, useState } from "react";
+
+import {
+    listenDoctorAppointments
+} from "../../../services/appointmentService";
 
 import "./DoctorDashboard.css";
 

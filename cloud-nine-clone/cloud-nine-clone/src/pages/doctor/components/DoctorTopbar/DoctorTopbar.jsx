@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from "react";
+
 import {
     Bell,
     ChevronDown,
@@ -7,6 +9,8 @@ import {
     PanelLeftOpen,
     Search
 } from "lucide-react";
+
+import { getCurrentStaffProfile } from "../../../../services/staffAuthService";
 
 import "./DoctorTopbar.css";
 
@@ -19,6 +23,31 @@ export default function DoctorTopbar({
     pending
 }) {
 
+    const [doctorName, setDoctorName] = useState("");
+
+    // Get logged-in doctor's details
+        useEffect(() => {
+    
+            async function loadDoctor() {
+                try {
+                    const profile = await getCurrentStaffProfile();
+    
+                    if (profile) {
+                        setDoctorName(
+                            profile.doctorData?.name ||
+                            profile.credential?.displayName ||
+                            "Doctor"
+                        );
+                    }
+    
+                } catch (error) {
+                    console.error("Doctor profile loading error:", error);
+                }
+            }
+    
+            loadDoctor();
+    
+        }, []);
     return (
         <header className="topbar">
 
@@ -86,8 +115,8 @@ export default function DoctorTopbar({
                     <b>AS</b>
 
                     <div>
-                        <strong>Aarushi Sharma</strong>
-                        <small>Super Admin</small>
+                        <strong>{doctorName ? ` ${doctorName}` : "Doctor"}</strong>
+                        <small>Doctor</small>
                     </div>
 
                     <ChevronDown size={15} />

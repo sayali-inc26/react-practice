@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from "react";
+
 import {
     UserRound,
     Stethoscope,
@@ -12,11 +14,56 @@ import {
     Pencil
 } from "lucide-react";
 
+import { getCurrentStaffProfile } from "../../../services/staffAuthService";
+
 import doctor1 from "../../../assets/homePage/doctor1.jpg";
 
 import "./DoctorProfile.css";
 
 export default function DoctorProfile() {
+
+    const [doctor, setDoctor] = useState(null);
+    const [hospital, setHospital] = useState(null);
+    const [branch, setBranch] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // Fetch logged-in doctor's information
+    useEffect(() => {
+
+        async function loadDoctorProfile() {
+
+            try {
+                const profile = await getCurrentStaffProfile();
+
+                if (profile) {
+                    setDoctor(profile.doctorData || null);
+                    setHospital(profile.hospitalData || null);
+                    setBranch(profile.branchData || null);
+                }
+
+            } catch (error) {
+                console.error("Doctor profile loading error:", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadDoctorProfile();
+
+    }, []);
+
+    if (loading) {
+        return <p>Loading doctor profile...</p>;
+    }
+
+    if (!doctor) {
+        return <p>Doctor profile not found.</p>;
+    }
+
+    // Format available days
+    const availableDays =
+        doctor.availableDays || doctor.availability?.days || [];
+
     return (
         <div className="doctor-profile-page">
 
@@ -28,36 +75,47 @@ export default function DoctorProfile() {
                 <div className="profile-head-content">
 
                     <div className="doctorImg">
-                        <img src={doctor1} alt="Dr. Ananya Sharma" />
+                        <img
+                            src={doctor.photoUrl || doctor.profileImage || doctor1}
+                            alt={doctor.name || "Doctor"}
+                        />
                     </div>
 
                     <div className="doctor-main-info">
 
                         <div className="doctor-name-row">
-                            <h2>Dr. Ananya Sharma</h2>
+
+                            <h2>
+                                {doctor.name || "Doctor Name"}
+                            </h2>
 
                             <span className="verified-badge">
                                 <BadgeCheck size={17} />
                                 Verified Doctor
                             </span>
+
                         </div>
 
                         <p className="doctor-specialty">
-                            Obstetrics & Gynaecology
+                            {doctor.specialty || "Specialty not added"}
                         </p>
 
                         <div className="doctor-extra-info">
 
                             <span>
                                 <GraduationCap size={17} />
-                                MBBS, MD (OBG), DNB, FMAS
+                                {doctor.qualifications || "Qualifications not added"}
                             </span>
 
-                            <span>12 years experience</span>
+                            <span>
+                                {doctor.experience || 0} years experience
+                            </span>
 
                             <span>
                                 <MapPin size={17} />
-                                Cloudnine Hospital, Shivajinagar, Pune
+                                {hospital?.name || doctor.hospitalName || "Hospital not added"},
+                                {" "}
+                                {branch?.name || doctor.branchName || "Branch not added"}
                             </span>
 
                         </div>
@@ -80,37 +138,40 @@ export default function DoctorProfile() {
                 <div className="profile-card">
 
                     <div className="profile-heading">
+
                         <div className="profile-icon purple">
                             <UserRound size={22} />
                         </div>
+
                         <h3>Personal Information</h3>
+
                     </div>
 
                     <div className="profile-details">
 
                         <div className="detail">
                             <label>Full Name</label>
-                            <p>Dr. Ananya Sharma</p>
+                            <p>{doctor.name || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Email Address</label>
-                            <p>ananya.sharma@cloudninecare.com</p>
+                            <p>{doctor.email || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Phone Number</label>
-                            <p>+91 98230 45120</p>
+                            <p>{doctor.phone || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Gender</label>
-                            <p>Female</p>
+                            <p>{doctor.gender || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Date of Birth</label>
-                            <p>1987-04-18</p>
+                            <p>{doctor.dateOfBirth || "Not added"}</p>
                         </div>
 
                     </div>
@@ -121,42 +182,53 @@ export default function DoctorProfile() {
                 <div className="profile-card">
 
                     <div className="profile-heading">
+
                         <div className="profile-icon pink">
                             <Stethoscope size={22} />
                         </div>
+
                         <h3>Professional Information</h3>
+
                     </div>
 
                     <div className="profile-details">
 
                         <div className="detail">
                             <label>Specialty</label>
-                            <p>Obstetrics & Gynaecology</p>
+                            <p>{doctor.specialty || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Qualifications</label>
-                            <p>MBBS, MD (OBG), DNB, FMAS</p>
+                            <p>{doctor.qualifications || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Experience</label>
-                            <p>12 Years</p>
+                            <p>{doctor.experience ? `${doctor.experience} Years` : "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Languages Spoken</label>
-                            <p>English, Hindi, Marathi</p>
+                            <p>
+                                {Array.isArray(doctor.languages)
+                                    ? doctor.languages.join(", ")
+                                    : doctor.languages || "Not added"}
+                            </p>
                         </div>
 
                         <div className="detail">
                             <label>Medical Registration Number</label>
-                            <p>MMC-2014-087421</p>
+                            <p>{doctor.registrationNumber || "Not added"}</p>
                         </div>
 
                         <div className="detail">
                             <label>Consultation Fee</label>
-                            <p>₹1200</p>
+                            <p>
+                                {doctor.fee != null
+                                    ? `₹${doctor.fee}`
+                                    : "Not added"}
+                            </p>
                         </div>
 
                     </div>
@@ -167,27 +239,34 @@ export default function DoctorProfile() {
                 <div className="profile-card">
 
                     <div className="profile-heading">
+
                         <div className="profile-icon purple">
                             <Building2 size={22} />
                         </div>
+
                         <h3>Hospital Information</h3>
+
                     </div>
 
                     <div className="profile-details">
 
                         <div className="detail">
                             <label>Hospital Name</label>
-                            <p>Cloudnine Hospital</p>
+                            <p>
+                                {hospital?.name || doctor.hospitalName || "Not added"}
+                            </p>
                         </div>
 
                         <div className="detail">
                             <label>Branch Location</label>
-                            <p>Shivajinagar, Pune</p>
+                            <p>
+                                {branch?.name || doctor.branchName || "Not added"}
+                            </p>
                         </div>
 
                         <div className="detail">
                             <label>Department</label>
-                            <p>Maternity, Obstetrics & Gynaecology</p>
+                            <p>{doctor.department || "Not added"}</p>
                         </div>
 
                     </div>
@@ -198,10 +277,13 @@ export default function DoctorProfile() {
                 <div className="profile-card">
 
                     <div className="profile-heading">
+
                         <div className="profile-icon green">
                             <Clock3 size={22} />
                         </div>
+
                         <h3>Consultation Availability</h3>
+
                     </div>
 
                     <div className="availability">
@@ -209,30 +291,41 @@ export default function DoctorProfile() {
                         <label>Available Days</label>
 
                         <div className="days">
-                            <span className="day active">Mon</span>
-                            <span className="day active">Tue</span>
-                            <span className="day active">Wed</span>
-                            <span className="day active">Thu</span>
-                            <span className="day active">Fri</span>
-                            <span className="day active">Sat</span>
-                            <span className="day">Sun</span>
+
+                            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+
+                                <span
+                                    key={day}
+                                    className={`day ${availableDays.includes(day) ? "active" : ""}`}
+                                >
+                                    {day}
+                                </span>
+
+                            ))}
+
                         </div>
 
                         <div className="time-details">
 
                             <div>
                                 <label>Consultation Start</label>
-                                <p>09:00</p>
+                                <p>
+                                    {doctor.consultationStart || doctor.availability?.startTime || "Not added"}
+                                </p>
                             </div>
 
                             <div>
                                 <label>Consultation End</label>
-                                <p>18:00</p>
+                                <p>
+                                    {doctor.consultationEnd || doctor.availability?.endTime || "Not added"}
+                                </p>
                             </div>
 
                             <div>
                                 <label>Break Time</label>
-                                <p>13:30 - 14:30</p>
+                                <p>
+                                    {doctor.breakTime || "Not added"}
+                                </p>
                             </div>
 
                         </div>
@@ -242,13 +335,19 @@ export default function DoctorProfile() {
                             <div className="consultation-box">
                                 <Video size={19} />
                                 <span>Online Consultation</span>
-                                <strong>Available</strong>
+                                <strong>
+                                    {doctor.onlineConsultation ? "Available" : "Not available"}
+                                </strong>
                             </div>
 
                             <div className="consultation-box">
                                 <Hospital size={19} />
                                 <span>In-clinic Consultation</span>
-                                <strong>Available</strong>
+                                <strong>
+                                    {doctor.inClinicConsultation === false
+                                        ? "Not available"
+                                        : "Available"}
+                                </strong>
                             </div>
 
                         </div>

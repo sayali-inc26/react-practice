@@ -38,36 +38,45 @@ export default function DoctorCard({ doctor, onBookAppointment }) {
 
             <div className="doctorInfo">
 
+
                 <img
-                    src={doctor.image}
-                    alt={doctor.name}
+                    src={doctor.profileImageUrl || doctor.image || ""}
+                    alt={doctor.name || "Doctor"}
                     className="doctorImage"
                 />
 
                 <div className="doctorDetails">
 
-                    <h3>{doctor.name}</h3>
+                    <h3>{doctor.name || "Doctor Name"}</h3>
 
                     <p className="doctorSpeciality">
-                        {doctor.speciality}
+                        {doctor.specialty || doctor.speciality || "Speciality not added"}
                     </p>
 
                     <p>
                         <Stethoscope size={18} />
-                        {doctor.qualification}
+                        {doctor.qualifications || doctor.qualification || "Qualification not added"}
                     </p>
 
                     <p>
                         <Languages size={18} />
-                        {doctor.languages}
+                        {Array.isArray(doctor.languages)
+                            ? doctor.languages.join(", ")
+                            : doctor.languages || "Languages not added"}
                     </p>
 
                     <p>
                         <MapPin size={18} />
-                        {doctor.location}
+                        {doctor.branchName || doctor.location || "Branch not added"}
+                        {doctor.city ? `, ${doctor.city}` : ""}
+                    </p>
+
+                    <p>
+                        {doctor.hospitalName || ""}
                     </p>
 
                 </div>
+
 
             </div>
 
