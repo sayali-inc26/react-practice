@@ -3,6 +3,8 @@ import {
     collection,
     onSnapshot,
     doc,
+    query,
+    where,
     runTransaction,
     increment,
     serverTimestamp
@@ -12,7 +14,10 @@ import { db } from "../firebase/firebase";
 import { COLLECTIONS } from "../firebase/collections";
 import { getNextCustomId } from "./idService";
 
-const branchCollection = collection(db, COLLECTIONS.BRANCHES);
+const branchCollection = collection(
+    db,
+    COLLECTIONS.BRANCHES
+);
 
 
 // ADD BRANCH
@@ -30,11 +35,10 @@ export async function addBranch(branchData) {
 
     await runTransaction(db, async (transaction) => {
 
-        // Check whether hospital exists
         const hospitalSnapshot = await transaction.get(hospitalRef);
 
         if (!hospitalSnapshot.exists()) {
-            throw new Error("Selected hospital does not exist.");
+            throw new Error("Hospital does not exist.");
         }
 
         const hospital = hospitalSnapshot.data();
@@ -46,10 +50,10 @@ export async function addBranch(branchData) {
             "BRN"
         );
 
-        // Save branch details
+        // Save branch
         transaction.set(branchRef, {
             ...branchData,
-            branchCode: branchCode,
+            branchCode,
             hospitalName: hospital.name,
             doctorsCount: 0,
             status: branchData.status || "Active",
@@ -57,7 +61,7 @@ export async function addBranch(branchData) {
             updatedAt: serverTimestamp()
         });
 
-        // Increase hospital branch count
+        // Update hospital count
         transaction.update(hospitalRef, {
             branchesCount: increment(1),
             updatedAt: serverTimestamp()
@@ -65,32 +69,66 @@ export async function addBranch(branchData) {
 
     });
 
-    // Return custom branch ID
     return branchCode;
 }
 
 
 // LISTEN TO ALL BRANCHES
+// Use this for Super Admin
 export function listenBranches(callback, onError) {
 
     return onSnapshot(
         branchCollection,
+
         (snapshot) => {
 
             const branches = snapshot.docs.map((document) => ({
-                firebaseId: document.id,
+                id: document.id,
                 ...document.data()
             }));
 
             callback(branches);
-
         },
+
+        onError
+    );
+}
+
+
+// LISTEN TO ONE HOSPITAL'S BRANCHES
+export function listenBranchesByHospital(hospitalId, callback, onError) {
+
+    if (!hospitalId) {
+        callback([]);
+        return () => {};
+    }
+
+    const hospitalBranchesQuery = query(
+        branchCollection,
+        where("hospitalId", "==", hospitalId)
+    );
+
+    return onSnapshot(
+        hospitalBranchesQuery,
+
+        (snapshot) => {
+
+            const branches = snapshot.docs.map((document) => ({
+                id: document.id,
+                ...document.data()
+            }));
+
+            callback(branches);
+        },
+
         (error) => {
-            console.error("Branch fetching error:", error);
+
+            console.error("Hospital branches error:", error);
 
             if (onError) {
                 onError(error);
             }
+
         }
     );
 }

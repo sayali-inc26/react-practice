@@ -3,19 +3,26 @@ import {
     collection,
     onSnapshot,
     doc,
-    getDoc,
     runTransaction,
     increment,
-    serverTimestamp
+    serverTimestamp,
+     query,
+    where
 } from "firebase/firestore";
 
 import { db } from "../firebase/firebase";
 import { COLLECTIONS } from "../firebase/collections";
 import { getNextCustomId } from "./idService";
 
-const doctorCollection = collection(db, COLLECTIONS.DOCTORS);
+const doctorCollection = collection(
+    db,
+    COLLECTIONS.DOCTORS
+);
 
+
+// Add Doctor
 export async function addDoctor(doctorData) {
+
     const hospitalRef = doc(
         db,
         COLLECTIONS.HOSPITALS,
@@ -29,17 +36,20 @@ export async function addDoctor(doctorData) {
     );
 
     const doctorRef = doc(doctorCollection);
-     let doctorCode;
+
+    let doctorCode;
 
     await runTransaction(db, async (transaction) => {
 
-        // Check hospital and branch
+        // Get Hospital
         const hospitalSnapshot = await transaction.get(hospitalRef);
-        const branchSnapshot = await transaction.get(branchRef);
 
         if (!hospitalSnapshot.exists()) {
             throw new Error("Hospital does not exist.");
         }
+
+        // Get Branch
+        const branchSnapshot = await transaction.get(branchRef);
 
         if (!branchSnapshot.exists()) {
             throw new Error("Branch does not exist.");
@@ -48,59 +58,114 @@ export async function addDoctor(doctorData) {
         const hospital = hospitalSnapshot.data();
         const branch = branchSnapshot.data();
 
+        // Verify Branch belongs to Hospital
         if (branch.hospitalId !== doctorData.hospitalId) {
-            throw new Error("Branch does not belong to this hospital.");
+            throw new Error(
+                "Selected branch does not belong to this hospital."
+            );
         }
 
-        // Generate meaningful doctor ID
-        const doctorCode = await getNextCustomId(
+        // Generate Doctor Custom ID
+        doctorCode = await getNextCustomId(
             transaction,
             "doctors",
             "DOC"
         );
 
-        // Save doctor
+        // Save Doctor
         transaction.set(doctorRef, {
+
             ...doctorData,
+
             doctorCode,
+
             hospitalName: hospital.name,
             branchName: branch.name,
+
             experience: Number(doctorData.experience),
             fee: Number(doctorData.fee),
+
             status: doctorData.status || "Active",
+
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
+
         });
 
-        // Update counts
+        // Update Hospital Doctor Count
         transaction.update(hospitalRef, {
             doctorsCount: increment(1),
             updatedAt: serverTimestamp()
         });
 
+        // Update Branch Doctor Count
         transaction.update(branchRef, {
             doctorsCount: increment(1),
             updatedAt: serverTimestamp()
         });
-    }); 
+
+    });
 
     return doctorCode;
 }
 
+
+// Listen to Doctors
 export function listenDoctors(callback, onError) {
+
     return onSnapshot(
         doctorCollection,
+
         (snapshot) => {
-            callback(
-                snapshot.docs.map((document) => ({
-                    firebaseId: document.id,
-                    ...document.data()
-                }))
-            );
+
+            const doctors = snapshot.docs.map((document) => ({
+                id: document.id,
+                ...document.data()
+            }));
+
+            callback(doctors);
+        },
+
+        (error) => {
+
+            console.error("Doctor fetching error:", error);
+
+            if (onError) {
+                onError(error);
+            }
+
+        }
+    );
+}
+
+
+export function listenDoctorsByHospital(hospitalId, callback, onError) {
+    if (!hospitalId) {
+        callback([]);
+        return () => {};
+    }
+
+    const q = query(
+        doctorCollection,
+        where("hospitalId", "==", hospitalId)
+    );
+
+    return onSnapshot(
+        q,
+        (snapshot) => {
+            const doctors = snapshot.docs.map((document) => ({
+                id: document.id,
+                ...document.data()
+            }));
+
+            callback(doctors);
         },
         (error) => {
-            console.error("Doctor fetching error:", error);
-            if (onError) onError(error);
+            console.error("Hospital doctors error:", error);
+
+            if (onError) {
+                onError(error);
+            }
         }
     );
 }

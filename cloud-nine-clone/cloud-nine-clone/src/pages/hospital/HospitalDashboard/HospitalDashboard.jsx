@@ -81,11 +81,11 @@ export default function HospitalDashboard() {
                 );
 
             case "Branch Management":
-                return <HospitalBranchManagement setActive={setActive} />;
+                return <HospitalBranchManagement  hospitalId={hospitalData?.id} setActive={setActive} />;
 
             case "Doctor Management":
                 return (
-                    <HospitalDoctorsManagement onNavigate={setActive} />
+                    <HospitalDoctorsManagement hospitalId={hospitalData?.id} onNavigate={setActive} />
                 );
 
             case "Add Doctor":

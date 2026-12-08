@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     Building2,
     CheckCircle,
@@ -12,7 +12,8 @@ import {
 
 import StatCard from "../HospitalDashboardHome/components/StatCard/StatCard";
 import BranchCard from "../../../components/common/BranchCard/BranchCard";
-import {ActionButton} from "../../admin/components/Common/Common";
+import { ActionButton } from "../../admin/components/Common/Common";
+import { listenBranchesByHospital } from "../../../services/branchService";
 
 import "./HospitalBranchManagement.css";
 
@@ -23,68 +24,71 @@ const hospitalOptions = [
     "Cloudnine Hospital, Kalyani Nagar"
 ];
 
-const branches = [
-    {
-        id: 1,
-        name: "Cloudnine Bengaluru - Whitefield",
-        code: "BR-004 · CN-BLR-WTF",
-        address: "ITPL Main Road, Whitefield, Bengaluru, Karnataka 560066",
-        phone: "+91 80 5550 0144",
-        email: "whitefield@cloudnine.example",
-        manager: "Deepak Hegde",
-        doctors: 2,
-        appointments: 0,
-        status: "Inactive",
-        city: "Bengaluru"
-    },
-    {
-        id: 2,
-        name: "Cloudnine Mumbai - Malad",
-        code: "BR-003 · CN-MUM-MLD",
-        address: "Link Road, Mindspace, Malad West, Mumbai, Maharashtra 400064",
-        phone: "+91 22 5550 0133",
-        email: "malad@cloudnine.example",
-        manager: "Rhea D'Souza",
-        doctors: 4,
-        appointments: 266,
-        status: "Active",
-        city: "Mumbai"
-    },
-    {
-        id: 3,
-        name: "Cloudnine Pune - Baner",
-        code: "BR-001 · CN-PUN-BNR",
-        address: "Survey No. 110/11, Baner Road, Baner, Pune, Maharashtra 411045",
-        phone: "+91 20 5550 0111",
-        email: "baner@cloudnine.example",
-        manager: "Sunita Gokhale",
-        doctors: 5,
-        appointments: 389,
-        status: "Active",
-        city: "Pune"
-    },
-    {
-        id: 4,
-        name: "Cloudnine Pune - Kalyani Nagar",
-        code: "BR-002 · CN-PUN-KLN",
-        address: "Plot 14, North Avenue, Kalyani Nagar, Pune, Maharashtra 411006",
-        phone: "+91 20 5550 0122",
-        email: "kalyaninagar@cloudnine.example",
-        manager: "Nikhil Bhosale",
-        doctors: 4,
-        appointments: 378,
-        status: "Active",
-        city: "Pune"
-    }
-];
+// const branches = [
+//     {
+//         id: 1,
+//         name: "Cloudnine Bengaluru - Whitefield",
+//         code: "BR-004 · CN-BLR-WTF",
+//         address: "ITPL Main Road, Whitefield, Bengaluru, Karnataka 560066",
+//         phone: "+91 80 5550 0144",
+//         email: "whitefield@cloudnine.example",
+//         manager: "Deepak Hegde",
+//         doctors: 2,
+//         appointments: 0,
+//         status: "Inactive",
+//         city: "Bengaluru"
+//     },
+//     {
+//         id: 2,
+//         name: "Cloudnine Mumbai - Malad",
+//         code: "BR-003 · CN-MUM-MLD",
+//         address: "Link Road, Mindspace, Malad West, Mumbai, Maharashtra 400064",
+//         phone: "+91 22 5550 0133",
+//         email: "malad@cloudnine.example",
+//         manager: "Rhea D'Souza",
+//         doctors: 4,
+//         appointments: 266,
+//         status: "Active",
+//         city: "Mumbai"
+//     },
+//     {
+//         id: 3,
+//         name: "Cloudnine Pune - Baner",
+//         code: "BR-001 · CN-PUN-BNR",
+//         address: "Survey No. 110/11, Baner Road, Baner, Pune, Maharashtra 411045",
+//         phone: "+91 20 5550 0111",
+//         email: "baner@cloudnine.example",
+//         manager: "Sunita Gokhale",
+//         doctors: 5,
+//         appointments: 389,
+//         status: "Active",
+//         city: "Pune"
+//     },
+//     {
+//         id: 4,
+//         name: "Cloudnine Pune - Kalyani Nagar",
+//         code: "BR-002 · CN-PUN-KLN",
+//         address: "Plot 14, North Avenue, Kalyani Nagar, Pune, Maharashtra 411006",
+//         phone: "+91 20 5550 0122",
+//         email: "kalyaninagar@cloudnine.example",
+//         manager: "Nikhil Bhosale",
+//         doctors: 4,
+//         appointments: 378,
+//         status: "Active",
+//         city: "Pune"
+//     }
+// ];
 
-export default function HospitalBranchManagement({ setActive, onViewBranch }) {
+export default function HospitalBranchManagement({ setActive, onViewBranch, hospitalId, }) {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All statuses");
     const [city, setCity] = useState("All cities");
     const [sort, setSort] = useState("Branch name");
     const [form, setForm] = useState({ name: "", hospital: "", address: "", city: "", phone: "", status: "Active" });
     const [showModal, setShowModal] = useState(false);
+
+    const [branches, setBranches] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     const activeBranches = branches.filter(
         (branch) => branch.status === "Active"
@@ -139,6 +143,30 @@ export default function HospitalBranchManagement({ setActive, onViewBranch }) {
         setShowModal(false);
         setPage(Math.ceil((filtered.length + 1) / pageSize));
     }
+
+    useEffect(() => {
+
+        if (!hospitalId) return;
+
+        setLoading(true);
+
+        const unsubscribe = listenBranchesByHospital(
+            hospitalId,
+
+            (data) => {
+                setBranches(data);
+                setLoading(false);
+            },
+
+            (error) => {
+                console.error(error);
+                setLoading(false);
+            }
+        );
+
+        return () => unsubscribe();
+
+    }, [hospitalId]);
 
     return (
         <div className="branch-page">

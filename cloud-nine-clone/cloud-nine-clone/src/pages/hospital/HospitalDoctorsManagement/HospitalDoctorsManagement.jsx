@@ -1,207 +1,33 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
 import {
     Stethoscope,
     UserRoundCheck,
     Clock3,
-    UserRoundX, Plus
+    UserRoundX,
+    Plus
 } from "lucide-react";
 
 import StatCard from "../HospitalDashboardHome/components/StatCard/StatCard";
 
-import {
-    ActionButton
-} from "../../../pages/admin/components/Common/Common";
+import { listenDoctorsByHospital } from "../../../services/doctorService";
+
+import { ActionButton } from "../../../pages/admin/components/Common/Common";
 import DoctorFilters from "./components/DoctorFilters/DoctorFilters";
 import DoctorTable from "../../../components/common/DoctorTable/DoctorTable";
 import DoctorPagination from "./components/DoctorPagination/DoctorPagination";
 
 import "./HospitalDoctorsManagement.css";
 
-const doctorsData = [
-    {
-        id: 1,
-        name: "Dr. Ananya Sharma",
-        email: "ananya.sharma@cloudnine.example",
-        specialty: "Obstetrics & Gynaecology",
-        qualification: "MBBS, MS (OBG)",
-        experience: 12,
-        branch: "Baner",
-        fee: 900,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 2,
-        name: "Dr. Priya Deshmukh",
-        email: "priya.deshmukh@cloudnine.example",
-        specialty: "Paediatrics",
-        qualification: "MBBS, MD (Paediatrics)",
-        experience: 9,
-        branch: "Baner",
-        fee: 700,
-        availability: "In Consultation",
-        status: "Active"
-    },
-    {
-        id: 3,
-        name: "Dr. Sameer Joshi",
-        email: "sameer.joshi@cloudnine.example",
-        specialty: "Neonatology",
-        qualification: "MBBS, MD, DM (Neonatology)",
-        experience: 14,
-        branch: "Baner",
-        fee: 1100,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 4,
-        name: "Dr. Kavita Rao",
-        email: "kavita.rao@cloudnine.example",
-        specialty: "Fetal Medicine",
-        qualification: "MBBS, MS, FRCOG",
-        experience: 11,
-        branch: "Baner",
-        fee: 1200,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 5,
-        name: "Dr. Meera Iyer",
-        email: "meera.iyer@cloudnine.example",
-        specialty: "Nutrition & Dietetics",
-        qualification: "MSc (Clinical Nutrition)",
-        experience: 4,
-        branch: "Baner",
-        fee: 500,
-        availability: "On Leave",
-        status: "Pending"
-    },
-    {
-        id: 6,
-        name: "Dr. Rohan Mehta",
-        email: "rohan.mehta@cloudnine.example",
-        specialty: "Fertility & IVF",
-        qualification: "MBBS, MD, Fellowship in Reproductive Medicine",
-        experience: 15,
-        branch: "Kalyani Nagar",
-        fee: 1500,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 7,
-        name: "Dr. Sneha Patil",
-        email: "sneha.patil@cloudnine.example",
-        specialty: "Obstetrics & Gynaecology",
-        qualification: "MBBS, DGO, DNB",
-        experience: 8,
-        branch: "Kalyani Nagar",
-        fee: 800,
-        availability: "In Consultation",
-        status: "Active"
-    },
-    {
-        id: 8,
-        name: "Dr. Arjun Nair",
-        email: "arjun.nair@cloudnine.example",
-        specialty: "Paediatrics",
-        qualification: "MBBS, DCH",
-        experience: 6,
-        branch: "Kalyani Nagar",
-        fee: 650,
-        availability: "On Leave",
-        status: "Active"
-    },
-    {
-        id: 9,
-        name: "Dr. Farah Khan",
-        email: "farah.khan@cloudnine.example",
-        specialty: "Physiotherapy",
-        qualification: "BPT, MPT (Women's Health)",
-        experience: 7,
-        branch: "Kalyani Nagar",
-        fee: 600,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 10,
-        name: "Dr. Neha Kulkarni",
-        email: "neha.kulkarni@cloudnine.example",
-        specialty: "Obstetrics & Gynaecology",
-        qualification: "MBBS, MS (OBG), FMAS",
-        experience: 13,
-        branch: "Malad",
-        fee: 1000,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 11,
-        name: "Dr. Amit Verma",
-        email: "amit.verma@cloudnine.example",
-        specialty: "Paediatrics",
-        qualification: "MBBS, MD",
-        experience: 10,
-        branch: "Malad",
-        fee: 850,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 12,
-        name: "Dr. Pooja Shah",
-        email: "pooja.shah@cloudnine.example",
-        specialty: "Fertility & IVF",
-        qualification: "MBBS, DGO",
-        experience: 5,
-        branch: "Malad",
-        fee: 750,
-        availability: "On Leave",
-        status: "Pending"
-    },
-    {
-        id: 13,
-        name: "Dr. Rahul Kapoor",
-        email: "rahul.kapoor@cloudnine.example",
-        specialty: "Neonatology",
-        qualification: "MBBS, MD",
-        experience: 16,
-        branch: "Whitefield",
-        fee: 1300,
-        availability: "Available",
-        status: "Active"
-    },
-    {
-        id: 14,
-        name: "Dr. Nisha Rao",
-        email: "nisha.rao@cloudnine.example",
-        specialty: "Paediatrics",
-        qualification: "MBBS, DCH",
-        experience: 8,
-        branch: "Whitefield",
-        fee: 700,
-        availability: "Available",
-        status: "Pending"
-    },
-    {
-        id: 15,
-        name: "Dr. Karan Malhotra",
-        email: "karan.malhotra@cloudnine.example",
-        specialty: "Obstetrics & Gynaecology",
-        qualification: "MBBS, MS",
-        experience: 3,
-        branch: "Whitefield",
-        fee: 600,
-        availability: "On Leave",
-        status: "Inactive"
-    }
-];
+export default function HospitalDoctorsManagement({
+    hospitalId,
+    onNavigate
+}) {
+    const [doctorsData, setDoctorsData] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-export default function HospitalDoctorsManagement({ onNavigate }) {
     const [search, setSearch] = useState("");
     const [branch, setBranch] = useState("All branches");
     const [specialty, setSpecialty] = useState("All specialties");
@@ -211,14 +37,52 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
 
     const itemsPerPage = 10;
 
+    // Fetch doctors belonging to the logged-in hospital
+    useEffect(() => {
+        if (!hospitalId) {
+            setDoctorsData([]);
+            setLoading(false);
+            return;
+        }
+
+        setLoading(true);
+        setError("");
+
+        const unsubscribe = listenDoctorsByHospital(
+            hospitalId,
+            (data) => {
+                setDoctorsData(data);
+                setLoading(false);
+            },
+            (error) => {
+                console.error("Error loading hospital doctors:", error);
+                setError("Unable to load doctors.");
+                setLoading(false);
+            }
+        );
+
+        return () => unsubscribe();
+    }, [hospitalId]);
+
+    // Convert Firestore fields into the fields used by the table and filters
+    const doctors = useMemo(() => {
+        return doctorsData.map((doctor) => ({
+            ...doctor,
+            branch: doctor.branchName || doctor.branch || "",
+            availability: doctor.availability || "Not specified",
+            status: doctor.status || "Pending"
+        }));
+    }, [doctorsData]);
+
+    // Search and filters
     const filteredDoctors = useMemo(() => {
-        return doctorsData.filter((doctor) => {
+        return doctors.filter((doctor) => {
             const searchText = search.toLowerCase();
 
             const matchesSearch =
-                doctor.name.toLowerCase().includes(searchText) ||
-                doctor.email.toLowerCase().includes(searchText) ||
-                doctor.specialty.toLowerCase().includes(searchText);
+                (doctor.name || "").toLowerCase().includes(searchText) ||
+                (doctor.email || "").toLowerCase().includes(searchText) ||
+                (doctor.specialty || "").toLowerCase().includes(searchText);
 
             const matchesBranch =
                 branch === "All branches" || doctor.branch === branch;
@@ -242,8 +106,9 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
                 matchesStatus
             );
         });
-    }, [search, branch, specialty, availability, status]);
+    }, [doctors, search, branch, specialty, availability, status]);
 
+    // Pagination
     const totalPages = Math.ceil(filteredDoctors.length / itemsPerPage);
 
     const startIndex = (page - 1) * itemsPerPage;
@@ -253,20 +118,32 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
         startIndex + itemsPerPage
     );
 
-    const totalDoctors = doctorsData.length;
-    const activeDoctors = doctorsData.filter(
+    // Doctor statistics
+    const totalDoctors = doctors.length;
+
+    const activeDoctors = doctors.filter(
         (doctor) => doctor.status === "Active"
     ).length;
-    const pendingDoctors = doctorsData.filter(
+
+    const pendingDoctors = doctors.filter(
         (doctor) => doctor.status === "Pending"
     ).length;
-    const inactiveDoctors = doctorsData.filter(
+
+    const inactiveDoctors = doctors.filter(
         (doctor) => doctor.status === "Inactive"
     ).length;
 
     function handleFilterChange(setter, value) {
         setter(value);
         setPage(1);
+    }
+
+    if (loading) {
+        return <p>Loading doctors...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
     }
 
     return (
@@ -281,10 +158,7 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
                 <button
                     type="button"
                     className="add-doctor-btn"
-                    onClick={() => {
-                        console.log("Add Doctor clicked");
-                        onNavigate("Add Doctor");
-                    }}
+                    onClick={() => onNavigate("Add Doctor")}
                 >
                     <Plus size={18} />
                     Add New Doctor
@@ -342,15 +216,21 @@ export default function HospitalDoctorsManagement({ onNavigate }) {
                 Showing {filteredDoctors.length} of {totalDoctors} doctors.
             </p>
 
-            <DoctorTable doctors={currentDoctors} />
+            {filteredDoctors.length === 0 ? (
+                <p>No doctors found.</p>
+            ) : (
+                <>
+                    <DoctorTable doctors={currentDoctors} />
 
-            <DoctorPagination
-                page={page}
-                totalPages={totalPages}
-                totalItems={filteredDoctors.length}
-                itemsPerPage={itemsPerPage}
-                onPageChange={setPage}
-            />
+                    <DoctorPagination
+                        page={page}
+                        totalPages={totalPages}
+                        totalItems={filteredDoctors.length}
+                        itemsPerPage={itemsPerPage}
+                        onPageChange={setPage}
+                    />
+                </>
+            )}
 
         </div>
     );

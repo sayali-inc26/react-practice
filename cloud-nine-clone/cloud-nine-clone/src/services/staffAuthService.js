@@ -5,224 +5,53 @@ import {
 } from "firebase/auth";
 
 import {
-    collection,
     doc,
-    getDoc,
-    getDocs,
-    query,
-    where,
-    limit
+    getDoc
 } from "firebase/firestore";
 
 import { auth, db } from "../firebase/firebase";
 import { COLLECTIONS } from "../firebase/collections";
 
 
-// Login using Staff ID and Password
-export async function loginWithStaffId(loginId, password) {
+// Get staff details from Firestore
+async function getStaffDetails(user) {
 
-    const id = loginId.trim().toUpperCase();
-
-    // Convert Staff ID into an internal Firebase email
-    const authEmail = `${id.toLowerCase()}@cloudnine.local`;
-
-    let userCredential;
-
-    try {
-
-        // Firebase Authentication
-        userCredential = await signInWithEmailAndPassword(
-            auth,
-            authEmail,
-            password
-        );
-
-        const user = userCredential.user;
-
-      const credentialsRef = doc(
-    db,
-    COLLECTIONS.LOGIN_CREDENTIALS,
-    id
-);
-
-const credentialsSnapshot = await getDoc(credentialsRef);
-
-if (!credentialsSnapshot.exists()) {
-    throw new Error("Staff account details not found.");
-}
-
-const credential = credentialsSnapshot.data();
-
-        // Check whether the ID matches the account type
-        const prefix = id.substring(0, 3);
-
-        const expectedRoles = {
-            HOS: "hospital",
-            BRN: "branch",
-            DOC: "doctor"
-        };
-
-        if (expectedRoles[prefix] !== credential.role) {
-            throw new Error("Invalid staff account.");
-        }
-
-        let hospitalData = null;
-        let branchData = null;
-        let doctorData = null;
-
-        // Hospital Account
-        if (credential.role === "hospital") {
-
-            const hospitalRef = doc(
-                db,
-                COLLECTIONS.HOSPITALS,
-                credential.entityId
-            );
-
-            const hospitalSnapshot = await getDoc(hospitalRef);
-
-            if (!hospitalSnapshot.exists()) {
-                throw new Error("Hospital information not found.");
-            }
-
-            hospitalData = {
-                id: hospitalSnapshot.id,
-                ...hospitalSnapshot.data()
-            };
-        }
-
-        // Branch Account
-        else if (credential.role === "branch") {
-
-            const branchRef = doc(
-                db,
-                COLLECTIONS.BRANCHES,
-                credential.entityId
-            );
-
-            const branchSnapshot = await getDoc(branchRef);
-
-            if (!branchSnapshot.exists()) {
-                throw new Error("Branch information not found.");
-            }
-
-            branchData = {
-                id: branchSnapshot.id,
-                ...branchSnapshot.data()
-            };
-
-            const hospitalRef = doc(
-                db,
-                COLLECTIONS.HOSPITALS,
-                branchData.hospitalId
-            );
-
-            const hospitalSnapshot = await getDoc(hospitalRef);
-
-            if (!hospitalSnapshot.exists()) {
-                throw new Error("Hospital information not found.");
-            }
-
-            hospitalData = {
-                id: hospitalSnapshot.id,
-                ...hospitalSnapshot.data()
-            };
-        }
-
-        // Doctor Account
-        else if (credential.role === "doctor") {
-
-            const doctorRef = doc(
-                db,
-                COLLECTIONS.DOCTORS,
-                credential.entityId
-            );
-
-            const doctorSnapshot = await getDoc(doctorRef);
-
-            if (!doctorSnapshot.exists()) {
-                throw new Error("Doctor information not found.");
-            }
-
-            doctorData = {
-                id: doctorSnapshot.id,
-                ...doctorSnapshot.data()
-            };
-        }
-
-        return {
-            user,
-            credential,
-            role: credential.role,
-
-            hospitalData,
-            branchData,
-            doctorData,
-
-            accountName:
-                hospitalData?.name ||
-                doctorData?.hospitalName ||
-                "Cloudnine",
-
-            userName:
-                credential.displayName ||
-                doctorData?.name ||
-                "Staff",
-
-            mustChangePassword:
-                credential.mustChangePassword === true
-        };
-
-    } catch (error) {
-
-        // Sign out if authentication succeeded but profile loading failed
-        if (userCredential) {
-            await signOut(auth);
-        }
-
-        console.error("Staff login error:", error);
-
-        throw error;
-    }
-}
+    // Get Staff ID from Firebase email
+    const loginId = user.email
+        .split("@")[0]
+        .trim()
+        .toUpperCase();
 
 
-// Fetch currently logged-in staff information
-export async function getCurrentStaffProfile() {
-
-    const user = auth.currentUser;
-
-    if (!user) {
-        return null;
-    }
-
-    const credentialsQuery = query(
-        collection(db, COLLECTIONS.LOGIN_CREDENTIALS),
-        where("authUid", "==", user.uid),
-        limit(1)
+    // Get staff credentials
+    const credentialRef = doc(
+        db,
+        COLLECTIONS.LOGIN_CREDENTIALS,
+        loginId
     );
 
-    const credentialsSnapshot = await getDocs(credentialsQuery);
+    const credentialSnapshot = await getDoc(credentialRef);
 
-    if (credentialsSnapshot.empty) {
+    if (!credentialSnapshot.exists()) {
         throw new Error("Staff account details not found.");
     }
 
-    const credential = credentialsSnapshot.docs[0].data();
-
-    // Reuse the login function's profile-fetching logic
-    // without signing in again.
-    return getStaffProfile(credential);
-}
+    const credential = credentialSnapshot.data();
 
 
-// Fetch hospital, branch or doctor information
-async function getStaffProfile(credential) {
+    // Verify Firebase UID
+    if (credential.authUid !== user.uid) {
+        throw new Error("Staff account UID does not match.");
+    }
 
+
+    // Store profile information
     let hospitalData = null;
     let branchData = null;
     let doctorData = null;
 
+
+    // Hospital Account
     if (credential.role === "hospital") {
 
         const snapshot = await getDoc(
@@ -237,8 +66,11 @@ async function getStaffProfile(credential) {
             id: snapshot.id,
             ...snapshot.data()
         };
+    }
 
-    } else if (credential.role === "branch") {
+
+    // Branch Account
+    else if (credential.role === "branch") {
 
         const snapshot = await getDoc(
             doc(db, COLLECTIONS.BRANCHES, credential.entityId)
@@ -253,6 +85,8 @@ async function getStaffProfile(credential) {
             ...snapshot.data()
         };
 
+
+        // Get parent hospital
         const hospitalSnapshot = await getDoc(
             doc(db, COLLECTIONS.HOSPITALS, branchData.hospitalId)
         );
@@ -265,8 +99,11 @@ async function getStaffProfile(credential) {
             id: hospitalSnapshot.id,
             ...hospitalSnapshot.data()
         };
+    }
 
-    } else if (credential.role === "doctor") {
+
+    // Doctor Account
+    else if (credential.role === "doctor") {
 
         const snapshot = await getDoc(
             doc(db, COLLECTIONS.DOCTORS, credential.entityId)
@@ -282,9 +119,20 @@ async function getStaffProfile(credential) {
         };
     }
 
+
+    // Invalid Role
+    else {
+        throw new Error("Invalid staff role.");
+    }
+
+
+    // Return staff information
     return {
+        user,
         credential,
+
         role: credential.role,
+
         hospitalData,
         branchData,
         doctorData,
@@ -302,4 +150,59 @@ async function getStaffProfile(credential) {
         mustChangePassword:
             credential.mustChangePassword === true
     };
+}
+
+
+
+// Staff Login
+export async function loginWithStaffId(loginId, password) {
+
+    const id = loginId.trim().toUpperCase();
+
+    // Convert Staff ID into Firebase email
+    const email = `${id.toLowerCase()}@cloudnine.local`;
+
+    let userCredential;
+
+    try {
+
+        // Firebase Authentication
+        userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        // Get staff profile
+        const staffData = await getStaffDetails(
+            userCredential.user
+        );
+
+        return staffData;
+
+    } catch (error) {
+
+        // Logout if profile loading fails
+        if (userCredential) {
+            await signOut(auth);
+        }
+
+        console.error("Staff Login Error:", error);
+
+        throw error;
+    }
+}
+
+
+
+// Get currently logged-in staff
+export async function getCurrentStaffProfile() {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        return null;
+    }
+
+    return await getStaffDetails(user);
 }

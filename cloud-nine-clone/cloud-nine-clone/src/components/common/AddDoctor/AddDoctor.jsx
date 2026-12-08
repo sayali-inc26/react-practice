@@ -1,9 +1,7 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { ArrowLeft, Upload } from "lucide-react";
-
-import { useEffect } from "react";
 
 import {
     listenHospitals
@@ -26,40 +24,23 @@ import {
     ActionButton
 } from "../../../pages/admin/components/Common/Common";
 
-
-
 import "./AddDoctor.css";
 
-// // Hospital List
-// const hospitals = [
-//     "Cloudnine Hospital, Jayanagar",
-//     "Cloudnine Hospital, Malad",
-//     "Cloudnine Hospital, Sector 14",
-//     "Cloudnine Hospital, Kalyani Nagar",
-//     "Cloudnine Hospital, T. Nagar",
-//     "Cloudnine Hospital, Banjara Hills",
-//     "Cloudnine Hospital, Whitefield"
-// ];
-
-// // Demo branch options.
-// // Replace these with actual branch records from your database later.
-// const branches = [
-//     "Main Branch",
-//     "Branch 1",
-//     "Branch 2",
-//     "Branch 3"
-// ];
 
 export default function AddDoctor({ onNavigate }) {
 
+    // Hospitals and branches
     const [hospitals, setHospitals] = useState([]);
     const [branches, setBranches] = useState([]);
 
+    // Loading states
     const [loading, setLoading] = useState(false);
-
     const [dataLoading, setDataLoading] = useState(true);
 
-    // Form State
+    // Profile image
+    const [profileImage, setProfileImage] = useState(null);
+
+    // Doctor form
     const [form, setForm] = useState({
         name: "",
         email: "",
@@ -78,102 +59,37 @@ export default function AddDoctor({ onNavigate }) {
         status: "Active"
     });
 
-    const [profileImage, setProfileImage] = useState(null);
 
-    // Update Form Fields
+    // Get Firestore document ID
+    function getDocumentId(item) {
+        return item.id || item.firebaseId || item.docId || "";
+    }
+
+
+    // Only branches belonging to selected hospital
+    const filteredBranches = branches.filter(
+        branch =>
+            String(branch.hospitalId) === String(form.hospitalId)
+    );
+
+
+    // Update form fields
     function update(name, value) {
 
         setForm(old => ({
-
             ...old,
-
             [name]: value,
 
+            // Reset branch when hospital changes
             ...(name === "hospitalId"
                 ? { branchId: "" }
                 : {})
-
         }));
 
     }
 
-    const filteredBranches = branches.filter(
-        branch => branch.hospitalId === form.hospitalId
-    );
 
-    // Handle Profile Image
-    function handleImage(e) {
-        const file = e.target.files[0];
-
-        if (file) {
-            setProfileImage(file);
-        }
-    }
-
-    // Submit Form
-    async function submit(e) {
-
-        e.preventDefault();
-
-        try {
-
-            setLoading(true);
-
-            if (hospitals.length === 0) {
-                throw new Error("Please add a hospital first.");
-            }
-
-            if (filteredBranches.length === 0) {
-                throw new Error("Please add a branch to the selected hospital first.");
-            }
-
-            // Upload doctor profile image
-            let profileImageUrl = "";
-
-            if (profileImage) {
-                profileImageUrl = await uploadHospitalLogo(profileImage);
-            }
-
-
-            // Prepare doctor data
-            const doctorData = {
-
-                ...form,
-
-                profileImageUrl,
-
-                hospitalId: form.hospitalId,
-                branchId: form.branchId
-
-            };
-
-
-            // Save doctor in Firestore
-            const doctorId = await addDoctor(doctorData);
-
-            console.log("Doctor ID:", doctorId);
-
-            alert("Doctor added successfully!");
-
-
-            // Navigate to Doctor Management
-            onNavigate("Doctor Management");
-
-
-        } catch (error) {
-
-            console.error("Error adding doctor:", error);
-
-            alert(error.message || "Failed to add doctor.");
-
-        } finally {
-
-            setLoading(false);
-
-        }
-
-    }
-
+    // Load hospitals and branches
     useEffect(() => {
 
         let hospitalsLoaded = false;
@@ -188,6 +104,7 @@ export default function AddDoctor({ onNavigate }) {
         }
 
 
+        // Listen to hospitals
         const unsubscribeHospitals = listenHospitals(
 
             (data) => {
@@ -213,6 +130,7 @@ export default function AddDoctor({ onNavigate }) {
         );
 
 
+        // Listen to branches
         const unsubscribeBranches = listenBranches(
 
             (data) => {
@@ -238,28 +156,145 @@ export default function AddDoctor({ onNavigate }) {
         );
 
 
+        // Cleanup listeners
         return () => {
 
             unsubscribeHospitals();
-
             unsubscribeBranches();
 
         };
 
     }, []);
 
+
+    // Handle profile image
+    function handleImage(e) {
+
+        const file = e.target.files[0];
+
+        if (file) {
+            setProfileImage(file);
+        }
+
+    }
+
+
+    // Submit doctor form
+    async function submit(e) {
+
+        e.preventDefault();
+
+        try {
+
+            setLoading(true);
+
+
+            // Validate hospital
+            if (!form.hospitalId) {
+                throw new Error("Please select a hospital.");
+            }
+
+
+            // Validate branch
+            if (!form.branchId) {
+                throw new Error("Please select a branch.");
+            }
+
+
+            // Find selected hospital
+            const selectedHospital = hospitals.find(
+                hospital =>
+                    getDocumentId(hospital) === form.hospitalId
+            );
+
+            if (!selectedHospital) {
+                throw new Error("Selected hospital was not found.");
+            }
+
+
+            // Find selected branch
+            const selectedBranch = filteredBranches.find(
+                branch =>
+                    getDocumentId(branch) === form.branchId
+            );
+
+            if (!selectedBranch) {
+                throw new Error(
+                    "Selected branch does not belong to this hospital."
+                );
+            }
+
+
+            // Upload profile image
+            let profileImageUrl = "";
+
+            if (profileImage) {
+
+                profileImageUrl = await uploadHospitalLogo(
+                    profileImage
+                );
+
+            }
+
+
+            // Prepare doctor information
+            const doctorData = {
+
+                ...form,
+
+                hospitalId: form.hospitalId,
+                branchId: form.branchId,
+
+                hospitalName: selectedHospital.name,
+                branchName: selectedBranch.name,
+
+                profileImageUrl
+
+            };
+
+
+            // Save doctor in Firestore
+            const doctorCode = await addDoctor(doctorData);
+
+            console.log("Doctor ID:", doctorCode);
+
+
+            alert("Doctor added successfully!");
+
+
+            // Navigate to Doctor Management
+            onNavigate?.("Doctor Management");
+
+
+        } catch (error) {
+
+            console.error("Error adding doctor:", error);
+
+            alert(error.message || "Failed to add doctor.");
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    }
+
+
     return (
 
         <div className="add-doctor-page">
 
+
             {/* Page Header */}
+
             <PageHeader
                 title="Add Doctor"
                 description="Create an account and complete its administrative details."
             >
 
                 <ActionButton
-                    onClick={() => onNavigate("Doctor Management")}
+                    onClick={() => onNavigate?.("Doctor Management")}
                 >
                     <ArrowLeft size={16} />
                     Back
@@ -267,7 +302,9 @@ export default function AddDoctor({ onNavigate }) {
 
             </PageHeader>
 
+
             {/* Doctor Form */}
+
             <form
                 className="doctor-form"
                 onSubmit={submit}
@@ -275,9 +312,12 @@ export default function AddDoctor({ onNavigate }) {
 
                 <h2>Doctor information</h2>
 
+
                 <div className="doctor-form-grid">
 
+
                     {/* Doctor Name */}
+
                     <label>
                         Doctor name <em>*</em>
 
@@ -288,9 +328,12 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("name", e.target.value)}
                             required
                         />
+
                     </label>
 
+
                     {/* Email */}
+
                     <label>
                         Email address <em>*</em>
 
@@ -301,9 +344,12 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("email", e.target.value)}
                             required
                         />
+
                     </label>
 
+
                     {/* Phone */}
+
                     <label>
                         Phone number <em>*</em>
 
@@ -316,9 +362,12 @@ export default function AddDoctor({ onNavigate }) {
                             title="Enter a valid phone number"
                             required
                         />
+
                     </label>
 
+
                     {/* Profile Image */}
+
                     <label>
                         Profile image
 
@@ -339,9 +388,12 @@ export default function AddDoctor({ onNavigate }) {
                             />
 
                         </span>
+
                     </label>
 
+
                     {/* Gender */}
+
                     <label>
                         Gender
 
@@ -349,14 +401,19 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.gender}
                             onChange={e => update("gender", e.target.value)}
                         >
+
                             <option value="">Select gender</option>
                             <option value="Female">Female</option>
                             <option value="Male">Male</option>
                             <option value="Other">Other</option>
+
                         </select>
+
                     </label>
 
-                    {/* DOB */}
+
+                    {/* Date of Birth */}
+
                     <label>
                         Date of birth
 
@@ -365,9 +422,12 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.dob}
                             onChange={e => update("dob", e.target.value)}
                         />
+
                     </label>
 
+
                     {/* Qualifications */}
+
                     <label>
                         Qualifications <em>*</em>
 
@@ -378,9 +438,12 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("qualifications", e.target.value)}
                             required
                         />
+
                     </label>
 
+
                     {/* Experience */}
+
                     <label>
                         Experience (years) <em>*</em>
 
@@ -392,9 +455,12 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("experience", e.target.value)}
                             required
                         />
+
                     </label>
 
+
                     {/* Languages */}
+
                     <label>
                         Languages spoken
 
@@ -404,9 +470,12 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.languages}
                             onChange={e => update("languages", e.target.value)}
                         />
+
                     </label>
 
+
                     {/* Consultation Fee */}
+
                     <label>
                         Consultation fee (₹) <em>*</em>
 
@@ -418,9 +487,12 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("fee", e.target.value)}
                             required
                         />
+
                     </label>
 
+
                     {/* Specialty */}
+
                     <label>
                         Specialty <em>*</em>
 
@@ -429,14 +501,20 @@ export default function AddDoctor({ onNavigate }) {
                             onChange={e => update("specialty", e.target.value)}
                             required
                         >
+
                             <option value="">Select specialty</option>
                             <option>Obstetrics & Gynaecology</option>
                             <option>Paediatrics</option>
                             <option>Fertility & IVF</option>
                             <option>Neonatology</option>
                             <option>Nutrition & Dietetics</option>
+
                         </select>
+
                     </label>
+
+
+                    {/* Hospital Selection */}
 
                     <label>
                         Associated hospital <em>*</em>
@@ -449,18 +527,21 @@ export default function AddDoctor({ onNavigate }) {
                         >
 
                             <option value="">
+
                                 {dataLoading
                                     ? "Loading hospitals..."
                                     : hospitals.length === 0
                                         ? "No hospitals available"
                                         : "Select associated hospital"}
+
                             </option>
+
 
                             {hospitals.map(hospital => (
 
                                 <option
-                                    key={hospital.id}
-                                    value={hospital.id}
+                                    key={getDocumentId(hospital)}
+                                    value={getDocumentId(hospital)}
                                 >
                                     {hospital.name}
                                 </option>
@@ -471,31 +552,43 @@ export default function AddDoctor({ onNavigate }) {
 
                     </label>
 
+
+                    {/* Branch Selection */}
+
                     <label>
                         Branch assignment <em>*</em>
 
                         <select
                             value={form.branchId}
                             onChange={e => update("branchId", e.target.value)}
-                            disabled={!form.hospitalId || dataLoading}
+                            disabled={
+                                !form.hospitalId ||
+                                dataLoading ||
+                                filteredBranches.length === 0
+                            }
                             required
                         >
 
                             <option value="">
+
                                 {!form.hospitalId
                                     ? "Select hospital first"
                                     : filteredBranches.length === 0
                                         ? "No branches available"
                                         : "Select branch assignment"}
+
                             </option>
+
 
                             {filteredBranches.map(branch => (
 
                                 <option
-                                    key={branch.id}
-                                    value={branch.id}
+                                    key={getDocumentId(branch)}
+                                    value={getDocumentId(branch)}
                                 >
-                                    {branch.name}
+
+                                    {branch.name} ({branch.branchCode})
+
                                 </option>
 
                             ))}
@@ -504,7 +597,9 @@ export default function AddDoctor({ onNavigate }) {
 
                     </label>
 
-                    {/* Consultation Types */}
+
+                    {/* Consultation Type */}
+
                     <label>
                         Consultation types
 
@@ -512,14 +607,19 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.consultationType}
                             onChange={e => update("consultationType", e.target.value)}
                         >
+
                             <option value="">Select consultation types</option>
                             <option>In-person</option>
                             <option>Video consultation</option>
                             <option>Both</option>
+
                         </select>
+
                     </label>
 
+
                     {/* Account Status */}
+
                     <label>
                         Account status
 
@@ -527,12 +627,17 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.status}
                             onChange={e => update("status", e.target.value)}
                         >
+
                             <option value="Active">Active</option>
                             <option value="Inactive">Inactive</option>
+
                         </select>
+
                     </label>
 
+
                     {/* Biography */}
+
                     <label className="doctor-full-field">
                         Doctor biography
 
@@ -542,36 +647,55 @@ export default function AddDoctor({ onNavigate }) {
                             value={form.biography}
                             onChange={e => update("biography", e.target.value)}
                         />
+
                     </label>
 
+
                 </div>
+
+
+                {/* Form Note */}
 
                 <div className="doctor-form-note">
+
                     Doctor profile will be saved in the hospital and branch records.
                     Login credentials will be generated separately by Admin.
+
                 </div>
 
+
                 {/* Form Actions */}
+
                 <div className="doctor-form-actions">
 
                     <ActionButton
-                        onClick={() => onNavigate("Doctor Management")}
+                        onClick={() => onNavigate?.("Doctor Management")}
                     >
                         Cancel
                     </ActionButton>
 
+
                     <button
                         className="doctor-submit-btn"
                         type="submit"
-                        disabled={loading || dataLoading || hospitals.length === 0}
+                        disabled={
+                            loading ||
+                            dataLoading ||
+                            hospitals.length === 0
+                        }
                     >
+
                         {loading ? "Saving..." : "Create Doctor"}
+
                     </button>
 
                 </div>
 
+
             </form>
 
         </div>
+
     );
+
 }
