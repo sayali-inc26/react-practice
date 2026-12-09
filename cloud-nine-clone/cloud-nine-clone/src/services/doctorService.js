@@ -6,13 +6,14 @@ import {
     runTransaction,
     increment,
     serverTimestamp,
-     query,
+    query,
     where
 } from "firebase/firestore";
 
 import { db } from "../firebase/firebase";
 import { COLLECTIONS } from "../firebase/collections";
 import { getNextCustomId } from "./idService";
+
 
 const doctorCollection = collection(
     db,
@@ -58,7 +59,7 @@ export async function addDoctor(doctorData) {
         const hospital = hospitalSnapshot.data();
         const branch = branchSnapshot.data();
 
-        // Verify Branch belongs to Hospital
+        // Check whether Branch belongs to Hospital
         if (branch.hospitalId !== doctorData.hospitalId) {
             throw new Error(
                 "Selected branch does not belong to this hospital."
@@ -110,7 +111,7 @@ export async function addDoctor(doctorData) {
 }
 
 
-// Listen to Doctors
+// Listen to All Doctors
 export function listenDoctors(callback, onError) {
 
     return onSnapshot(
@@ -123,7 +124,9 @@ export function listenDoctors(callback, onError) {
                 ...document.data()
             }));
 
+            // Send doctors to the component
             callback(doctors);
+
         },
 
         (error) => {
@@ -139,33 +142,45 @@ export function listenDoctors(callback, onError) {
 }
 
 
-export function listenDoctorsByHospital(hospitalId, callback, onError) {
+// Listen to Doctors of One Hospital
+export function listenDoctorsByHospital(
+    hospitalId,
+    callback,
+    onError
+) {
+
     if (!hospitalId) {
         callback([]);
         return () => {};
     }
 
-    const q = query(
+    const doctorsQuery = query(
         doctorCollection,
         where("hospitalId", "==", hospitalId)
     );
 
     return onSnapshot(
-        q,
+        doctorsQuery,
+
         (snapshot) => {
+
             const doctors = snapshot.docs.map((document) => ({
                 id: document.id,
                 ...document.data()
             }));
 
             callback(doctors);
+
         },
+
         (error) => {
+
             console.error("Hospital doctors error:", error);
 
             if (onError) {
                 onError(error);
             }
+
         }
     );
 }

@@ -2,42 +2,24 @@
 import {
     collection,
     doc,
-    getDoc,
-    onSnapshot,
     query,
     where,
-    serverTimestamp,
-    runTransaction
+    onSnapshot,
+    runTransaction,
+    serverTimestamp
 } from "firebase/firestore";
 
-import { auth, db } from "../firebase/firebase";
+import { db, auth } from "../firebase/firebase";
 import { COLLECTIONS } from "../firebase/collections";
 
-const appointmentCollection = collection(
-    db,
-    COLLECTIONS.APPOINTMENTS
-);
 
-
-// Create appointment
+// Create appointment under the selected doctor's document
 export async function createAppointment(bookingData) {
 
-    const currentUser = auth.currentUser;
+    const patient = auth.currentUser;
 
-    if (!currentUser) {
-        throw new Error("Please verify your mobile number first.");
-    }
-
-    if (!currentUser.phoneNumber) {
-        throw new Error("Verified phone number not found.");
-    }
-
-    if (!bookingData.doctorId) {
-        throw new Error("Please select a doctor.");
-    }
-
-    if (!bookingData.appointmentDate || !bookingData.appointmentTime) {
-        throw new Error("Please select appointment date and time.");
+    if (!patient) {
+        throw new Error("Please verify your phone number first.");
     }
 
     const doctorRef = doc(
@@ -46,42 +28,69 @@ export async function createAppointment(bookingData) {
         bookingData.doctorId
     );
 
+    const appointmentCollection = collection(
+        db,
+        COLLECTIONS.DOCTORS,
+        bookingData.doctorId,
+        "appointments"
+    );
+
     const appointmentRef = doc(appointmentCollection);
 
     await runTransaction(db, async (transaction) => {
 
+        // Get selected doctor
         const doctorSnapshot = await transaction.get(doctorRef);
 
         if (!doctorSnapshot.exists()) {
-            throw new Error("Selected doctor does not exist.");
+            throw new Error("Doctor not found.");
         }
 
         const doctor = doctorSnapshot.data();
 
-        if (!doctor.hospitalId || !doctor.branchId) {
+        // Check if this doctor already has this slot booked
+        const slotQuery = query(
+            appointmentCollection,
+            where("appointmentDate", "==", bookingData.appointmentDate),
+            where("appointmentTime", "==", bookingData.appointmentTime)
+        );
+
+        const existingAppointments = await transaction.get(slotQuery);
+
+        const slotAlreadyBooked = existingAppointments.docs.some(
+            (appointment) => {
+
+                const status = appointment.data().status;
+
+                return !["Cancelled", "Rejected"].includes(status);
+
+            }
+        );
+
+        if (slotAlreadyBooked) {
             throw new Error(
-                "Doctor hospital or branch information is missing."
+                "This slot is already booked. Please select another slot."
             );
         }
 
-        const appointmentData = {
+        // Save appointment under selected doctor
+        transaction.set(appointmentRef, {
 
-            patientId: currentUser.uid,
+            patientId: patient.uid,
             patientName: bookingData.patientName,
-            patientEmail: bookingData.patientEmail || "",
-            patientPhone: currentUser.phoneNumber,
+            patientEmail: bookingData.patientEmail,
+            patientDob: bookingData.patientDob,
+            patientGender: bookingData.patientGender,
+            patientPhone: patient.phoneNumber,
 
-            patientDob: bookingData.patientDob || "",
-            patientGender: bookingData.patientGender || "",
-
-            doctorId: doctorSnapshot.id,
-            doctorName: doctor.name || "",
+            doctorId: bookingData.doctorId,
+            doctorName: doctor.name,
 
             hospitalId: doctor.hospitalId,
-            hospitalName: doctor.hospitalName || "",
+            hospitalName: doctor.hospitalName,
 
             branchId: doctor.branchId,
-            branchName: doctor.branchName || "",
+            branchName: doctor.branchName,
 
             appointmentDate: bookingData.appointmentDate,
             appointmentTime: bookingData.appointmentTime,
@@ -92,9 +101,8 @@ export async function createAppointment(bookingData) {
 
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
-        };
 
-        transaction.set(appointmentRef, appointmentData);
+        });
 
     });
 
@@ -102,21 +110,27 @@ export async function createAppointment(bookingData) {
 }
 
 
-// Listen to appointments of one doctor
-export function listenDoctorAppointments(doctorId, callback, onError) {
+// Listen to appointments of one doctor only
+export function listenDoctorAppointments(
+    doctorId,
+    callback,
+    onError
+) {
 
     if (!doctorId) {
         callback([]);
         return () => {};
     }
 
-    const doctorQuery = query(
-        appointmentCollection,
-        where("doctorId", "==", doctorId)
+    const appointmentsRef = collection(
+        db,
+        COLLECTIONS.DOCTORS,
+        doctorId,
+        "appointments"
     );
 
     return onSnapshot(
-        doctorQuery,
+        appointmentsRef,
         (snapshot) => {
 
             const appointments = snapshot.docs.map((document) => ({
@@ -129,84 +143,53 @@ export function listenDoctorAppointments(doctorId, callback, onError) {
         },
         onError
     );
+
 }
 
 
-// Listen to all appointments of one hospital
-export function listenHospitalAppointments(hospitalId, callback, onError) {
+// Listen to booked slots of one doctor on one date
+export function listenBookedSlots(
+    doctorId,
+    appointmentDate,
+    callback,
+    onError
+) {
 
-    if (!hospitalId) {
+    if (!doctorId || !appointmentDate) {
         callback([]);
         return () => {};
     }
 
-    const hospitalQuery = query(
-        appointmentCollection,
-        where("hospitalId", "==", hospitalId)
+    const appointmentsRef = collection(
+        db,
+        COLLECTIONS.DOCTORS,
+        doctorId,
+        "appointments"
+    );
+
+    const bookedSlotsQuery = query(
+        appointmentsRef,
+        where("appointmentDate", "==", appointmentDate)
     );
 
     return onSnapshot(
-        hospitalQuery,
+        bookedSlotsQuery,
         (snapshot) => {
 
-            const appointments = snapshot.docs.map((document) => ({
-                id: document.id,
-                ...document.data()
-            }));
+            const bookedSlots = snapshot.docs
+                .filter((document) => {
 
-            callback(appointments);
+                    const status = document.data().status;
+
+                    return !["Cancelled", "Rejected"].includes(status);
+
+                })
+                .map((document) => document.data().appointmentTime);
+
+            callback(bookedSlots);
 
         },
         onError
     );
-}
 
-
-// Listen to all appointments (Super Admin)
-export function listenAllAppointments(callback, onError) {
-
-    return onSnapshot(
-        appointmentCollection,
-        (snapshot) => {
-
-            const appointments = snapshot.docs.map((document) => ({
-                id: document.id,
-                ...document.data()
-            }));
-
-            callback(appointments);
-
-        },
-        onError
-    );
-}
-
-
-// Listen to appointments of one patient
-export function listenPatientAppointments(patientId, callback, onError) {
-
-    if (!patientId) {
-        callback([]);
-        return () => {};
-    }
-
-    const patientQuery = query(
-        appointmentCollection,
-        where("patientId", "==", patientId)
-    );
-
-    return onSnapshot(
-        patientQuery,
-        (snapshot) => {
-
-            const appointments = snapshot.docs.map((document) => ({
-                id: document.id,
-                ...document.data()
-            }));
-
-            callback(appointments);
-
-        },
-        onError
-    );
 }

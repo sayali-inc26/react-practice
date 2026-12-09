@@ -11,6 +11,7 @@ import babyImage from "../../../assets/homePage/babyImage.png";
 
 import DoctorCard from "../HomePage/components/doctorCard/DoctorCard";
 import { listenDoctors } from "../../../services/doctorService";
+import CommonSlotBooking from "./components/CommonSlotBooking/CommonSlotBooking";
 
 import {
     RecaptchaVerifier,
@@ -32,6 +33,7 @@ export default function BookAppointment() {
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedTime, setSelectedTime] = useState("");
 
+
     const [phoneNumber, setPhoneNumber] = useState("");
     const [otp, setOtp] = useState("");
 
@@ -47,6 +49,30 @@ export default function BookAppointment() {
     const [isBooking, setIsBooking] = useState(false);
     const [bookingError, setBookingError] = useState("");
     const [appointmentId, setAppointmentId] = useState("");
+
+    // const [doctorsData, setDoctorsData] = useState([]);
+    const [doctorLoading, setDoctorLoading] = useState(true);
+    const [doctorError, setDoctorError] = useState("");
+
+    useEffect(() => {
+
+        const unsubscribe = listenDoctors(
+            (doctors) => {
+                setDoctorsData(doctors);
+                setDoctorLoading(false);
+            },
+            (error) => {
+                console.error("Doctor loading error:", error);
+                setDoctorError("Unable to load doctors.");
+                setDoctorLoading(false);
+            }
+        );
+
+        return () => unsubscribe();
+
+    }, []);
+
+
 
     if (import.meta.env.DEV) {
         auth.settings.appVerificationDisabledForTesting = true;
@@ -291,12 +317,29 @@ export default function BookAppointment() {
     };
 
 
+
     const handleConfirmAppointment = async () => {
+
+        if (!selectedDoctor) {
+            setBookingError("Please select a doctor before booking.");
+            console.error("No doctor selected.");
+            setStep("doctors");
+            return;
+        }
+
+        if (!selectedDoctor.id) {
+            setBookingError("Doctor Firestore ID is missing.");
+            console.error("Invalid doctor:", selectedDoctor);
+            return;
+        }
 
         try {
 
             setIsBooking(true);
             setBookingError("");
+
+            console.log("Booking doctor:", selectedDoctor);
+            console.log("Doctor Firestore ID:", selectedDoctor.id);
 
             const newAppointmentId = await createAppointment({
 
@@ -332,6 +375,7 @@ export default function BookAppointment() {
         }
 
     };
+
 
 
     useEffect(() => {
@@ -549,51 +593,58 @@ export default function BookAppointment() {
 
             {/* Profile Selection */}
 
-            {step === "profile" && (
+
+            {step === "doctors" && (
 
                 <section className="appointmentForm">
 
-                    <h1>
-                        Select the Profile to Book
-                        Consultation at Cloudnine
-                    </h1>
+                    <h1>Experts on Cloudnine</h1>
 
-                    <div className="profileContainer">
+                    {doctorLoading ? (
 
-                        {/* Existing Customer */}
+                        <p>Loading doctors...</p>
 
-                        <div className="profileCard">
+                    ) : doctorError ? (
 
-                            <div className="profileIcon">
-                                <i className="fa-regular fa-user"></i>
-                            </div>
+                        <p>{doctorError}</p>
 
-                            <div>
-                                <h3>Existing Customer</h3>
-                                <p>Already registered? Select your profile</p>
-                            </div>
+                    ) : doctorsData.length > 0 ? (
+
+                        <div className="appointmentDoctorList">
+
+                            {doctorsData.map((doctor) => (
+
+                                <DoctorCard
+                                    key={doctor.id}
+                                    doctor={doctor}
+                                    onBookAppointment={(selected) => {
+
+                                        console.log("Selected doctor:", selected);
+
+                                        setSelectedDoctor(selected);
+                                        setSelectedLocation("");
+                                        setSelectedDate("");
+                                        setSelectedTime("");
+
+                                        setStep("location");
+
+                                    }}
+                                />
+
+                            ))}
 
                         </div>
 
-                        {/* New Customer */}
+                    ) : (
 
-                        <div
-                            className="profileCard"
-                            onClick={() => setStep("register")}
-                        >
+                        <p>No doctors available currently.</p>
 
-                            <div className="profileIcon">
-                                <i className="fa-solid fa-user-plus"></i>
-                            </div>
-
-                            <h3>Register New Customer</h3>
-
-                        </div>
-
-                    </div>
+                    )}
 
                 </section>
+
             )}
+
 
             {/* New Customer Registration */}
 
@@ -733,7 +784,17 @@ export default function BookAppointment() {
                                 <DoctorCard
                                     key={doctor.id}
                                     doctor={doctor}
-                                    onBookAppointment={handleDoctorSelection}
+                                    onBookAppointment={(selected) => {
+
+                                        console.log("Doctor selected for booking:", selected);
+
+                                        setSelectedDoctor(selected);
+                                        setSelectedDate("");
+                                        setSelectedTime("");
+
+                                        setStep("location");
+
+                                    }}
                                 />
 
                             ))
@@ -748,6 +809,7 @@ export default function BookAppointment() {
 
                 </section>
             )}
+
 
             {/* Location Selection */}
 
@@ -765,32 +827,19 @@ export default function BookAppointment() {
 
                         <div className="bookingOptions">
 
-                            {doctorLocations.length > 0 ? (
-
-                                doctorLocations.map((location) => (
-
-                                    <button
-                                        key={location}
-                                        className={
-                                            selectedLocation === location
-                                                ? "selectedBookingOption"
-                                                : ""
-                                        }
-                                        onClick={() =>
-                                            handleLocationSelection(location)
-                                        }
-                                    >
-                                        <MapPin size={17} />
-                                        {location}
-                                    </button>
-
-                                ))
-
-                            ) : (
-
-                                <p>No branch location available for this doctor.</p>
-
-                            )}
+                            <button
+                                className={
+                                    selectedLocation === selectedDoctor.branchName
+                                        ? "selectedBookingOption"
+                                        : ""
+                                }
+                                onClick={() => setSelectedLocation(
+                                    selectedDoctor.branchName
+                                )}
+                            >
+                                <MapPin size={17} />
+                                {selectedDoctor.branchName}
+                            </button>
 
                         </div>
 
@@ -805,125 +854,38 @@ export default function BookAppointment() {
                     </div>
 
                 </section>
+
             )}
 
-            {/* Slot Selection */}
+
+            {/* Common Slot Booking */}
 
             {step === "slots" && selectedDoctor && (
 
                 <section className="appointmentForm">
 
-                    <h1>Select A Slot</h1>
+                    <CommonSlotBooking
 
-                    <div className="bookingStepContainer">
+                        doctorId={selectedDoctor.id}
 
-                        <h2>{selectedDoctor.name}</h2>
+                        doctorName={selectedDoctor.name}
 
-                        <p>{selectedLocation}</p>
+                        selectedDate={selectedDate}
 
-                        <h3>Select Date</h3>
+                        selectedTime={selectedTime}
 
-                        {availableSlots.length > 0 ? (
+                        onDateChange={setSelectedDate}
 
-                            <>
-                                <div className="bookingOptions">
+                        onTimeChange={setSelectedTime}
 
-                                    {availableSlots.map((slot) => (
+                        onContinue={() => setStep("confirmation")}
 
-                                        <button
-                                            key={slot.date}
-                                            className={
-                                                selectedDate === slot.date
-                                                    ? "selectedBookingOption"
-                                                    : ""
-                                            }
-                                            onClick={() =>
-                                                handleDateSelection(slot.date)
-                                            }
-                                        >
-                                            {new Date(slot.date + "T00:00:00")
-                                                .toLocaleDateString("en-IN", {
-                                                    day: "numeric",
-                                                    month: "short"
-                                                })}
-                                        </button>
-
-                                    ))}
-
-                                </div>
-
-                                {selectedDay && (
-
-                                    <>
-                                        <h3>Morning</h3>
-
-                                        <div className="bookingOptions">
-
-                                            {(selectedDay.morning || []).map((time) => (
-
-                                                <button
-                                                    key={time}
-                                                    className={
-                                                        selectedTime === time
-                                                            ? "selectedBookingOption"
-                                                            : ""
-                                                    }
-                                                    onClick={() => setSelectedTime(time)}
-                                                >
-                                                    {time}
-                                                </button>
-
-                                            ))}
-
-                                        </div>
-
-                                        <h3>Afternoon</h3>
-
-                                        <div className="bookingOptions">
-
-                                            {(selectedDay.afternoon || []).map((time) => (
-
-                                                <button
-                                                    key={time}
-                                                    className={
-                                                        selectedTime === time
-                                                            ? "selectedBookingOption"
-                                                            : ""
-                                                    }
-                                                    onClick={() => setSelectedTime(time)}
-                                                >
-                                                    {time}
-                                                </button>
-
-                                            ))}
-
-                                        </div>
-                                    </>
-                                )}
-
-                            </>
-
-                        ) : (
-
-                            <p>
-                                Appointment slots have not been added
-                                for this doctor yet.
-                            </p>
-
-                        )}
-
-                        <button
-                            className="continueBtn"
-                            disabled={!selectedDate || !selectedTime}
-                            onClick={() => setStep("confirmation")}
-                        >
-                            Book Appointment
-                        </button>
-
-                    </div>
+                    />
 
                 </section>
+
             )}
+
 
             {/* Appointment Confirmation */}
 

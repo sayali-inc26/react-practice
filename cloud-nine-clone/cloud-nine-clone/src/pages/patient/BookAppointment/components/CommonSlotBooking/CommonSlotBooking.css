@@ -1,0 +1,231 @@
+
+.commonSlotCard {
+    width: 100%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+.commonSlotCard > h2 {
+    text-align: center;
+    color: #a04491;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.consultationLabel {
+    width: fit-content;
+    margin: 0 auto 15px;
+    padding: 12px 20px;
+    background: #fceaf4;
+    color: #333;
+    border-radius: 13px;
+    font-size: 18px;
+}
+
+.selectedDoctorName {
+    text-align: center;
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.monthNavigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 15px 0;
+}
+
+.monthNavigation h3 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+}
+
+.monthNavigation button,
+.dateArrow {
+    border: none;
+    background: #b477ac;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.monthNavigation button:disabled,
+.dateArrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dateNavigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.dateList {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.dateOption {
+    min-width: 0;
+    padding: 9px 3px;
+    background: white;
+    border: 1px solid #f3cfe3;
+    border-radius: 12px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    font-size: 16px;
+}
+
+.dateOption:hover,
+.dateOption.selectedDate {
+    background: #fceaf4;
+    border-color: #d66bb0;
+}
+
+.slotGroup {
+    margin-top: 22px;
+}
+
+.slotGroupTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.slotGroupTitle > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a04491;
+}
+
+.slotGroupTitle h3 {
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.slotGroupTitle > span {
+    background: #fceaf4;
+    color: #a04491;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.slotList {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.slotOption {
+    padding: 8px 4px;
+    border: 1px solid #f3cfe3;
+    border-radius: 12px;
+    background: white;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.slotOption:hover {
+    border-color: #a04491;
+}
+
+.slotOption.selectedSlot {
+    background: #a04491;
+    color: white;
+    border-color: #a04491;
+}
+
+.slotOption.bookedSlot {
+    background: #eeeeee;
+    color: #999;
+    border-color: #ddd;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.slotContinueBtn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 10px 22px;
+    border: 1px solid #d66bb0;
+    border-radius: 12px;
+    background: white;
+    color: #a04491;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.slotContinueBtn:hover:not(:disabled) {
+    background: #a04491;
+    color: white;
+}
+
+.slotContinueBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.slotMessage {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+.slotError {
+    text-align: center;
+    padding: 20px;
+    color: #d32f2f;
+}
+
+@media (max-width: 700px) {
+
+    .commonSlotCard {
+        padding: 18px 12px;
+    }
+
+    .dateList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dateOption:nth-child(n + 4) {
+        display: none;
+    }
+
+    .slotList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .slotGroupTitle h3 {
+        font-size: 20px;
+    }
+
+    .slotOption {
+        font-size: 14px;
+    }
+
+}

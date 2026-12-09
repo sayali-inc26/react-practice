@@ -17,20 +17,51 @@ export default function DoctorCard({ doctor, onBookAppointment }) {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
+    // const handleViewProfile = () => {
+
+    //     dispatch(setSelectedDoctor(doctor));
+
+    //     navigate(`/doctors/doctorDetails/${doctor.id}`);
+    // };
+
     const handleViewProfile = () => {
 
-        dispatch(setSelectedDoctor(doctor));
+        const doctorForRedux = {
+            ...doctor,
+
+            createdAt: doctor.createdAt?.toDate
+                ? doctor.createdAt.toDate().toISOString()
+                : doctor.createdAt,
+
+            updatedAt: doctor.updatedAt?.toDate
+                ? doctor.updatedAt.toDate().toISOString()
+                : doctor.updatedAt
+        };
+
+        dispatch(setSelectedDoctor(doctorForRedux));
 
         navigate(`/doctors/doctorDetails/${doctor.id}`);
+
     };
+
+    // const handleAppointment = () => {
+
+    //     dispatch(setSelectedDoctor(doctor));
+
+    //     if (onBookAppointment) {
+    //         onBookAppointment(doctor);
+    //     }
+    // };
 
     const handleAppointment = () => {
 
-        dispatch(setSelectedDoctor(doctor));
-
-        if (onBookAppointment) {
-            onBookAppointment(doctor);
+        if (!doctor?.id) {
+            console.error("Doctor Firestore ID missing:", doctor);
+            return;
         }
+
+        onBookAppointment?.(doctor);
+
     };
 
     return (
@@ -83,6 +114,7 @@ export default function DoctorCard({ doctor, onBookAppointment }) {
             <div className="doctorButtons">
 
                 <button
+                    type="button"
                     className="profileBtn"
                     onClick={handleViewProfile}
                 >
@@ -90,6 +122,7 @@ export default function DoctorCard({ doctor, onBookAppointment }) {
                 </button>
 
                 <button
+                    type="button"
                     className="appointmentBtn"
                     onClick={handleAppointment}
                 >
