@@ -1,8 +1,16 @@
 
-import { MoreVertical } from "lucide-react";
+import { MoreVertical, Eye } from "lucide-react";
 import "./DoctorTable.css";
+import { useNavigate } from "react-router-dom";
 
 export default function DoctorTable({ doctors }) {
+
+    const navigate = useNavigate();
+
+    console.log("Doctor data:", doctors);
+    console.log("Doctor ID:", doctors.id);
+    console.log("Firebase ID:", doctors.firebaseId);
+
     if (doctors.length === 0) {
         return (
             <div className="no-doctors">
@@ -23,7 +31,7 @@ export default function DoctorTable({ doctors }) {
                             <th>Experience</th>
                             <th>Assigned Branch</th>
                             <th>Fee</th>
-                            <th>Availability</th>
+                            {/* <th>Availability</th> */}
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
@@ -99,7 +107,7 @@ export default function DoctorTable({ doctors }) {
                                             ? `₹${Number(fee).toLocaleString("en-IN")}`
                                             : "-"}
                                     </td>
-
+                                    {/* 
                                     <td>
                                         <span
                                             className={`availability-status ${(doctor.availability || "")
@@ -108,7 +116,7 @@ export default function DoctorTable({ doctors }) {
                                         >
                                             {doctor.availability || "-"}
                                         </span>
-                                    </td>
+                                    </td> */}
 
                                     <td>
                                         <span
@@ -123,10 +131,11 @@ export default function DoctorTable({ doctors }) {
                                             className="doctor-action-btn"
                                             title="More actions"
                                             onClick={() =>
-                                                alert(`Actions for ${name}`)
+
+                                                navigate(`/doctors/dotorProfile/${doctors.id}`)
                                             }
                                         >
-                                            <MoreVertical size={19} />
+                                            <Eye size={19} />
                                         </button>
                                     </td>
                                 </tr>

@@ -111,7 +111,6 @@ export async function addDoctor(doctorData) {
 }
 
 
-// Listen to All Doctors
 export function listenDoctors(callback, onError) {
 
     return onSnapshot(
@@ -124,7 +123,6 @@ export function listenDoctors(callback, onError) {
                 ...document.data()
             }));
 
-            // Send doctors to the component
             callback(doctors);
 
         },

@@ -28,7 +28,7 @@ const groups = [
         items: [
             { name: "Branch Management", icon: Building2 },
             { name: "Doctor Management", icon: Stethoscope },
-            { name: "Appointment Management", icon: CalendarDays },
+            // { name: "Appointment Management", icon: CalendarDays },
             
         ]
     },

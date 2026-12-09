@@ -82,8 +82,13 @@ export default function StaffLogin() {
                 </Link>
 
                 <div className="secureCare">
-                    <ShieldCheck size={18} />
-                    <span>Private, secure care</span>
+                    <button
+                        type="submit"
+                        className="homePageButton"
+                        onClick={()=>navigate("/home")}
+                    >
+                       Move To Home Page
+                    </button>
                 </div>
 
             </header>
@@ -205,10 +210,10 @@ export default function StaffLogin() {
                                 {!loading && <ArrowRight size={18} />}
                             </button>
                             {error && (
-    <p className="loginError">
-        {error}
-    </p>
-)}
+                                <p className="loginError">
+                                    {error}
+                                </p>
+                            )}
 
                         </form>
 

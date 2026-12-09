@@ -734,3 +734,9 @@
         font-size: 14px;
     }
 }
+
+.bookingError {
+    color: #d32f2f;
+    font-size: 14px;
+    margin: 12px 0;
+}

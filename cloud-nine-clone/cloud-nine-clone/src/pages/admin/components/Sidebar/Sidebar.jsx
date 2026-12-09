@@ -25,7 +25,7 @@ const groups = [
             { name: "Dashboard", icon: Grid2X2 },
             { name: "Hospital Management", icon: Building2 },
             { name: "Doctor Management", icon: Stethoscope, count: "12" },
-            { name: "Patient Management", icon: UserRound },
+            { name: "Appointment Management", icon: UserRound },
             // { name: "Staff Accounts", icon: UserRoundCog },
             // { name: "Appointment Management", icon: CalendarDays },
             // { name: "Specialties Management", icon: HeartPulse },

@@ -16,7 +16,7 @@ import AddHospital from "../AddHospital/AddHospital";
 import BranchManagement from "../BranchManagement/BranchManagement";
 import DoctorManagement from "../DoctorManagement/DoctorManagement";
 import AddDoctor from "../../../components/common/AddDoctor/AddDoctor";
-import PatientManagement from "../PatientManagement/PatientManagement";
+import AppointmentManagement from "../AppointmentManagement/AppointmentManagement";
 
 import { exportReport } from "../../../utils/exportReport";
 import "./Dashboard.css";
@@ -179,8 +179,8 @@ export default function Dashboard() {
             case "Add Doctor":
                 return <AddDoctor onNavigate={handleNavigate} />;
 
-            case "Patient Management":
-                return <PatientManagement onNavigate={handleNavigate} />;
+            case "Appointment Management":
+                return <AppointmentManagement onNavigate={handleNavigate} />;
 
             default:
                 return (

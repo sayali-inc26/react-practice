@@ -1,84 +1,21 @@
+
+import { useState, useEffect } from "react";
+
+import {
+    UsersRound,
+    CalendarDays,
+    ClipboardCheck,
+    MapPin
+} from "lucide-react";
+
 import StatCard from "../DoctorDashboardHome/component/StatCard/StatCard";
-import { useState } from "react";
 
-import AppointmentDetailsModal from "../DoctorAppointments/components/AppointmentDetails/AppointmentDetails";
+import AppointmentDetails from "../DoctorAppointments/components/AppointmentDetails/AppointmentDetails";
 import AppointmentFilters from "../DoctorAppointments/components/AppointmentFilter/AppointmentFilter";
-import AppointmentTable from "..//DoctorAppointments/components/AppointmentTable/AppointmentTable";
+import AppointmentTable from "../DoctorAppointments/components/AppointmentTable/AppointmentTable";
 
-const appointmentData = [
-    {
-        id: "CN-2026-1041",
-        patientName: "Meera Deshmukh",
-        initials: "MD",
-        age: 29,
-        gender: "Female",
-        date: "2026-12-03",
-        time: "09:30 AM",
-        type: "In-clinic",
-        reason: "Second Trimester Antenatal Care",
-        status: "Confirmed"
-    },
-    {
-        id: "CN-2026-1042",
-        patientName: "Priya Kulkarni",
-        initials: "PK",
-        age: 32,
-        gender: "Female",
-        date: "2026-12-03",
-        time: "10:15 AM",
-        type: "Online",
-        reason: "PCOS Follow-up & Lab Review",
-        status: "Pending"
-    },
-    {
-        id: "CN-2026-1043",
-        patientName: "Sneha Joshi",
-        initials: "SJ",
-        age: 27,
-        gender: "Female",
-        date: "2026-12-03",
-        time: "11:00 AM",
-        type: "In-clinic",
-        reason: "First Trimester Ultrasound Review",
-        status: "Completed"
-    },
-    {
-        id: "CN-2026-1044",
-        patientName: "Ritu Agarwal",
-        initials: "RA",
-        age: 35,
-        gender: "Female",
-        date: "2026-12-04",
-        time: "12:00 PM",
-        type: "Online",
-        reason: "Postnatal Recovery Consultation",
-        status: "Scheduled"
-    },
-    {
-        id: "CN-2026-1045",
-        patientName: "Kavita Nair",
-        initials: "KN",
-        age: 31,
-        gender: "Female",
-        date: "2026-12-05",
-        time: "03:00 PM",
-        type: "In-clinic",
-        reason: "High-Risk Pregnancy Monitoring",
-        status: "Confirmed"
-    },
-    {
-        id: "CN-2026-1046",
-        patientName: "Aarti Gokhale",
-        initials: "AG",
-        age: 38,
-        gender: "Female",
-        date: "2026-12-06",
-        time: "04:30 PM",
-        type: "In-clinic",
-        reason: "Annual Preventive Gynaecology",
-        status: "Cancelled"
-    }
-];
+import { getCurrentStaffProfile } from "../../../services/staffAuthService";
+import { listenDoctorAppointments, updateAppointment } from "../../../services/appointmentService";
 
 const initialFilters = {
     tab: "All",
@@ -89,24 +26,83 @@ const initialFilters = {
     endDate: ""
 };
 
-import {
-    UsersRound,
-    CalendarDays,
-    ClipboardCheck,
-    MapPin
-} from "lucide-react";
-
 export default function DoctorAppointments() {
 
-    const [appointments, setAppointments] = useState(appointmentData);
+    const [appointments, setAppointments] = useState([]);
     const [selectedAppointment, setSelectedAppointment] = useState(null);
     const [filters, setFilters] = useState(initialFilters);
+
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    // Load only the logged-in doctor's appointments
+    useEffect(() => {
+
+        let unsubscribe = null;
+        let cancelled = false;
+
+        async function loadAppointments() {
+
+            try {
+
+                const profile = await getCurrentStaffProfile();
+
+                if (cancelled) return;
+
+                if (!profile || profile.role !== "doctor") {
+                    setError("Doctor account not found.");
+                    setLoading(false);
+                    return;
+                }
+
+                const doctorId = profile.doctorData?.id;
+
+                if (!doctorId) {
+                    setError("Doctor profile ID not found.");
+                    setLoading(false);
+                    return;
+                }
+
+                unsubscribe = listenDoctorAppointments(
+                    doctorId,
+
+                    (doctorAppointments) => {
+                        setAppointments(doctorAppointments);
+                        setLoading(false);
+                    },
+
+                    (error) => {
+                        setError(error.message);
+                        setLoading(false);
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(error);
+                setError("Unable to load appointments.");
+                setLoading(false);
+
+            }
+        }
+
+        loadAppointments();
+
+        return () => {
+            cancelled = true;
+
+            if (unsubscribe) {
+                unsubscribe();
+            }
+        };
+
+    }, []);
 
     // Filter appointments
     const filteredAppointments = appointments.filter((item) => {
 
         const searchMatch =
-            `${item.patientName} ${item.id}`
+            `${item.patientName || ""} ${item.id || ""}`
                 .toLowerCase()
                 .includes(filters.search.toLowerCase());
 
@@ -116,22 +112,33 @@ export default function DoctorAppointments() {
 
         const typeMatch =
             filters.type === "All" ||
+            item.consultationType === filters.type ||
             item.type === filters.type;
 
         const startMatch =
-            !filters.startDate || item.date >= filters.startDate;
+            !filters.startDate ||
+            item.appointmentDate >= filters.startDate ||
+            item.date >= filters.startDate;
 
         const endMatch =
-            !filters.endDate || item.date <= filters.endDate;
+            !filters.endDate ||
+            item.appointmentDate <= filters.endDate ||
+            item.date <= filters.endDate;
 
         const tabMatch =
             filters.tab === "All" ||
-            (filters.tab === "Upcoming" &&
-                ["Confirmed", "Pending", "Scheduled"].includes(item.status)) ||
-            (filters.tab === "Completed" &&
-                item.status === "Completed") ||
-            (filters.tab === "Cancelled" &&
-                item.status === "Cancelled");
+            (
+                filters.tab === "Upcoming" &&
+                ["Confirmed", "Pending", "Scheduled"].includes(item.status)
+            ) ||
+            (
+                filters.tab === "Completed" &&
+                item.status === "Completed"
+            ) ||
+            (
+                filters.tab === "Cancelled" &&
+                item.status === "Cancelled"
+            );
 
         return (
             searchMatch &&
@@ -146,37 +153,52 @@ export default function DoctorAppointments() {
     // Tab counts
     const counts = {
         All: appointments.length,
-        Upcoming: appointments.filter(x =>
-            ["Confirmed", "Pending", "Scheduled"].includes(x.status)
+
+        Upcoming: appointments.filter(item =>
+            ["Confirmed", "Pending", "Scheduled"].includes(item.status)
         ).length,
-        Completed: appointments.filter(x =>
-            x.status === "Completed"
+
+        Completed: appointments.filter(item =>
+            item.status === "Completed"
         ).length,
-        Cancelled: appointments.filter(x =>
-            x.status === "Cancelled"
+
+        Cancelled: appointments.filter(item =>
+            item.status === "Cancelled"
         ).length
     };
 
-    function viewAppointment(item) {
-        alert(`Viewing appointment: ${item.id}`);
+    async function handleAppointmentUpdate(updatedFields) {
+
+        try {
+
+            await updateAppointment(
+                selectedAppointment.id,
+                updatedFields
+            );
+
+            // Update selected appointment in the details modal
+            setSelectedAppointment(previous => ({
+                ...previous,
+                ...updatedFields
+            }));
+
+        } catch (error) {
+
+            console.error("Failed to update appointment:", error);
+
+            alert("Unable to update appointment. Please try again.");
+
+            throw error;
+        }
     }
 
-    function moreActions(item) {
-        alert(`More actions for: ${item.patientName}`);
-    }
+    const totalPatients = new Set(
+        appointments.map(item => item.patientId).filter(Boolean)
+    ).size;
 
-    function updateAppointment(updatedAppointment) {
-
-        setAppointments(oldAppointments =>
-            oldAppointments.map(item =>
-                item.id === updatedAppointment.id
-                    ? updatedAppointment
-                    : item
-            )
-        );
-
-        setSelectedAppointment(updatedAppointment);
-    }
+    const pendingAppointments = appointments.filter(
+        item => item.status === "Pending"
+    ).length;
 
     return (
         <>
@@ -187,20 +209,20 @@ export default function DoctorAppointments() {
 
                 <StatCard
                     icon={UsersRound}
-                    // value={data.patients.length || 12842}
+                    value={totalPatients}
                     label="Total Patients"
                     tone="green"
                 />
 
                 <StatCard
                     icon={CalendarDays}
-                    // value={data.appointments.length || 8562}
+                    value={appointments.length}
                     label="Total Appointments"
                 />
 
                 <StatCard
                     icon={ClipboardCheck}
-                    // value={pending}
+                    value={pendingAppointments}
                     label="Pending Approvals"
                     tone="yellow"
                 />
@@ -222,20 +244,31 @@ export default function DoctorAppointments() {
                     counts={counts}
                 />
 
-                <AppointmentTable
-                    appointments={filteredAppointments}
-                    onView={(item) => setSelectedAppointment(item)}
-                />
+                {loading && (
+                    <p>Loading your appointments...</p>
+                )}
+
+                {!loading && error && (
+                    <p>{error}</p>
+                )}
+
+                {!loading && !error && (
+                    <AppointmentTable
+                        appointments={appointments}
+                        onView={(item) => setSelectedAppointment(item)}
+                        onMore={(item) => setSelectedAppointment(item)}
+                    />
+                )}
 
                 {selectedAppointment && (
-                    <AppointmentDetailsModal
+                    <AppointmentDetails
                         appointment={selectedAppointment}
                         onClose={() => setSelectedAppointment(null)}
-                        onUpdate={updateAppointment}
+                        onUpdate={handleAppointmentUpdate}
                     />
                 )}
 
             </div>
         </>
-    )
+    );
 }

@@ -20,6 +20,7 @@
 .appointment-table th {
     background: #faf8fb;
     color: #65536e;
+    font-size: 12px;
     font-weight: 600;
     text-align: left;
     padding: 16px;

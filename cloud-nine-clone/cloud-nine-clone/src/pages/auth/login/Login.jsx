@@ -1,275 +1,275 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import cloudNineCare from "../../../assets/login/cloudnine-care.jpg"
+// import { useState } from "react";
+// import { Link } from "react-router-dom";
+// import cloudNineCare from "../../../assets/login/cloudnine-care.jpg"
 
-import {
-    HeartPulse,
-    ShieldCheck,
-    Eye,
-    EyeOff,
-    ArrowRight,
-    KeyRound
-} from "lucide-react";
+// import {
+//     HeartPulse,
+//     ShieldCheck,
+//     Eye,
+//     EyeOff,
+//     ArrowRight,
+//     KeyRound
+// } from "lucide-react";
 
-import "./Login.css";
+// import "./Login.css";
 
-export default function Login() {
+// export default function Login() {
 
-    const [showPassword, setShowPassword] = useState(false);
-    const [rememberMe, setRememberMe] = useState(false);
+//     const [showPassword, setShowPassword] = useState(false);
+//     const [rememberMe, setRememberMe] = useState(false);
 
-    const handleLogin = (e) => {
-        e.preventDefault();
+//     const handleLogin = (e) => {
+//         e.preventDefault();
 
-        // Firebase authentication will be connected here.
-        console.log("Login submitted");
-        console.log("Remember Me:", rememberMe);
-    };
+//         // Firebase authentication will be connected here.
+//         console.log("Login submitted");
+//         console.log("Remember Me:", rememberMe);
+//     };
 
-    return (
+//     return (
 
-        <div className="loginPage">
+//         <div className="loginPage">
 
-            {/* Header */}
+//             {/* Header */}
 
-            <header className="loginHeader">
+//             <header className="loginHeader">
 
-                <Link to="/" className="cloudnineLogo">
+//                 <Link to="/" className="cloudnineLogo">
 
-                    <div className="logoIcon">
-                        <HeartPulse size={25} />
-                    </div>
+//                     <div className="logoIcon">
+//                         <HeartPulse size={25} />
+//                     </div>
 
-                    <div>
-                        <h2>
-                            cloud<span>nine</span>
-                        </h2>
+//                     <div>
+//                         <h2>
+//                             cloud<span>nine</span>
+//                         </h2>
 
-                        <p>
-                            Here for you. So you can be there for them.
-                        </p>
-                    </div>
+//                         <p>
+//                             Here for you. So you can be there for them.
+//                         </p>
+//                     </div>
 
-                </Link>
+//                 </Link>
 
-                <div className="secureCare">
-                    <ShieldCheck size={18} />
-                    <span>Private, secure care</span>
-                </div>
+//                 <div className="secureCare">
+//                     <ShieldCheck size={18} />
+//                     <span>Private, secure care</span>
+//                 </div>
 
-            </header>
+//             </header>
 
 
-            {/* Login Container */}
+//             {/* Login Container */}
 
-            <div className="loginContainer">
+//             <div className="loginContainer">
 
-                {/* Left Section */}
+//                 {/* Left Section */}
 
-                <section className="loginLeft">
+//                 <section className="loginLeft">
 
-                    <div className="loginLeftOverlay">
+//                     <div className="loginLeftOverlay">
 
-                        {/* <img src={cloudNineCare} alt="Healthcare" /> */}
+//                         {/* <img src={cloudNineCare} alt="Healthcare" /> */}
 
-                        <div className="loginLeftContent">
+//                         <div className="loginLeftContent">
 
-                            <span className="loginEyebrow">
-                                THE CLOUDNINE WAY
-                            </span>
+//                             <span className="loginEyebrow">
+//                                 THE CLOUDNINE WAY
+//                             </span>
 
-                            <h1>
-                                Your Healthcare
-                                Journey Starts
-                                Here
-                            </h1>
+//                             <h1>
+//                                 Your Healthcare
+//                                 Journey Starts
+//                                 Here
+//                             </h1>
 
-                            <p>
-                                One secure place to manage healthcare,
-                                appointments and medical services.
-                            </p>
+//                             <p>
+//                                 One secure place to manage healthcare,
+//                                 appointments and medical services.
+//                             </p>
 
-                            <div className="loginBottomText">
-                                <span></span>
-                                Care that keeps you close.
-                            </div>
+//                             <div className="loginBottomText">
+//                                 <span></span>
+//                                 Care that keeps you close.
+//                             </div>
 
-                        </div>
+//                         </div>
 
-                    </div>
+//                     </div>
 
-                </section>
+//                 </section>
 
 
-                {/* Right Section */}
+//                 {/* Right Section */}
 
-                <section className="loginRight">
+//                 <section className="loginRight">
 
-                    <div className="loginFormContainer">
+//                     <div className="loginFormContainer">
 
-                        <div className="formHeading">
+//                         <div className="formHeading">
 
-                            <span>CLOUDNINE HEALTHCARE</span>
+//                             <span>CLOUDNINE HEALTHCARE</span>
 
-                            <h1>Welcome Back</h1>
+//                             <h1>Welcome Back</h1>
 
-                            <p>
-                                Sign in to your Cloudnine account.
-                            </p>
+//                             <p>
+//                                 Sign in to your Cloudnine account.
+//                             </p>
 
-                        </div>
+//                         </div>
 
 
-                        <form onSubmit={handleLogin}>
+//                         <form onSubmit={handleLogin}>
 
-                            {/* Email */}
+//                             {/* Email */}
 
-                            <div className="formGroup">
+//                             <div className="formGroup">
 
-                                <label htmlFor="email">
-                                    Email Address / Username
-                                </label>
+//                                 <label htmlFor="email">
+//                                     Email Address / Username
+//                                 </label>
 
-                                <input
-                                    type="text"
-                                    id="email"
-                                    placeholder="Enter your email or username"
-                                    required
-                                />
+//                                 <input
+//                                     type="text"
+//                                     id="email"
+//                                     placeholder="Enter your email or username"
+//                                     required
+//                                 />
 
-                            </div>
+//                             </div>
 
 
-                            {/* Password */}
+//                             {/* Password */}
 
-                            <div className="formGroup">
+//                             <div className="formGroup">
 
-                                <label htmlFor="password">
-                                    Password
-                                </label>
+//                                 <label htmlFor="password">
+//                                     Password
+//                                 </label>
 
-                                <div className="passwordInput">
+//                                 <div className="passwordInput">
 
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        id="password"
-                                        placeholder="Enter your password"
-                                        required
-                                    />
+//                                     <input
+//                                         type={showPassword ? "text" : "password"}
+//                                         id="password"
+//                                         placeholder="Enter your password"
+//                                         required
+//                                     />
 
-                                    <button
-                                        type="button"
-                                        className="passwordToggle"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                    >
-                                        {showPassword
-                                            ? <EyeOff size={19} />
-                                            : <Eye size={19} />
-                                        }
-                                    </button>
+//                                     <button
+//                                         type="button"
+//                                         className="passwordToggle"
+//                                         onClick={() => setShowPassword(!showPassword)}
+//                                     >
+//                                         {showPassword
+//                                             ? <EyeOff size={19} />
+//                                             : <Eye size={19} />
+//                                         }
+//                                     </button>
 
-                                </div>
+//                                 </div>
 
-                            </div>
+//                             </div>
 
 
-                            {/* Remember and Forgot Password */}
+//                             {/* Remember and Forgot Password */}
 
-                            <div className="loginOptions">
+//                             <div className="loginOptions">
 
-                                <label className="rememberMe">
+//                                 <label className="rememberMe">
 
-                                    <input
-                                        type="checkbox"
-                                        checked={rememberMe}
-                                        onChange={(e) =>
-                                            setRememberMe(e.target.checked)
-                                        }
-                                    />
+//                                     <input
+//                                         type="checkbox"
+//                                         checked={rememberMe}
+//                                         onChange={(e) =>
+//                                             setRememberMe(e.target.checked)
+//                                         }
+//                                     />
 
-                                    <span>Remember me</span>
+//                                     <span>Remember me</span>
 
-                                </label>
+//                                 </label>
 
-                                <Link to="/hospitalDashboard">
-                                    Forgot password?
-                                </Link>
+//                                 <Link to="/hospitalDashboard">
+//                                     Forgot password?
+//                                 </Link>
 
-                            </div>
+//                             </div>
 
 
-                            {/* Sign In */}
+//                             {/* Sign In */}
 
-                            <Link
-                                to="/doctorDashboard"
-                            >
-                                <button
-                                    type="submit"
-                                    className="signInButton"
-                                >
-                                    Sign In
-                                    <ArrowRight size={18} />
-                                </button>
-                            </Link>
+//                             <Link
+//                                 to="/doctorDashboard"
+//                             >
+//                                 <button
+//                                     type="submit"
+//                                     className="signInButton"
+//                                 >
+//                                     Sign In
+//                                     <ArrowRight size={18} />
+//                                 </button>
+//                             </Link>
 
-                        </form>
+//                         </form>
 
 
-                        {/* Divider */}
+//                         {/* Divider */}
 
-                        <div className="loginDivider">
-                            <span></span>
-                            <p>OR</p>
-                            <span></span>
-                        </div>
+//                         <div className="loginDivider">
+//                             <span></span>
+//                             <p>OR</p>
+//                             <span></span>
+//                         </div>
 
 
-                        {/* OTP Login */}
+//                         {/* OTP Login */}
 
-                        <Link
-                            to="/stafflogin"
-                            className="otpButton"
-                        >
-                            <KeyRound size={17} />
-                            Hospital / Staff Login
-                        </Link>
+//                         <Link
+//                             to="/stafflogin"
+//                             className="otpButton"
+//                         >
+//                             <KeyRound size={17} />
+//                             Hospital / Staff Login
+//                         </Link>
 
 
-                        {/* Security Information */}
+//                         {/* Security Information */}
 
-                        <div className="securityMessage">
+//                         <div className="securityMessage">
 
-                            <ShieldCheck size={15} />
+//                             <ShieldCheck size={15} />
 
-                            <span>
-                                Your information is protected and secure.
-                            </span>
+//                             <span>
+//                                 Your information is protected and secure.
+//                             </span>
 
-                        </div>
+//                         </div>
 
 
-                        {/* Signup */}
+//                         {/* Signup */}
 
-                        <div className="signupRedirect">
+//                         <div className="signupRedirect">
 
-                            <p>
-                                New to Cloudnine?
+//                             <p>
+//                                 New to Cloudnine?
 
-                                <Link to="/signup">
-                                    Create a Patient Account
-                                </Link>
+//                                 <Link to="/signup">
+//                                     Create a Patient Account
+//                                 </Link>
 
-                            </p>
+//                             </p>
 
-                        </div>
+//                         </div>
 
-                    </div>
+//                     </div>
 
-                </section>
+//                 </section>
 
-            </div>
+//             </div>
 
-        </div>
-    );
-}
+//         </div>
+//     );
+// }
