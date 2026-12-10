@@ -1,0 +1,155 @@
+.commoncards-section{
+   
+    background-color: rgba(249, 242, 233, 0.478);
+}
+
+.section-heading{
+    font-size: 40px;
+    font-weight: 700;
+     margin: 50px 100px;
+       font-family: "Poppins", sans-serif;
+}
+
+.product-cards{
+    display: flex;
+    gap: 30px;
+     margin: 50px 100px;
+}
+.product-card {
+    width: 350px;
+    padding: 0 0 12px;
+    /* background-color: #fff9ef; */
+    /* border-radius: 20px; */
+    overflow: hidden;
+    
+    /* display: flex; */
+}
+
+/* Product image */
+
+.product-image {
+    
+    position: relative;
+    
+}
+
+.product-image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Offer badge */
+
+.offer {
+    width: 90px;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #ed4949;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+/* Product title */
+
+.product-card > h4 {
+    padding: 0;
+    margin: 12px 4px;
+    font-size: 12px;
+    line-height: 21px;
+    font-weight: 700;
+
+    /* Show only 2 lines */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Rating and reviews */
+
+.rating-review {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 4px;
+}
+
+.rating-review p {
+    padding: 0;
+    margin: 0;
+}
+
+.rating {
+    padding-right: 10px !important;
+    border-right: 1px solid rgba(128, 128, 128, 0.34);
+}
+
+.review {
+    color: #263653;
+    font-size: 14px;
+}
+
+/* Weight */
+
+.weight {
+    margin: 12px 4px;
+}
+
+.weight > p {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Price */
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 4px;
+}
+
+.price h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.price del {
+    color: #888;
+    font-size: 16px;
+}
+
+.price span {
+    color: #ed3737;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Add to cart */
+
+.add-cart {
+    width: calc(100% - 8px);
+    margin: 0 4px;
+    padding: 12px;
+    background-color: #0866ce;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-cart:hover {
+    background-color: #0055b5;
+}

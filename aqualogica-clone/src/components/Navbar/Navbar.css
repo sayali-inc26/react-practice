@@ -1,0 +1,78 @@
+* {
+    font-size: 15px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.homePageNavbar {
+    display: flex;
+    align-items: center;
+    /* gap: 150px; */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    padding-top: 20px;
+    background-color: rgba(248, 243, 243, 0.238);
+}
+
+.homePageNavbar>img {
+    height: 35px;
+    width: auto;
+    margin: 10px 0px 10px 30px;
+}
+
+.navbarItems {
+    display: flex;
+    gap: 13px;
+    margin-left: 100px;
+}
+
+.navbarItems select {
+    background-color: transparent;
+}
+
+.navbarItems>button {
+    background-color: transparent;
+    border: none;
+}
+
+select> option{
+    border-radius: 20px;
+    /* width: 100px; */
+}
+
+.homePageNavbar >.search {
+    height: 35px;
+    width: 274px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    margin-left: 30px;
+    background: #fbf8fb;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: #898594
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    font-size: 12px
+}
+
+
+.profileAndCart{
+    display: flex;
+    gap: 10px;
+    margin-left: 50px;
+}
+select {
+    border: none;
+}
