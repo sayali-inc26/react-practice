@@ -1,0 +1,509 @@
+
+.login-popup-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10000;
+}
+
+/* MAIN POPUP */
+
+.login-popup-box {
+    position: relative;
+
+    width: 90%;
+    max-width: 1140px;
+    min-height: 400px;
+
+    padding: 20px;
+
+    background: #063968;
+    border: 1px solid #3974a0;
+    border-radius: 20px;
+
+    display: flex;
+    gap: 25px;
+
+    animation: popupAppear 0.3s ease;
+}
+
+/* CLOSE BUTTON */
+
+.login-close-btn {
+    position: absolute;
+    top: -5px;
+    right: -35px;
+
+    border: none;
+    background: transparent;
+
+    color: white;
+    font-size: 28px;
+
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* LEFT SECTION */
+
+.login-left {
+    flex: 1.6;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 15px;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.brand-name {
+    color: #0781df;
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.brand-name span {
+    display: block;
+    color: #111;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.powered-by {
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.powered-by small {
+    font-size: 9px;
+}
+
+.powered-by strong {
+    font-size: 20px;
+}
+
+.login-left > h2 {
+    color: white;
+    font-size: 25px;
+    text-align: center;
+    margin: 25px 0 60px;
+}
+
+/* BENEFIT CARDS */
+
+.benefits-container {
+    width: 100%;
+
+    display: flex;
+    gap: 18px;
+}
+
+.benefit-card {
+    flex: 1;
+    min-height: 210px;
+
+    padding: 30px 15px;
+
+    background: #032c52;
+    border-radius: 28px;
+
+    color: white;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.benefit-star {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.benefit-card h3 {
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.benefit-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* RIGHT SECTION */
+
+.login-right {
+    flex: 1;
+
+    background: white;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 330px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.login-content h2 {
+    color: #071f35;
+    font-size: 25px;
+    text-align: center;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* MOBILE INPUT */
+
+.mobile-input {
+    width: 100%;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #d1d8e0;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.mobile-input span {
+    padding: 15px 10px;
+    border-right: 1px solid #ddd;
+
+    color: #536174;
+    white-space: nowrap;
+}
+
+.mobile-input input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    padding: 10px;
+    font-size: 17px;
+}
+
+.mobile-input input::placeholder {
+    color: #9aa7ba;
+}
+
+/* CHECKBOX */
+
+.offer-checkbox {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    color: #69758c;
+}
+
+.offer-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #07549b;
+}
+
+/* SUBMIT BUTTON */
+
+.login-submit-btn {
+    width: 100%;
+    padding: 14px;
+
+    background: #063968;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.login-submit-btn:hover {
+    background: #07549b;
+}
+
+.login-submit-btn:disabled {
+    background: #e5e7eb;
+    cursor: not-allowed;
+}
+
+/* TERMS */
+
+.terms-text {
+    margin: 35px 0 5px;
+
+    text-align: center;
+    color: #98a3b8;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.terms-text u {
+    cursor: pointer;
+}
+
+/* TROUBLE LINK */
+
+.trouble-link {
+    color: #98a3b8;
+    text-decoration: underline;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* OTP SCREEN */
+
+.otp-description {
+    color: #7b879e;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.otp-description strong {
+    color: #69758c;
+}
+
+.edit-btn {
+    margin-left: 8px;
+
+    padding: 3px 10px;
+
+    background: white;
+    color: #009b55;
+
+    border: 1px solid #009b55;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+.otp-input-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    width: 100%;
+}
+
+.otp-input-container input {
+    width: 65px;
+    height: 60px;
+
+    border: 1px solid #d1d8e0;
+    border-radius: 12px;
+
+    text-align: center;
+    font-size: 25px;
+
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.otp-input-container input:focus {
+    border: 1px solid #07549b;
+    box-shadow: 0 0 0 4px rgba(7, 84, 155, 0.12);
+}
+
+/* RESEND OTP */
+
+.resend-otp {
+    color: #394960;
+    font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.resend-otp button {
+    border: none;
+    background: transparent;
+    color: #07549b;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* VERIFY BUTTON */
+
+.verify-btn {
+    margin-top: 0;
+}
+
+/* SUCCESS SCREEN */
+
+.success-content {
+    gap: 25px;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #e6f8ed;
+    color: #009b55;
+
+    font-size: 40px;
+}
+
+.success-message {
+    color: #69758c;
+    font-size: 16px;
+}
+
+/* ANIMATION */
+
+@keyframes popupAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .login-popup-box {
+        max-width: 650px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .login-left {
+        padding: 15px 5px;
+    }
+
+    .login-left > h2 {
+        margin: 20px 0;
+        font-size: 21px;
+    }
+
+    .benefit-card {
+        min-height: 160px;
+        padding: 20px 10px;
+    }
+
+    .login-right {
+        min-height: 380px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .login-popup-box {
+        width: 94%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .login-close-btn {
+        top: 5px;
+        right: 10px;
+        color: white;
+    }
+
+    .login-brand {
+        gap: 15px;
+    }
+
+    .brand-name {
+        font-size: 26px;
+    }
+
+    .powered-by strong {
+        font-size: 15px;
+    }
+
+    .benefits-container {
+        gap: 8px;
+    }
+
+    .benefit-card {
+        padding: 15px 7px;
+        min-height: 145px;
+        border-radius: 15px;
+    }
+
+    .benefit-card h3 {
+        font-size: 12px;
+    }
+
+    .benefit-card p {
+        font-size: 10px;
+    }
+
+    .benefit-star {
+        font-size: 22px;
+    }
+
+    .login-right {
+        padding: 25px 15px;
+    }
+
+    .otp-input-container {
+        gap: 8px;
+    }
+
+    .otp-input-container input {
+        width: 55px;
+        height: 55px;
+    }
+
+}

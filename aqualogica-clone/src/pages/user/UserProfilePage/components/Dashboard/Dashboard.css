@@ -1,0 +1,70 @@
+/* Dashboard */
+
+.account-dashboard {
+    width: 100%;
+}
+
+.account-greeting {
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.account-greeting a {
+    color: #0870c9;
+    text-decoration: none;
+}
+
+.account-greeting > strong{
+    font-weight: bold;
+}
+
+.account-dashboard > h3 {
+    font-size: 17px;
+    margin: 5px 0 25px;
+}
+
+/* Account Details */
+
+.account-details-table {
+    width: 100%;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.account-detail-row {
+    display: grid;
+    grid-template-columns: 23% 1fr;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.account-detail-row:last-child {
+    border-bottom: none;
+}
+
+.account-detail-row strong,
+.account-detail-row span {
+    padding: 14px;
+    font-size: 15px;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.account-detail-row strong {
+    font-weight: 700;
+    border-right: 1px solid #e5e5e5;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .account-detail-row {
+        grid-template-columns: 35% 1fr;
+    }
+
+    .account-detail-row strong,
+    .account-detail-row span {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

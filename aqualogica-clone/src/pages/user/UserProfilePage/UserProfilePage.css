@@ -1,0 +1,166 @@
+
+.user-profile-page {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    color: #222;
+}
+
+/* Main layout */
+
+.profile-main-container {
+    width: 92%;
+    max-width: 1500px;
+    margin: 90px auto 70px;
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* Sidebar */
+
+.profile-sidebar {
+    width: 100%;
+}
+
+.profile-app-banner {
+    background: #519bd5;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.profile-app-banner h4 {
+    margin: 0 0 3px;
+    font-size: 16px;
+}
+
+.profile-app-banner p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-app-banner button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.profile-sidebar-menu {
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.profile-menu-item {
+    width: 100%;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: none;
+    border-bottom: 1px solid #ededed;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.profile-menu-item:last-child {
+    border-bottom: none;
+}
+
+.profile-menu-item:hover,
+.profile-menu-item.active {
+    background: #eeeeee;
+}
+
+.profile-menu-item svg {
+    flex-shrink: 0;
+}
+
+/* Right content */
+
+.profile-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.profile-content h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 25px;
+}
+
+/* Other sections */
+
+.profile-other-section {
+    padding: 10px 0;
+}
+
+.profile-other-section p {
+    font-size: 15px;
+    color: #666;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .profile-main-container {
+        width: 95%;
+        grid-template-columns: 240px 1fr;
+        gap: 20px;
+    }
+
+    .profile-app-banner {
+        flex-wrap: wrap;
+    }
+
+    .profile-app-banner button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-main-container {
+        display: flex;
+        flex-direction: column;
+        width: 92%;
+        margin: 25px auto 45px;
+    }
+
+    .profile-sidebar {
+        width: 100%;
+    }
+
+    .profile-sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-menu-item {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .profile-app-banner {
+        justify-content: space-between;
+    }
+
+    .profile-content {
+        margin-top: 20px;
+    }
+}

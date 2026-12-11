@@ -1,0 +1,188 @@
+
+.skincare-section {
+    width: 100%;
+    padding: 30px 5%;
+    box-sizing: border-box;
+}
+
+.skincare-section > h2 {
+    font-size: 45px;
+    margin: 0;
+    font-weight: 700;
+}
+
+
+.skincare-section > h2 > span {
+
+    font-size: 45px;
+    margin: 0;
+    font-weight: 700;
+    color: #ed815b;
+}
+
+.skincare-subtitle {
+    font-size: 23px;
+    margin: 5px 0 15px;
+}
+
+/* Main card layout */
+
+.cards-section {
+    display: flex;
+    gap: 50px;
+    width: 100%;
+    align-items: center;
+}
+
+/* Main image */
+
+.skincare-image {
+    width: 36%;
+    flex-shrink: 0;
+}
+
+.skincare-image > img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+/* Right side content */
+
+.skincare-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 520px;
+}
+
+/* Title and subtitle */
+
+.main-content {
+    margin-top: 50px;
+}
+
+.main-content > h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #505050;
+    margin: 0 0 25px;
+}
+
+.main-content > p {
+    font-size: 21px;
+    line-height: 1.7;
+    color: #666;
+    margin: 0;
+}
+
+/* Arrow buttons */
+
+.slider-arrows {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.slider-arrows > button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-arrows > button:hover {
+    color: #ed815b;
+}
+
+/* Next card preview */
+
+.next-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.next-card > p {
+    font-size: 19px;
+    line-height: 1.3;
+    color: #555;
+    flex: 1;
+}
+
+.next-card > img {
+    width: 230px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .cards-section {
+        gap: 25px;
+    }
+
+    .skincare-image {
+        width: 40%;
+    }
+
+    .skincare-image > img {
+        height: 420px;
+    }
+
+    .skincare-content {
+        min-height: 420px;
+    }
+
+    .main-content > h2 {
+        font-size: 28px;
+    }
+
+    .main-content > p {
+        font-size: 17px;
+    }
+
+    .next-card > img {
+        width: 140px;
+        height: 130px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cards-section {
+        flex-direction: column;
+    }
+
+    .skincare-image {
+        width: 100%;
+    }
+
+    .skincare-image > img {
+        height: 400px;
+    }
+
+    .skincare-content {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .main-content {
+        margin-top: 10px;
+    }
+
+}

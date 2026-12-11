@@ -7,10 +7,8 @@ import productData from "../../../../../components/data/productData";
 
 export default function ProductCard({ sectionIndex }) {
 
-    // Access the selected section
     const group = productData[sectionIndex];
 
-    // Check if section exists
     if (!group) {
         return <p>Section not found</p>;
     }

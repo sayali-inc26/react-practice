@@ -178,62 +178,62 @@ const productData = [
     // Scent sational Perfume Body Mists
 
 
-{
-    title: "Scent sational Perfume Body Mists",
+    {
+        title: "Scent sational Perfume Body Mists",
 
-    product: [
-        {
-            image: "https://aqualogica.in/cdn/shop/files/sugar_baddie.jpg?v=1786616981",
-            title: "Refresh+ Sugar Baddie Perfume Body Mist 150 ml",
-            rating: "4.3",
-            reviews: "160 reviews",
-            weight: "150ml",
-            costPrice: "599",
-            discountedPrice: "509",
-            discount: "15"
-        },
-        {
-            image: "https://aqualogica.in/cdn/shop/files/DewFloralkiss.jpg?v=1788867769",
-            title: "Refresh+ Dewy Floral Kiss Perfume Body Mist with Zemea & Hyaluronic Acid",
-            rating: "4.6",
-            reviews: "368 reviews",
-            weight: "150ml",
-            costPrice: "599",
-            discountedPrice: "509",
-            discount: "15"
-        },
-        {
-            image: "https://aqualogica.in/cdn/shop/files/Love_at_first_Spritz_Set_of_3_01.png?v=1786345457",
-            title: "Refresh+ Love at first spritz Set of 3 Perfume Body Mist",
-            rating: "4.7",
-            reviews: "748 reviews",
-            weight: "60ml",
-            costPrice: "599",
-            discountedPrice: "509",
-            discount: "15"
-        },
-        {
-            image: "https://aqualogica.in/cdn/shop/files/mono_c3914775-9e72-4819-b448-6407af0f2211.jpg?v=1754058393&width=1200",
-            title: "Refresh+ Body Care Set - Sweet Summer Kiss",
-            rating: "4.7",
-            reviews: "1273 reviews",
-            weight: "120g",
-            costPrice: "",
-            discountedPrice: "999",
-            discount: ""
-        },
-        {
-            image: "https://aqualogica.in/cdn/shop/files/Cherry_blossom_18ecd38e-8abd-4102-b0de-394ee7c9b5d2.jpg?v=1786345758",
-            title: "Refresh+ Cherry Blossom Bloom - Hot girl essentials Gift set with Sling bag",
-            rating: "4.7",
-            reviews: "815 reviews",
-            weight: "500ml",
-            costPrice: "1499",
-            discountedPrice: "1199",
-            discount: "20"
-        }
-    ]
-}
+        product: [
+            {
+                image: "https://aqualogica.in/cdn/shop/files/sugar_baddie.jpg?v=1786616981",
+                title: "Refresh+ Sugar Baddie Perfume Body Mist 150 ml",
+                rating: "4.3",
+                reviews: "160 reviews",
+                weight: "150ml",
+                costPrice: "599",
+                discountedPrice: "509",
+                discount: "15"
+            },
+            {
+                image: "https://aqualogica.in/cdn/shop/files/DewFloralkiss.jpg?v=1788867769",
+                title: "Refresh+ Dewy Floral Kiss Perfume Body Mist with Zemea & Hyaluronic Acid",
+                rating: "4.6",
+                reviews: "368 reviews",
+                weight: "150ml",
+                costPrice: "599",
+                discountedPrice: "509",
+                discount: "15"
+            },
+            {
+                image: "https://aqualogica.in/cdn/shop/files/Love_at_first_Spritz_Set_of_3_01.png?v=1786345457",
+                title: "Refresh+ Love at first spritz Set of 3 Perfume Body Mist",
+                rating: "4.7",
+                reviews: "748 reviews",
+                weight: "60ml",
+                costPrice: "599",
+                discountedPrice: "509",
+                discount: "15"
+            },
+            {
+                image: "https://aqualogica.in/cdn/shop/files/mono_c3914775-9e72-4819-b448-6407af0f2211.jpg?v=1754058393&width=1200",
+                title: "Refresh+ Body Care Set - Sweet Summer Kiss",
+                rating: "4.7",
+                reviews: "1273 reviews",
+                weight: "120g",
+                costPrice: "",
+                discountedPrice: "999",
+                discount: ""
+            },
+            {
+                image: "https://aqualogica.in/cdn/shop/files/Cherry_blossom_18ecd38e-8abd-4102-b0de-394ee7c9b5d2.jpg?v=1786345758",
+                title: "Refresh+ Cherry Blossom Bloom - Hot girl essentials Gift set with Sling bag",
+                rating: "4.7",
+                reviews: "815 reviews",
+                weight: "500ml",
+                costPrice: "1499",
+                discountedPrice: "1199",
+                discount: "20"
+            }
+        ]
+    }
 
 
 ];

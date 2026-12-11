@@ -1,0 +1,66 @@
+/* .offer-marquee {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+
+    z-index: 100;
+} */
+
+.offer-marquee {
+    width: 100%;
+    height: 40px;
+    background-color: #07549B;
+    overflow: hidden;
+    position: relative;
+}
+
+.offer-marquee-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: offer-scroll 25s linear infinite;
+}
+
+.offer-marquee-content {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.offer-marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 0 25px;
+}
+
+.offer-marquee-item span {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.offer-marquee-item .offer-separator {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* Infinite scrolling */
+@keyframes offer-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on hover */
+.offer-marquee:hover .offer-marquee-track {
+    animation-play-state: paused;
+}

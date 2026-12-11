@@ -1,0 +1,136 @@
+.footer-main-card {
+    margin: 50px;
+    height: 900px;
+    width: auto;
+    border-radius: 30px;
+    background-color: #DAF0FF;
+}
+/* Main container */
+.slidingFeatures {
+    width: 100%;
+    height: 50px;
+    background-color: #1A2B44;
+    border-radius: 30px 30px 0 0;
+    overflow: hidden;
+}
+
+.slidingFeatures-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: slidingFeatures-animation 20s linear infinite;
+    will-change: transform;
+}
+
+.slidingFeatures-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 35px;
+    padding-right: 35px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.slidingFeatures-content span {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@keyframes slidingFeatures-animation {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on hover */
+.slidingFeatures:hover .slidingFeatures-track {
+    animation-play-state: paused;
+}
+.footer-section1{
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-evenly;
+     border-bottom: 1px solid rgba(128, 128, 128, 0.453);
+}
+
+.apps {
+   width: 20%;
+   /* margin: 20px 30px; */
+   border-right: 1px solid rgba(128, 128, 128, 0.453);
+   padding: 20px;
+}
+
+/* .apps>div {
+    border-radius: 50%;
+
+} */
+
+.logos{
+    display: flex;
+    gap: 15px;
+    margin: 20px 20px;
+}
+
+.logos > div > img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.apps > img{
+    height: auto;
+    width: 200px;
+}
+
+
+.list{
+    /* border-right: 1px solid rgba(128, 128, 128, 0.453); */
+   padding: 20px;
+}
+
+
+
+.list > ul > li{
+
+    list-style: none;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 2;
+} 
+
+.footer-main-card > img{
+    width: auto;
+    height: 180px;
+    margin: 40px 250px;
+    object-fit: cover;
+    
+}
+
+.footer-section-bottom{
+     border-top: 1px solid rgba(128, 128, 128, 0.453);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    
+}
+
+.footer-section-bottom > .copyrightText{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-section-bottom ul  li{
+    list-style: none;
+} 
+
+.company-logos > img{
+    padding-right: 5px;
+}

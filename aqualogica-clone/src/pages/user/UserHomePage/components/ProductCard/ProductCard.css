@@ -1,39 +1,40 @@
-.commoncards-section{
-   
+.commoncards-section {
+    padding: 20px 10px;
     background-color: rgba(249, 242, 233, 0.478);
 }
 
-.section-heading{
+.section-heading {
     font-size: 40px;
     font-weight: 700;
-     margin: 50px 100px;
-       font-family: "Poppins", sans-serif;
+    margin: 50px 100px;
+    font-family: "Poppins", sans-serif;
 }
 
-.product-cards{
+.product-cards {
     display: flex;
     gap: 30px;
-     margin: 50px 100px;
+    margin: 50px 100px;
 }
+
 .product-card {
     width: 350px;
     padding: 0 0 12px;
     /* background-color: #fff9ef; */
     /* border-radius: 20px; */
     overflow: hidden;
-    
+
     /* display: flex; */
 }
 
 /* Product image */
 
 .product-image {
-    
+
     position: relative;
-    
+
 }
 
-.product-image > img {
+.product-image>img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -57,10 +58,10 @@
 
 /* Product title */
 
-.product-card > h4 {
+.product-card>h4 {
     padding: 0;
     margin: 12px 4px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 21px;
     font-weight: 700;
 
@@ -72,6 +73,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
 /* Rating and reviews */
 
 .rating-review {
@@ -102,7 +104,7 @@
     margin: 12px 4px;
 }
 
-.weight > p {
+.weight>p {
     display: flex;
     align-items: center;
     margin: 0;
