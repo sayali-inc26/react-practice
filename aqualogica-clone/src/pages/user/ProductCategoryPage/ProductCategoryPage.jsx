@@ -1,8 +1,7 @@
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
-import { useDispatch } from "react-redux";
 import { setProduct } from "../../../redux/productSlice";
-
 
 import "./ProductCategoryPage.css";
 
@@ -18,24 +17,26 @@ import categoryProductData from "../../../components/data/categoryProductData";
 export default function ProductCategoryPage() {
 
     const dispatch = useDispatch();
-
-    const handleProductClick = (product) =>{
-
-        dispatch(setProduct(product));
-
-        navigator("/product-category/productDetails/:id")
-    }
+    const navigate = useNavigate();
 
     const selectedCategory = useSelector(
         (state) => state.category.selectedCategory
     );
 
-    // Compare Redux category with data title
+    // Find selected category
     const categoryData = categoryProductData.find(
         (item) => item.title === selectedCategory
     );
 
-    // If no matching category is found
+    // Handle individual product click
+    const handleProductClick = (product) => {
+
+        dispatch(setProduct(product));
+
+        navigate("/product-details");
+
+    };
+
     if (!categoryData) {
         return <h2>Category not found</h2>;
     }
@@ -47,8 +48,6 @@ export default function ProductCategoryPage() {
             <Navbar />
 
             <div className="product-category-page">
-
-                {/* Matching Category Banner */}
 
                 <div className="category-banner-image">
 
@@ -70,14 +69,13 @@ export default function ProductCategoryPage() {
 
                 </div>
 
-                {/* Matching Category Products */}
-
                 <div className="categor-items-main">
 
                     <p>{categoryData.title}</p>
 
                     <CommonProductCard
                         products={categoryData.product}
+                        onProductClick={handleProductClick}
                     />
 
                 </div>

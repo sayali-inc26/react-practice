@@ -10,18 +10,21 @@ export default function AppRoutes() {
     return (
         <Routes>
 
-           
-            <Route path="/" element={<Navigate to="/userHome" replace />} />
-            <Route path="/userHome" element={<UserHomePage/>}/>
-            <Route path="/userProfile" element={<UserProfilePage/>}/>
-         
-            <Route path="/product-category" element={<ProductCategoryPage />}/>
 
-            <Route path="/product-category/productDetails/:id" element={<ProductDetailsPage/>}/>
+            <Route path="/" element={<Navigate to="/userHome" replace />} />
+            <Route path="/userHome" element={<UserHomePage />} />
+            <Route path="/userProfile" element={<UserProfilePage />} />
+
+            <Route path="/product-category" element={<ProductCategoryPage />} />
+
+            <Route
+                path="/product-details"
+                element={<ProductDetailsPage />}
+            />
             {/* <Route path="/stafflogin" element={<StaffLogin/>}></Route> */}
 
             {/* <Route path="/doctors/doctorDetails/:id" element={<DoctorDetails />} /> */}
-            
+
             <Route path="*" element={<Navigate to="/home" replace />} />
 
         </Routes>

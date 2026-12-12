@@ -65,7 +65,7 @@ export default function Navbar() {
 
         // Close dropdown
         setOpenMenu("");
-
+ 
     };
 
     const handleMenu = (menu) => {

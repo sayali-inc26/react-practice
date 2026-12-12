@@ -1,28 +1,26 @@
-
 import "./CommonProductCard.css";
 
 import { Dot } from "lucide-react";
 
-import categoryProductData from "../../components/data/categoryProductData";
-
-export default function CommonProductCard({ products }) {
+export default function CommonProductCard({ products, onProductClick }) {
 
     if (!products || products.length === 0) {
         return <p>No products available</p>;
     }
 
-    // if (!group) {
-    //     return <p>Section not found</p>;
-    // }
-
     return (
+
         <div className="common-products-section">
 
             <div className="common-product-cards">
 
                 {products.map((product, productIndex) => (
 
-                    <div className="common-product-card" key={productIndex}>
+                    <div
+                        className="common-product-card"
+                        key={productIndex}
+                        onClick={() => onProductClick(product)}
+                    >
 
                         <div className="common-product-image">
 
@@ -58,7 +56,7 @@ export default function CommonProductCard({ products }) {
                         <div className="common-weight">
 
                             <p>
-                                For all skin types
+                                {product.skinType || "For all skin types"}
                                 <Dot size={16} />
                                 <span>{product.weight}</span>
                             </p>
@@ -79,7 +77,10 @@ export default function CommonProductCard({ products }) {
 
                         </div>
 
-                        <button className="common-add-cart">
+                        <button
+                            className="common-add-cart"
+                            onClick={(e) => e.stopPropagation()}
+                        >
                             Add to cart
                         </button>
 

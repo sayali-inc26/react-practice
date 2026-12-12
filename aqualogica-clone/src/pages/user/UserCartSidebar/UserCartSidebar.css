@@ -14,7 +14,7 @@
     top: 0;
     right: 0;
 
-    width: 520px;
+    width: 420px;
     max-width: 100%;
     height: 100%;
 
@@ -502,6 +502,113 @@
     cursor: pointer;
 }
 
+
+/* Multiple Cart Items */
+
+.cart-item-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-product-image {
+    width: 85px;
+    height: 95px;
+    flex-shrink: 0;
+}
+
+.cart-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cart-product-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-product-details h4 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.cart-product-details p {
+    font-size: 12px;
+    color: gray;
+}
+
+.cart-product-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.cart-product-price del {
+    color: gray;
+    font-size: 12px;
+}
+
+.cart-product-price span {
+    color: #e64d45;
+    font-size: 12px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.quantity-control button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.remove-cart-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: none;
+    color: #d64b4b;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.empty-cart button {
+    background: #0870cc;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
 @keyframes summaryAppear {
     from {
         transform: translateY(100%);
@@ -567,4 +674,168 @@
         padding: 30px 20px 120px;
     }
 
+}
+
+
+
+/* Smaller cart sidebar design */
+
+.cart-header {
+    height: 55px;
+    min-height: 55px;
+    padding: 0 15px;
+}
+
+.cart-header h2 {
+    font-size: 18px;
+}
+
+.cart-content {
+    padding: 10px 12px 20px;
+    gap: 13px;
+}
+
+.cart-savings {
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.cart-offers,
+.cart-item-section,
+.cart-price-summary {
+    padding: 14px;
+    border-radius: 14px;
+}
+
+.cart-section-title h3,
+.cart-offer-title h3 {
+    font-size: 15px;
+}
+
+.cart-offer-details {
+    margin-top: 12px;
+    padding: 12px;
+}
+
+.offer-item strong {
+    font-size: 14px;
+}
+
+.offer-item p {
+    font-size: 12px;
+}
+
+/* Product */
+
+.cart-item {
+    gap: 9px;
+    padding: 10px 0;
+}
+
+.cart-product-image {
+    width: 65px;
+    height: 70px;
+}
+
+.cart-product-details h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.cart-product-details p {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.cart-product-price {
+    font-size: 12px;
+    gap: 5px;
+}
+
+.cart-product-price del,
+.cart-product-price span {
+    font-size: 10px;
+}
+
+/* Quantity */
+
+.quantity-control {
+    gap: 5px;
+}
+
+.quantity-control button {
+    width: 24px;
+    height: 25px;
+}
+
+.quantity-control span {
+    min-width: 20px;
+    font-size: 12px;
+}
+
+/* Price summary */
+
+.cart-price-summary {
+    gap: 14px;
+}
+
+.price-row {
+    font-size: 13px;
+}
+
+.price-row strong {
+    font-size: 14px;
+}
+
+.price-row del {
+    font-size: 11px;
+}
+
+.total-row strong {
+    font-size: 16px;
+}
+
+/* Bottom checkout */
+
+.cart-bottom {
+    padding: 12px 14px 18px;
+}
+
+.cart-delivery-message {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.cart-delivery-message span {
+    font-size: 17px;
+}
+
+.checkout-bar {
+    height: 58px;
+}
+
+.checkout-price span {
+    font-size: 10px;
+}
+
+.checkout-price strong {
+    font-size: 13px;
+}
+
+.checkout-btn {
+    font-size: 15px;
+}
+
+/* Remove item */
+
+.remove-cart-item {
+    font-size: 11px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .cart-sidebar {
+        width: 100%;
+    }
 }
