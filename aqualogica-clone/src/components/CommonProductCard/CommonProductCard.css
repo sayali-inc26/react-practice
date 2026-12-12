@@ -1,0 +1,155 @@
+
+.common-products-section {
+    padding: 20px 10px;
+    /* background-color: rgba(249, 242, 233, 0.478); */
+}
+
+.common-product-cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+}
+
+.common-product-card {
+    padding-bottom: 12px;
+    overflow: hidden;
+}
+
+/* Product Image */
+
+.common-product-image {
+    position: relative;
+    width: 100%;
+}
+
+.common-product-image img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Offer Badge */
+
+.common-offer {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #ed4949;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+/* Product Title */
+
+.common-product-card h4 {
+    margin: 12px 4px;
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 700;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Rating */
+
+.common-rating-review {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 4px;
+}
+
+.common-rating-review p {
+    margin: 0;
+}
+
+.common-rating {
+    padding-right: 10px;
+    border-right: 1px solid rgba(128, 128, 128, 0.34);
+}
+
+.common-review {
+    color: #263653;
+    font-size: 14px;
+}
+
+/* Weight */
+
+.common-weight {
+    margin: 12px 4px;
+}
+
+.common-weight p {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Price */
+
+.common-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 4px;
+}
+
+.common-price h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.common-price del {
+    color: #888;
+    font-size: 16px;
+}
+
+.common-price span {
+    color: #ed3737;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Add to Cart */
+
+.common-add-cart {
+    width: calc(100% - 8px);
+    margin: 0 4px;
+    padding: 12px;
+    background-color: #0866ce;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.common-add-cart:hover {
+    background-color: #0055b5;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .common-product-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .common-product-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}

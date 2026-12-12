@@ -2,6 +2,9 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import UserHomePage from "../pages/user/UserHomePage/UserHomePage";
 import UserProfilePage from "../pages/user/UserProfilePage/UserProfilePage";
+import ProductCategoryPage from "../pages/user/ProductCategoryPage/ProductCategoryPage";
+import ProductDetailsPage from "../pages/user/ProductDetailsPage/ProductDetailsPage";
+
 
 export default function AppRoutes() {
     return (
@@ -12,7 +15,9 @@ export default function AppRoutes() {
             <Route path="/userHome" element={<UserHomePage/>}/>
             <Route path="/userProfile" element={<UserProfilePage/>}/>
          
+            <Route path="/product-category" element={<ProductCategoryPage />}/>
 
+            <Route path="/product-category/productDetails/:id" element={<ProductDetailsPage/>}/>
             {/* <Route path="/stafflogin" element={<StaffLogin/>}></Route> */}
 
             {/* <Route path="/doctors/doctorDetails/:id" element={<DoctorDetails />} /> */}
