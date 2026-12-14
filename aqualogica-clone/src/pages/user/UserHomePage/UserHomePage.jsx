@@ -92,13 +92,21 @@ export default function UserHomePage() {
                 </div>
 
                 <ProductCard sectionIndex={0} />
+
                 <Categories />
+
                 <FreshOnFeedSection />
+
                 <ProductCard sectionIndex={1} />
+
                 <SkincareSection />
+
                 <ProductCard sectionIndex={2} />
+
                 <NewbiesSection />
+
                 <ProductCard sectionIndex={3} />
+                
                 <Footer />
 
             </div>
