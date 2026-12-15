@@ -1,25 +1,20 @@
 
-// import { useState } from "react";
+import { useState } from "react";
 
 import ContentAdminSidebar from "../components/ContentAdminSidebar/ContentAdminSidebar";
 import ContentAdminTopbar from "../components/ContentAdminTopbar/ContentAdminTopbar";
 
-import { useEffect, useState } from "react";
-
 import ContentAdminDashboard from "./components/ContentAdminDashboard/ContentAdminDashboard";
-import ContentAdminCategoyManagement from "./components/ContentAdminCategoryMangement/ContentAdminCategoryMangement";
+import ContentAdminCategoryManagement from "./components/ContentAdminCategoryMangement/ContentAdminCategoryMangement";
 import ContentAdminProductManagement from "./components/ContentAdminProductMangement/ContentAdminProductMangement";
-import ContentAdminBannerMangement from "./components/ContentAdminBannerMangement/ContentAdminBannerMangement";
+import ContentAdminBannerManagement from "./components/ContentAdminBannerMangement/ContentAdminBannerMangement";
+import ContentAdminProfilePage from "./components/ContentAdminProfilePage/ContentAdminProfilePage";
 
 import "./ContentAdminModule.css";
 
 export default function ContentAdminModule() {
 
     const [active, setActive] = useState("Dashboard");
-    // const [selectedAppointment, setSelectedAppointment] = useState(null);
-
-    // const [collapsed, setCollapsed] = useState(false);
-    // const [mobile, setMobile] = useState(false);
 
     // Display selected page
     function renderPage() {
@@ -27,26 +22,20 @@ export default function ContentAdminModule() {
         switch (active) {
 
             case "Dashboard":
-                return (
-                    <ContentAdminDashboard
-                        // onNavigate={setActive}
-                        // onViewAppointment={(item) => {
-                        //     setSelectedAppointment(item);
-                        //     setActive("My Appointments");
-                        // }}
-                    />
-                );
+                return <ContentAdminDashboard onNavigate={setActive} />;
 
-            case "Category Appointments":
-                return <ContentAdminCategoyManagement/>;
+            case "Category Management":
+                return <ContentAdminCategoryManagement />;
 
             case "Product Management":
                 return <ContentAdminProductManagement />;
 
             case "Banner Management":
-                return <ContentAdminBannerMangement/>;
+                return <ContentAdminBannerManagement />;
 
-           
+            case "My Profile":
+                return <ContentAdminProfilePage onNavigate={setActive} />;
+
             default:
                 return <ContentAdminDashboard />;
         }
@@ -54,26 +43,18 @@ export default function ContentAdminModule() {
 
     return (
 
-        <div className="mainDoctorDashboard ">
+        <div className="mainContentAdminDashboard">
 
             {/* Sidebar */}
             <ContentAdminSidebar
-                // collapsed={collapsed}
-                // active={active}
-                // setActive={setActive}
-                // mobile={mobile}
-                // setMobile={setMobile}
+                active={active}
+                setActive={setActive}
             />
 
             {/* Main Content */}
-            <main className="doctorMain">
+            <main className="contentAdminMain">
 
-                <ContentAdminTopbar
-                    // collapsed={collapsed}
-                    // setCollapsed={setCollapsed}
-                    // setMobile={setMobile}
-                    // active={active}
-                />
+                <ContentAdminTopbar />
 
                 <div className="page-content">
                     {renderPage()}

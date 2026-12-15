@@ -26,10 +26,7 @@ export default function AppRoutes() {
                 path="/product-details"
                 element={<ProductDetailsPage />}
             />
-            {/* <Route path="/stafflogin" element={<StaffLogin/>}></Route> */}
-
-            {/* <Route path="/doctors/doctorDetails/:id" element={<DoctorDetails />} /> */}
-
+         
             <Route path="*" element={<Navigate to="/home" replace />} />
 
         </Routes>

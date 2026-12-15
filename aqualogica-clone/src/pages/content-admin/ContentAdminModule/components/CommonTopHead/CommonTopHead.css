@@ -1,0 +1,50 @@
+
+.top-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.top-section h2 {
+    font-size: 24px;
+    color: #243447;
+    margin-bottom: 7px;
+}
+
+.top-section p {
+    font-size: 14px;
+    color: #858b94;
+}
+
+.addNew-button button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 20px;
+
+    background: #2d77df;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.addNew-button button:hover {
+    background: #023d8ac8;
+}
+
+@media (max-width: 600px) {
+    .top-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

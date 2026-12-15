@@ -1,0 +1,21 @@
+.content-admin-dashboard{
+    padding: 10px 30px;
+}
+
+.top-section h2{
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.top-section p{
+    font-size: 15px;
+    font-weight: 300;
+    color: grey;
+}
+
+.stats{
+    display: flex;
+    gap: 30px;
+    margin: 20px;
+}
+ 

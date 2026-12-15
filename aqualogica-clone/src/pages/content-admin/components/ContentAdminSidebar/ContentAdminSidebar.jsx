@@ -31,8 +31,10 @@ const groups = [
     }
 ];
 
-export default function ContentAdminSidebar() {
+export default function ContentAdminSidebar({ active, setActive }) {
+
     return (
+
         <aside className="sidebar-main-contentAdmin">
 
             {/* Logo */}
@@ -43,30 +45,41 @@ export default function ContentAdminSidebar() {
 
             {/* Sidebar Navigation */}
             <nav className="side-nav">
+
                 {groups.map((group) => (
+
                     <section className="nav-group" key={group.title}>
 
                         <h5>{group.title}</h5>
 
                         {group.items.map((item) => {
+
                             const Icon = item.icon;
 
                             return (
+
                                 <button
                                     key={item.name}
-                                    className="nav-link"
+                                    className={`nav-link ${active === item.name ? "active" : ""}`}
+                                    onClick={() => setActive(item.name)}
                                 >
+
                                     <Icon size={20} />
 
                                     <span className="nav-text">
                                         {item.name}
                                     </span>
+
                                 </button>
+
                             );
+
                         })}
 
                     </section>
+
                 ))}
+
             </nav>
 
         </aside>

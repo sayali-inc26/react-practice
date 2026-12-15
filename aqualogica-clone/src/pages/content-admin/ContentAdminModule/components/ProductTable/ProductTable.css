@@ -1,0 +1,275 @@
+
+/* Main Table Card */
+
+.product-table-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table Scroll */
+
+.product-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table */
+
+.product-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Table Heading */
+
+.product-table thead {
+    background: #ffffff;
+}
+
+.product-table th {
+    padding: 20px 25px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #69717c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+/* Table Rows */
+
+.product-table td {
+    padding: 15px 25px;
+    font-size: 15px;
+    color: #293b4c;
+    white-space: nowrap;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.product-table tbody tr:nth-child(even) {
+    background: #f0fbfc;
+}
+
+.product-table tbody tr:hover {
+    background: #eaf8fa;
+}
+
+.product-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Product Name and Image */
+
+.product-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 320px;
+}
+
+.product-name-cell img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 13px;
+    background: #f5f5f5;
+}
+
+.product-name-cell strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #263b4d;
+}
+
+/* Original Price */
+
+.product-original-price {
+    color: #747c84;
+    text-decoration: line-through;
+    font-size: 15px;
+}
+
+/* Discounted Price */
+
+.product-discounted-price {
+    font-size: 15px;
+    color: #263b4d;
+    font-weight: 700;
+}
+
+/* Availability */
+
+.product-availability {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 14px;
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.product-availability i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.product-availability.available {
+    background: #d9f8eb;
+    color: #086747;
+}
+
+.product-availability.available i {
+    background: #086747;
+}
+
+.product-availability.unavailable {
+    background: #edf5f7;
+    color: #667580;
+}
+
+.product-availability.unavailable i {
+    background: #667580;
+}
+
+/* Action Buttons */
+
+.product-view-btn,
+.product-edit-btn {
+    border: none;
+    background: transparent;
+    color: #07547b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.product-view-btn:hover,
+.product-edit-btn:hover {
+    text-decoration: underline;
+}
+
+/* Activate / Deactivate */
+
+.product-toggle-btn {
+    min-width: 100px;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.product-toggle-btn.deactivate {
+    background: #fde6e2;
+    color: #a0443e;
+    border: 1px solid transparent;
+}
+
+.product-toggle-btn.activate {
+    background: #ffffff;
+    color: #293b4c;
+    border: 1px solid #d7e0e3;
+}
+
+.product-toggle-btn:hover {
+    opacity: 0.8;
+}
+
+/* Pagination */
+
+.product-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 25px;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+
+.product-pagination > span {
+    font-size: 14px;
+    color: #737e88;
+}
+
+.product-pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-page-arrow,
+.product-page-number {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    border: 1px solid #e1e5e8;
+
+    background: #ffffff;
+    color: #263b4d;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.product-page-arrow {
+    font-size: 25px;
+}
+
+.product-page-number.active {
+    background: #078fc2;
+    color: #ffffff;
+    border-color: #078fc2;
+}
+
+.product-page-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Empty Products */
+
+.no-products {
+    padding: 40px;
+    text-align: center;
+    color: #858b94;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .product-pagination {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .product-pagination-buttons {
+        gap: 5px;
+    }
+
+    .product-page-arrow,
+    .product-page-number {
+        width: 36px;
+        height: 36px;
+    }
+}

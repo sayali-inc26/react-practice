@@ -1,0 +1,244 @@
+
+.common-banner-section {
+    width: 100%;
+}
+
+.common-banner-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Main Card */
+
+.common-banner-card {
+    background: #ffffff;
+    border: 1px solid #e0e8e9;
+    border-radius: 23px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Banner Image */
+
+.common-banner-image {
+    width: 100%;
+    height: 242px;
+    overflow: hidden;
+}
+
+.common-banner-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Content */
+
+.common-banner-content {
+    padding: 21px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Heading */
+
+.common-banner-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.common-banner-heading h3 {
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.5;
+    color: #263b4d;
+    margin: 0;
+}
+
+/* Status */
+
+.common-banner-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.common-banner-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.common-banner-status.active {
+    background: #d9f8eb;
+    color: #086747;
+}
+
+.common-banner-status.active i {
+    background: #086747;
+}
+
+.common-banner-status.inactive {
+    background: #edf1f3;
+    color: #667580;
+}
+
+.common-banner-status.inactive i {
+    background: #667580;
+}
+
+/* Banner Details */
+
+.common-banner-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+
+    background: #edf7f8;
+    border-radius: 17px;
+
+    padding: 17px 18px;
+    margin-top: 17px;
+}
+
+.common-banner-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.common-banner-details span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #667580;
+    letter-spacing: 0.3px;
+}
+
+.common-banner-details strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263b4d;
+    line-height: 1.4;
+}
+
+/* Redirect Link */
+
+.common-banner-link {
+    font-size: 14px;
+    color: #737b84;
+
+    margin: 18px 0 27px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Action Buttons */
+
+.common-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.common-banner-actions button {
+    padding: 9px 15px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Edit */
+
+.banner-edit-btn {
+    background: #ffffff;
+    border: 1px solid #d9e0e3;
+    color: #263b4d;
+}
+
+/* Activate / Deactivate */
+
+.banner-toggle-btn {
+    background: #ffffff;
+    border: 1px solid #d9e0e3;
+    color: #263b4d;
+}
+
+/* Delete */
+
+.banner-delete-btn {
+    background: #fde6e2;
+    border: 1px solid transparent;
+    color: #a0443e;
+}
+
+.common-banner-actions button:hover {
+    opacity: 0.8;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .common-banner-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .common-banner-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .common-banner-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 400px) {
+    .common-banner-content {
+        padding: 17px;
+    }
+
+    .common-banner-details {
+        padding: 13px;
+        gap: 7px;
+    }
+
+    .common-banner-details strong {
+        font-size: 12px;
+    }
+
+    .common-banner-actions {
+        gap: 6px;
+    }
+
+    .common-banner-actions button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
