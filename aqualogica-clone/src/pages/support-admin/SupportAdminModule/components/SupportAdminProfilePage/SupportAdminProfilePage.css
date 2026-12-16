@@ -1,0 +1,219 @@
+
+.content-admin-profile {
+    padding: 15px 25px;
+    color: #193344;
+}
+
+/* Page Heading */
+
+.profile-page-heading {
+    margin-bottom: 24px;
+}
+
+.profile-page-heading h1 {
+    font-size: 25px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.profile-page-heading p {
+    font-size: 14px;
+    color: #78818a;
+    margin: 0;
+}
+
+/* Main Layout */
+
+.profile-main-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.2fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* Profile Card */
+
+.profile-details-card,
+.profile-workspace-card {
+    background: #fff;
+    border: 1px solid #dce5e5;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 12px rgba(40, 90, 100, 0.05);
+}
+
+/* User Information */
+
+.profile-user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    border-radius: 50%;
+    background: #fac397;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: 600;
+    color: #193344;
+}
+
+.profile-user-text h2 {
+    font-size: 21px;
+    margin: 0 0 9px;
+}
+
+.profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #d9f3fb;
+    color: #075b7a;
+    padding: 6px 11px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-role i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #08718d;
+}
+
+/* Profile Details */
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.profile-info-item label {
+    display: block;
+    font-size: 11px;
+    color: #71808a;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-info-item p {
+    font-size: 15px;
+    margin: 0;
+    color: #193344;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* Workspace Card */
+
+.workspace-heading {
+    margin-bottom: 22px;
+}
+
+.workspace-heading h3 {
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.workspace-heading p {
+    font-size: 13px;
+    color: #78818a;
+    margin: 0;
+}
+
+/* Workspace Grid */
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* Workspace Items */
+
+.workspace-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #dce5e5;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.workspace-item:hover {
+    background: #f0fbfb;
+    border-color: #a8dddd;
+    transform: translateY(-2px);
+}
+
+.workspace-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #d4f8f5;
+    color: #006b69;
+}
+
+.workspace-text h4 {
+    font-size: 14px;
+    margin: 0 0 4px;
+}
+
+.workspace-text p {
+    font-size: 12px;
+    color: #78818a;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .profile-main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .content-admin-profile {
+        padding: 15px;
+    }
+
+    .profile-details-card,
+    .profile-workspace-card {
+        padding: 18px 16px;
+    }
+
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 20px;
+    }
+
+    .profile-user-text h2 {
+        font-size: 18px;
+    }
+
+    .profile-info-item p {
+        font-size: 14px;
+    }
+}

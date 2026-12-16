@@ -1,0 +1,164 @@
+
+.topbar {
+    height: 88px;
+    min-height: 88px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    background: #fff;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 0 30px;
+}
+
+/* Search and Actions */
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.contentAdmin-search {
+    height: 42px;
+    width: 374px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 0 14px;
+
+    background: #fbf8fb;
+    border: 1px solid rgba(128, 128, 128, 0.185);
+    border-radius: 25px;
+
+    color: #898594;
+}
+
+.contentAdmin-search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+
+    width: 100%;
+    min-width: 0;
+
+    font-size: 12px;
+}
+
+/* Notifications */
+
+.bell {
+    position: relative;
+
+    border: 0;
+    background: transparent;
+    color: #5f5c6c;
+
+    cursor: pointer;
+}
+
+.bell i {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+
+    background: #df2da4;
+    color: white;
+
+    font-size: 9px;
+    font-style: normal;
+
+    border-radius: 50%;
+    padding: 3px 5px;
+}
+
+/* Profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border-left: 1px solid rgba(128, 128, 128, 0.2);
+    padding-left: 22px;
+}
+
+.profile b {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #67345f;
+    color: #fff;
+    font-size: 12px;
+}
+
+.profile strong,
+.profile small {
+    display: block;
+    white-space: nowrap;
+}
+
+.profile strong {
+    font-size: 12px;
+}
+
+.profile small {
+    font-size: 10px;
+    color: #898594;
+    margin-top: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .contentAdmin-search {
+        width: 250px;
+    }
+
+    .top-actions {
+        gap: 18px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .topbar {
+        height: 76px;
+        min-height: 76px;
+        padding: 0 12px;
+    }
+
+    .contentAdmin-search {
+        width: min(48vw, 220px);
+    }
+
+    .top-actions {
+        gap: 12px;
+    }
+
+    .profile {
+        padding-left: 10px;
+    }
+
+    .profile div {
+        display: none;
+    }
+}

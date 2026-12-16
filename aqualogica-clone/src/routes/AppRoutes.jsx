@@ -6,6 +6,7 @@ import ProductCategoryPage from "../pages/user/ProductCategoryPage/ProductCatego
 import ProductDetailsPage from "../pages/user/ProductDetailsPage/ProductDetailsPage";
 
 import ContentAdminModule from "../pages/content-admin/ContentAdminModule/ContentAdminModule";
+import SupportAdminModule from "../pages/support-admin/SupportAdminModule/SupportAdminModule";
 
 export default function AppRoutes() {
     return (
@@ -22,6 +23,8 @@ export default function AppRoutes() {
 
             <Route path="/content-admin-module" element={<ContentAdminModule/>}/>
 
+            <Route path="/support-admin-module" element={<SupportAdminModule/>}/>
+            
             <Route
                 path="/product-details"
                 element={<ProductDetailsPage />}
