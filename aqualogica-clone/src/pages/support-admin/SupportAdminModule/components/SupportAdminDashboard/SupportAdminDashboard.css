@@ -2,6 +2,24 @@
     padding: 10px 30px;
 }
 
+.greeting-sec{
+ padding: 10px 30px;   
+}
+
+.greeting-sec > h6{
+    color: brown;
+    font-weight: 700;
+}
+
+.greeting-sec > h3{
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.greeting-sec>p{
+    color: gray;
+}
+
 .top-section h2{
     font-size: 30px;
     font-weight: 600;

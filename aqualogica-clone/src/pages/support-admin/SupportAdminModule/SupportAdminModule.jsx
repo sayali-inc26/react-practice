@@ -6,6 +6,10 @@ import SupportAdminTopbar from "../components/SupportAdminTopbar/SupportAdminTop
 
 import SupportAdminDashboard from "./components/SupportAdminDashboard/SupportAdminDashboard";
 import SupportAdminProfilePage from "./components/SupportAdminProfilePage/SupportAdminProfilePage";
+import SupportAdminCustomerQueries from "./components/SupportAdminCustomerQueries/SupportAdminCustomerQueries";
+import SupportAdminOrderSupport from "./components/SupportAdminOrderSupport/SupportAdminOrderSupport";
+import SupportAdminCancellationRequest from "./components/SupportAdminCancellationRequest/SupportAdminCancellationRequest";
+import SupportAdminCustomerInformation from "./components/SupportAdminCustomerInformation/SupportAdminCustomerInformation";
 
 import "./SupportAdminModule.css";
 
@@ -20,7 +24,17 @@ export default function SupportAdminModule() {
             case "Dashboard":
                 return <SupportAdminDashboard onNavigate={setActive} />;
 
-           
+            case "Customer Queries":
+                return <SupportAdminCustomerQueries onNavigate={setActive}/>
+
+            case "Order Support":
+                return <SupportAdminOrderSupport onNavigate={setActive}/>
+
+            case "Cancellation Request":
+                return <SupportAdminCancellationRequest onNavigate={setActive}/>
+
+            case "Customer Information":
+                return <SupportAdminCustomerInformation onNavigate={setActive}/>
 
             case "My Profile":
                 return <SupportAdminProfilePage onNavigate={setActive} />;
